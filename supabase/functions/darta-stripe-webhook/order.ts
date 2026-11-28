@@ -18,11 +18,8 @@ const text = (v: unknown, max = 200): string | null => {
   return t ? t.slice(0, max) : null;
 };
 
-/** Sessions from other things on the same Stripe account (Payment Links, another site) are not ours. */
-export function isDartaSession(s: any): boolean {
-  const no = text(s?.client_reference_id, 20) ?? text(s?.metadata?.order_no, 20);
-  return no !== null && ORDER_NO.test(no);
-}
+/** Sessions from other things on the same Stripe account (Payment Links, another site) are not ours: the shared check decides. */
+export { isDartaSession } from './darta-session.ts';
 
 export function orderFromSession(s: any, nowSeconds: number): Order {
   const orderNo = text(s?.client_reference_id, 20) ?? text(s?.metadata?.order_no, 20);

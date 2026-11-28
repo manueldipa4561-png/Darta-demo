@@ -148,6 +148,21 @@ test('sessions that are not Darta orders are acknowledged, not retried', async (
   assert.equal(log.saved.length + log.mails.length, 0);
 });
 
+test('a Payment Link with a DA- number typed into its URL is not a Darta order: nothing stored, no email', async () => {
+  const forged = {
+    'Payment Link, reference only': { ...SESSION, client_reference_id: 'DA-K7M3QX9', metadata: {} },
+    'reference and metadata disagree': { ...SESSION, client_reference_id: 'DA-HJKMNPQ', metadata: { order_no: 'DA-K7M3QX9', mode: 'pickup' } },
+    'metadata only': { ...SESSION, client_reference_id: null },
+  };
+  for (const [what, session] of Object.entries(forged)) {
+    const { deps, log } = setup({ session });
+    const res = await handleWebhook(event(), deps);
+    assert.equal(res.status, 200, what);
+    assert.equal((await res.json()).ignored, 'not_darta', what);
+    assert.equal(log.saved.length + log.mails.length, 0, what);
+  }
+});
+
 test('every line item is read, not just the first ten', async () => {
   const many = { ...SESSION, line_items: { data: Array.from({ length: 15 }, (_, i) => ({ description: `P${i}`, quantity: 1, amount_total: 100 })) } };
   const { deps, log } = setup({ session: many });

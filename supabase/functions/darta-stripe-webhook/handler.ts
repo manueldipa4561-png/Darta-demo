@@ -1,5 +1,6 @@
 // POST /darta-stripe-webhook: Stripe tells us a Checkout session was paid. Only Stripe may call this (signature check).
-import { isDartaSession, orderFromSession, renderEmail } from './order.ts';
+import { isDartaSession } from './darta-session.ts';
+import { orderFromSession, renderEmail } from './order.ts';
 import { fetchSessionWithItems } from './stripe-api.ts';
 import type { Order } from './order.ts';
 import { verifyStripeSignature } from './signature.ts';
@@ -54,7 +55,8 @@ export async function handleWebhook(req: Request, deps: WebhookDeps): Promise<Re
 
     // Never trust the event body for money: ask Stripe for the session itself.
     const session = await fetchSessionWithItems(deps.stripe, secretKey, sessionId);
-    // Not ours (a Payment Link, another site on the same Stripe account): acknowledge, or Stripe would retry for days
+    // Not ours (another site on the same Stripe account, or a Payment Link with a DA- number typed into its URL):
+    // acknowledge, or Stripe would retry for days
     if (!isDartaSession(session)) return json(200, { received: true, ignored: 'not_darta' });
     // The event time stays the same on every redelivery, so paid_at does not move when Stripe retries
     const order = orderFromSession(session, Number(event.created) || deps.nowSeconds());

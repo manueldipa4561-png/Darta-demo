@@ -82,7 +82,8 @@ test('the email says pickup or shipping and lists the total in euros', () => {
 
 test('sessions that are not Darta orders are recognised', () => {
   assert.equal(isDartaSession(session()), true);
-  assert.equal(isDartaSession(session({ client_reference_id: null, metadata: { order_no: 'DA-K7M3QX9' } })), true);
+  assert.equal(isDartaSession(session({ client_reference_id: null, metadata: { order_no: 'DA-K7M3QX9' } })), false);   // both are always set together
+  assert.equal(isDartaSession(session({ client_reference_id: 'DA-K7M3QX9', metadata: {} })), false);   // Payment Link: reference typed into its URL
   assert.equal(isDartaSession(session({ client_reference_id: null, metadata: {} })), false);
   assert.equal(isDartaSession(session({ client_reference_id: 'PL-123', metadata: {} })), false);
   assert.equal(isDartaSession(null), false);
