@@ -1,6 +1,7 @@
 // GET /darta-order?s=cs_...: what the thank-you page needs after Stripe sends the customer back.
 // Returns no personal data: the session id in the URL is the customer's only proof, so it unlocks only the order summary.
 import { allowedOrigins, reply } from './cors.ts';
+import { isDartaSession } from './darta-session.ts';
 import { fetchSessionWithItems, StripeError } from './stripe-api.ts';
 
 const METHODS = 'GET, OPTIONS';
@@ -40,6 +41,8 @@ export async function handleOrderLookup(req: Request, deps: OrderLookupDeps): Pr
 
   try {
     const s = await fetchSessionWithItems(deps.stripe, key, id);
+    // Another app's session on the same Stripe account, or a Payment Link with a forged reference: not an order of ours
+    if (!isDartaSession(s)) return send(404, { error: 'not_found' });
     return send(200, {
       paid: s.payment_status === 'paid' || s.payment_status === 'no_payment_required',
       pending: s.status === 'complete' && s.payment_status === 'unpaid',

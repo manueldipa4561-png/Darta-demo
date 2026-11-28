@@ -6,6 +6,7 @@
 import { allowedOrigins, reply } from './cors.ts';
 import { appleConfig, buildPkpass, passAssets } from './apple.ts';
 import { cleanName, parseCardInput } from './card.ts';
+import { isDartaPlan } from './darta-session.ts';
 import type { Card, CardInput } from './card.ts';
 import { googleConfig, saveLink } from './google.ts';
 import { StripeError } from './stripe-api.ts';
@@ -95,7 +96,8 @@ export async function handleWallet(req: Request, deps: WalletDeps): Promise<Resp
   try {
     const s = await deps.stripe(stripeKey, 'GET', `/v1/checkout/sessions/${session}`);
     const paid = s?.payment_status === 'paid' || s?.payment_status === 'no_payment_required';
-    if (s?.mode !== 'subscription' || !paid) return send(403, { error: 'not_member' });
+    // Only a Darta membership: not another app's subscription or free trial on the same Stripe account
+    if (!isDartaPlan(s) || !paid) return send(403, { error: 'not_member' });
     input = { ...input, stamps: 0, name: parsed.value.name === 'Ospite' ? cleanName(s.customer_details?.name) : parsed.value.name };
   } catch (err) {
     if (err instanceof StripeError && err.status === 404) return send(403, { error: 'not_member' });
