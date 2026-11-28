@@ -27,7 +27,10 @@ before(() => {
 
 const SESSION = 'cs_test_member123';
 const CARD = { name: 'Lorenzo', finish: 'onyx', icon: 'scissors', barber: 'Thomas', stamps: 4, session: SESSION };
-const MEMBER = { mode: 'subscription', payment_status: 'paid', customer_details: { name: 'Lorenzo Rossi' } };
+const MEMBER = {
+  mode: 'subscription', payment_status: 'paid', customer_details: { name: 'Lorenzo Rossi' },
+  client_reference_id: 'DA-ABCDEFG', metadata: { order_no: 'DA-ABCDEFG', mode: 'plan', plan: 'essential' },
+};
 function deps(over = {}) {
   const log = { inserted: [], hits: [], assets: [] };
   const env = { SITE_URL: SITE, SUPABASE_URL: SUPA, STRIPE_READ_KEY: 'rk_test_1', ...(over.env ?? {}) };
@@ -141,8 +144,14 @@ test('the Darta Card is for members: no paid subscription, no card', async () =>
   const { session, ...noSession } = CARD;
   await refused(noSession);
   await refused({ ...CARD, session: 'not-a-session' });
-  await refused(CARD, async () => ({ mode: 'payment', payment_status: 'paid' }));          // a shop order is not a membership
-  await refused(CARD, async () => ({ mode: 'subscription', payment_status: 'unpaid' }));
+  await refused(CARD, async () => ({ ...MEMBER, mode: 'payment', metadata: { order_no: 'DA-ABCDEFG', mode: 'pickup' } }));   // a shop order is not a membership
+  await refused(CARD, async () => ({ ...MEMBER, payment_status: 'unpaid' }));
+  // Not Darta's: the Stripe account can be shared with other apps
+  await refused(CARD, async () => ({ mode: 'subscription', payment_status: 'paid', client_reference_id: 'OTHER-APP-77', metadata: {} }));
+  await refused(CARD, async () => ({ mode: 'subscription', payment_status: 'no_payment_required', metadata: {} }));       // another app's free trial
+  await refused(CARD, async () => ({ ...MEMBER, metadata: {} }));                                                          // Payment Link, DA- reference typed into its URL
+  await refused(CARD, async () => ({ ...MEMBER, metadata: { order_no: 'DA-HJKMNPQ', mode: 'plan' } }));                   // reference and metadata disagree
+  await refused(CARD, async () => ({ ...MEMBER, metadata: { order_no: 'DA-ABCDEFG', mode: 'ship' } }));                   // a Darta number, but not a plan
 });
 
 test('a member card always starts at 0 stamps (only the salon stamps) and takes the name from Stripe when none was typed', async () => {

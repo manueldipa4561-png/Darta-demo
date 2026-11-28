@@ -6,8 +6,8 @@ import { StripeError } from '../supabase/functions/darta-order/stripe-api.ts';
 const SITE = 'https://shop.example';
 const ENV = { STRIPE_SECRET_KEY: 'sk_test_1', SITE_URL: SITE };
 const SESSION = {
-  id: 'cs_test_abcdef123', payment_status: 'paid', status: 'complete', client_reference_id: 'DA-1234AB', amount_total: 2490,
-  metadata: { mode: 'ship' }, customer_details: { name: 'Mario Rossi', email: 'm@example.com', phone: '+39333' },
+  id: 'cs_test_abcdef123', payment_status: 'paid', status: 'complete', client_reference_id: 'DA-ABCDEFG', amount_total: 2490,
+  metadata: { order_no: 'DA-ABCDEFG', mode: 'ship' }, customer_details: { name: 'Mario Rossi', email: 'm@example.com', phone: '+39333' },
   shipping_details: { address: { line1: 'Via Roma 1' } },
   line_items: { data: [{ description: 'Wax Powder', quantity: 1 }] },
 };
@@ -23,7 +23,7 @@ test('returns the order summary and no personal data', async () => {
   const res = await handleOrderLookup(get('?s=cs_test_abcdef123'), deps());
   assert.equal(res.status, 200);
   const body = await res.json();
-  assert.deepEqual(body, { paid: true, pending: false, orderNo: 'DA-1234AB', mode: 'ship', plan: false, total: 2490, items: [{ name: 'Wax Powder', q: 1 }] });
+  assert.deepEqual(body, { paid: true, pending: false, orderNo: 'DA-ABCDEFG', mode: 'ship', plan: false, total: 2490, items: [{ name: 'Wax Powder', q: 1 }] });
   const text = JSON.stringify(body);
   assert.ok(!/Mario|example\.com|Via Roma|\+39/.test(text));
 });
@@ -77,4 +77,20 @@ test('all line items are returned for big carts', async () => {
   const big = { ...SESSION, line_items: { data: Array.from({ length: 14 }, (_, i) => ({ description: `P${i}`, quantity: 1 })) } };
   const res = await handleOrderLookup(get('?s=cs_test_abcdef123'), deps(bySession(big)));
   assert.equal((await res.json()).items.length, 14);
+});
+
+test('sessions that Darta did not create are not found: other apps, forged Payment Link references, old numbers', async () => {
+  const notOurs = {
+    'another app on the same Stripe account': { client_reference_id: 'OTHER-APP-77', metadata: {} },
+    'Payment Link with a DA- reference typed into its URL': { client_reference_id: 'DA-ABCDEFG', metadata: {} },
+    'reference and metadata disagree': { client_reference_id: 'DA-HJKMNPQ', metadata: { order_no: 'DA-ABCDEFG' } },
+    'metadata only, no reference': { client_reference_id: null, metadata: { order_no: 'DA-ABCDEFG' } },
+    'old 6-character number': { client_reference_id: 'DA-1234AB', metadata: { order_no: 'DA-1234AB' } },
+  };
+  for (const [what, ids] of Object.entries(notOurs)) {
+    const res = await handleOrderLookup(get('?s=cs_test_abcdef123'), deps(bySession({ ...SESSION, ...ids })));
+    assert.equal(res.status, 404, what);
+    const body = await res.json();
+    assert.deepEqual(body, { error: 'not_found' }, what);
+  }
 });
