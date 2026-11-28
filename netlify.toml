@@ -1,5 +1,9 @@
+# Only the site goes online. The repo also holds docs, backend code, tests and tools: Netlify serves files whatever the
+# letter case, so 404 rules alone leaked them (/DOCS/SECURITY.md answered 200). Copy the site into _site and publish that.
+# A new top-level folder stays private until it is added to this list; notes (*.md) are never published.
 [build]
-  publish = "."
+  command = "rm -rf _site && mkdir _site && cp -R ./*.html css data en fonts img js prodotti servizi _site/ && find _site -name '*.md' -delete"
+  publish = "_site"
 
 [[headers]]
   for = "/*"
@@ -125,7 +129,7 @@
   to = "/servizi/:slug.html"
   status = 200
 
-# publish = "." serves the whole repository: answer 404 for files that are not part of the site.
+# Second line of defence, in case one of these folders is ever copied into _site by mistake.
 [[redirects]]
   from = "/docs/*"
   to = "/404.html"
