@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Servizi e listino | Darta Barber Studio, Pescara</title>
-<meta name="description" content="Servizi di Darta Barber Studio: taglio uomo, skin fade, barba a lama, rasatura tradizionale, combo. Prezzi e durate, prenota dall&#x27;app.">
+<meta name="description" content="Servizi di Darta Barber Studio: capelli, barba, combo e decolorazione. Prenota dall&#x27;app.">
 <meta name="robots" content="noindex">
 <meta name="darta-demo" content="1">
 <meta name="theme-color" content="#0b0b0a">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="en" href="https://darta-demo.netlify.app/en/services">
 <link rel="alternate" hreflang="x-default" href="https://darta-demo.netlify.app/servizi">
 <meta property="og:title" content="Servizi e listino | Darta Barber Studio, Pescara">
-<meta property="og:description" content="Servizi di Darta Barber Studio: taglio uomo, skin fade, barba a lama, rasatura tradizionale, combo. Prezzi e durate, prenota dall&#x27;app.">
+<meta property="og:description" content="Servizi di Darta Barber Studio: capelli, barba, combo e decolorazione. Prenota dall&#x27;app.">
 <link rel="icon" href="/img/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/BarlowCondensed-800.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/Barlow-400.woff2" crossorigin>
 <script>/* set layout flags before first paint: GL corridor, first-visit curtain */(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('gl');try{if(location.pathname.length<2&&!sessionStorage.getItem('darta-seen')&&!location.hash){d.classList.add('intro');sessionStorage.setItem('darta-seen','1')}}catch(e){}}})(document.documentElement)</script>
-<link rel="stylesheet" href="/css/styles.css?v=f9c35c25">
-<link rel="stylesheet" href="/css/shop.css?v=a8d35c03">
-<link rel="stylesheet" href="/css/pages.css?v=0b70ce44">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "/servizi/taglio-uomo", "name": "Taglio uomo"}, {"@type": "ListItem", "position": 2, "url": "/servizi/skin-fade", "name": "Skin fade"}, {"@type": "ListItem", "position": 3, "url": "/servizi/taglio-e-styling", "name": "Taglio e styling"}, {"@type": "ListItem", "position": 4, "url": "/servizi/taglio-bambino", "name": "Taglio bambino"}, {"@type": "ListItem", "position": 5, "url": "/servizi/regolazione-barba", "name": "Regolazione barba"}, {"@type": "ListItem", "position": 6, "url": "/servizi/barba-panno-caldo-e-lama", "name": "Barba panno caldo e lama"}, {"@type": "ListItem", "position": 7, "url": "/servizi/rasatura-tradizionale", "name": "Rasatura tradizionale"}, {"@type": "ListItem", "position": 8, "url": "/servizi/taglio-e-barba", "name": "Taglio e barba"}, {"@type": "ListItem", "position": 9, "url": "/servizi/platino-e-taglio", "name": "Platino e taglio"}]}</script>
+<link rel="stylesheet" href="/css/styles.css?v=733c1fc4">
+<link rel="stylesheet" href="/css/shop.css?v=288ab54d">
+<link rel="stylesheet" href="/css/pages.css?v=7dec1ce2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "/servizi/capelli", "name": "Capelli"}, {"@type": "ListItem", "position": 2, "url": "/servizi/barba", "name": "Barba"}, {"@type": "ListItem", "position": 3, "url": "/servizi/combo", "name": "Combo"}, {"@type": "ListItem", "position": 4, "url": "/servizi/decolorazione", "name": "Decolorazione"}]}</script>
 </head>
 <body class="page-inner page-services">
 
@@ -52,7 +52,14 @@
 
 <header class="hdr" id="hdr">
   <a class="logo" href="/" aria-label="Darta Barber Studio, torna su"><img src="/img/logo-darta.webp" alt="Darta Barber Studio" width="950" height="411"></a>
-  <nav aria-label="Principale"><a href="/#lavori">Lavori</a><a href="/shop">Shop</a><a href="/servizi">Servizi</a><a href="/#storia">Storia</a><a href="/#orari">Orari</a></nav>
+  <details class="mnu" id="mnu"><summary>Menu<svg class="i" aria-hidden="true"><use href="#s-chev-r"/></svg></summary>
+    <nav class="mnu-panel" aria-label="Principale">
+      <p class="mnu-h">Shop</p>
+      <a href="/shop#hairstyle">Hairstyle</a><a href="/shop#outfit">Outfit</a>
+      <p class="mnu-h">Salone</p>
+      <a href="/servizi">Servizi</a><a href="/#lavori">Lavori</a><a href="/#storia">Storia</a><a href="/#orari">Orari</a>
+    </nav>
+  </details>
   <div class="hdr-r">
     <a class="lang-sw" id="langSw" href="/en/services" hreflang="en" lang="en" aria-label="Read this site in English">EN</a>
     <span class="chip" id="hdrOpen" role="status"><i></i><span>Orari</span></span>
@@ -69,12 +76,10 @@
         <div class="menu-head">
           <h1 class="d h2" id="svcPageTitle"><span class="ln"><span class="rv">Il listino</span></span></h1>
           <p class="lead rv">Scegli il servizio e il barber direttamente dall'app. Conferma in pochi secondi. Ogni servizio ha la sua pagina con i dettagli.</p>
-          <p class="note">Prezzi, durate e descrizioni sono d&#x27;esempio per la demo e da confermare con il salone.</p>
+          <p class="note">Prezzi in arrivo. Durate e descrizioni sono d&#x27;esempio e da confermare con il salone.</p>
         </div>
         <div>
-<div class="grp rv" id="capelli"><h2 class="h3">Capelli</h2><a class="row" href="/servizi/taglio-uomo"><span class="n">Taglio uomo</span><span class="t">30 min</span><span class="p num">20€</span></a><a class="row" href="/servizi/skin-fade"><span class="n">Skin fade</span><span class="t">40 min</span><span class="p num">25€</span></a><a class="row" href="/servizi/taglio-e-styling"><span class="n">Taglio e styling</span><span class="t">45 min</span><span class="p num">28€</span></a><a class="row" href="/servizi/taglio-bambino"><span class="n">Taglio bambino</span><span class="t">Fino a 12 anni, 30 min</span><span class="p num">15€</span></a></div>
-<div class="grp rv" id="barba"><h2 class="h3">Barba</h2><a class="row" href="/servizi/regolazione-barba"><span class="n">Regolazione barba</span><span class="t">20 min</span><span class="p num">12€</span></a><a class="row" href="/servizi/barba-panno-caldo-e-lama"><span class="n">Barba panno caldo e lama</span><span class="t">30 min</span><span class="p num">18€</span></a><a class="row" href="/servizi/rasatura-tradizionale"><span class="n">Rasatura tradizionale</span><span class="t">30 min</span><span class="p num">20€</span></a></div>
-<div class="grp rv" id="combo"><h2 class="h3">Combo</h2><a class="row" href="/servizi/taglio-e-barba"><span class="n">Taglio e barba</span><span class="t">60 min</span><span class="p num">35€</span></a><a class="row" href="/servizi/platino-e-taglio"><span class="n">Platino e taglio</span><span class="t">Su consulenza, 120 min</span><span class="p num">da 60€</span></a></div>
+<div class="grp rv"><a class="row" href="/servizi/capelli"><span class="n">Capelli</span><span class="t">30 min</span><span class="p num soon">Prezzo in arrivo</span></a><a class="row" href="/servizi/barba"><span class="n">Barba</span><span class="t">30 min</span><span class="p num soon">Prezzo in arrivo</span></a><a class="row" href="/servizi/combo"><span class="n">Combo</span><span class="t">60 min</span><span class="p num soon">Prezzo in arrivo</span></a><a class="row" href="/servizi/decolorazione"><span class="n">Decolorazione</span><span class="t">Su consulenza, 120 min</span><span class="p num soon">Prezzo in arrivo</span></a></div>
           <button type="button" class="btn btn-p" data-book><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Prenota</button>
         </div>
       </div>
@@ -184,11 +189,11 @@
 
 
 <script defer src="/js/vendor/anime.umd.min.js?v=99b376c4"></script>
-<script defer src="/js/core.js?v=e44cd281"></script>
+<script defer src="/js/core.js?v=4b08288d"></script>
 <script defer src="/js/store.js?v=95e81d00"></script>
 <script defer src="/js/pay.js?v=c0b6419f"></script>
 <script defer src="/js/cart.js?v=6e4e7199"></script>
 <script defer src="/js/motion.js?v=64437ee6"></script>
-<script defer src="/js/main.js?v=ed273be4"></script>
+<script defer src="/js/main.js?v=42bc21d0"></script>
 </body>
 </html>

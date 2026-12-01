@@ -23,9 +23,9 @@
 <link rel="preload" as="fetch" href="/data/catalog.json" crossorigin="anonymous">
 <link rel="preload" as="fetch" href="/data/catalog.en.json" crossorigin="anonymous">
 <script>/* set layout flags before first paint: GL corridor, first-visit curtain */(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('gl');try{if(location.pathname.length<2&&!sessionStorage.getItem('darta-seen')&&!location.hash){d.classList.add('intro');sessionStorage.setItem('darta-seen','1')}}catch(e){}}})(document.documentElement)</script>
-<link rel="stylesheet" href="/css/styles.css?v=f9c35c25">
-<link rel="stylesheet" href="/css/shop.css?v=a8d35c03">
-<link rel="stylesheet" href="/css/scenes.css?v=37392533">
+<link rel="stylesheet" href="/css/styles.css?v=733c1fc4">
+<link rel="stylesheet" href="/css/shop.css?v=288ab54d">
+<link rel="stylesheet" href="/css/scenes.css?v=ed6a3c86">
 </head>
 <body>
 
@@ -59,7 +59,14 @@
 
 <!--shared:header--><header class="hdr" id="hdr">
   <a class="logo" href="/en/" aria-label="Darta Barber Studio, home"><img src="/img/logo-darta.webp" alt="Darta Barber Studio" width="950" height="411"></a>
-  <nav aria-label="Main"><a href="/en/#lavori">Work</a><a href="/en/shop">Shop</a><a href="/en/services">Services</a><a href="/en/#storia">Story</a><a href="/en/#orari">Hours</a></nav>
+  <details class="mnu" id="mnu"><summary>Menu<svg class="i" aria-hidden="true"><use href="#s-chev-r"/></svg></summary>
+    <nav class="mnu-panel" aria-label="Main">
+      <p class="mnu-h">Shop</p>
+      <a href="/en/shop#hairstyle">Hairstyle</a><a href="/en/shop#outfit">Outfit</a>
+      <p class="mnu-h">Salon</p>
+      <a href="/en/services">Services</a><a href="/en/#lavori">Work</a><a href="/en/#storia">Story</a><a href="/en/#orari">Hours</a>
+    </nav>
+  </details>
   <div class="hdr-r">
     <a class="lang-sw" id="langSw" href="/" hreflang="it" lang="it" aria-label="Leggi il sito in italiano">IT</a>
     <span class="chip" id="hdrOpen" role="status"><i></i><span>Hours</span></span>
@@ -71,11 +78,6 @@
 <main id="top">
   <div id="journey">
     <div id="stage">
-      <picture><source media="(min-aspect-ratio: 23/20)" srcset="/img/sign-wide-m.webp 1600w, /img/sign-wide.webp 3200w" sizes="100vw" width="3200" height="1792"><img class="hero-img" src="/img/sign-hd.webp" srcset="/img/sign-m.webp 1400w, /img/sign-hd.webp 2400w" sizes="82vh" alt="The Darta Barber Studio sign on the studio wall" width="2400" height="2934" fetchpriority="high"></picture>
-      <i class="wipe" id="wipe" aria-hidden="true"></i>
-      <div id="glShop" aria-hidden="true"></div>
-      <canvas id="gl" role="img" aria-label="3D scene: the studio sign. Scroll to enter."></canvas>
-
       <div class="hero-copy" id="heroCopy">
         <p class="kicker rv">Barber studio <b></b> Pescara <b></b> Online shop</p>
         <h1 class="d h1"><span class="ln"><span class="rv">Cuts by</span></span><span class="ln"><span class="rv" style="--i:1"><em>champions.</em></span></span></h1>
@@ -85,20 +87,9 @@
           <a class="btn btn-g mag" href="/en/shop"><svg class="i"><use href="#s-bag"/></svg>Go to the shop</a>
         </div>
       </div>
-
       <section class="si" id="shopIntro" aria-labelledby="siTitle">
-        <p class="si-kicker" aria-hidden="true">/ Online shop</p>
-        <a class="btn btn-g si-all" href="/en/shop" tabindex="-1" aria-hidden="true">All products<svg class="i"><use href="#s-arrow"/></svg></a>
-        <div class="si-words" id="siWords" aria-hidden="true"></div>
-        <div class="si-end" id="siEnd">
-          <h2 class="d h2" id="siTitle"><span class="ln"><span>Thomas's</span></span><span class="ln"><span><em>counter.</em></span></span></h2>
-          <p class="lead">What he uses in the chair, to take home. Free pickup at the studio or shipping across Italy.</p>
-          <ul class="perks">
-            <li><svg class="i" aria-hidden="true"><use href="#s-store"/></svg>Free pickup at the studio</li>
-            <li><svg class="i" aria-hidden="true"><use href="#s-truck"/></svg>Free shipping from €40</li>
-          </ul>
-          <div class="cta-row"><a class="btn btn-p" href="/en/shop">Go to the shop<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></a></div>
-        </div>
+        <div class="si-head"><p class="eyebrow">Online shop</p><h2 class="d h3" id="siTitle">Hairstyle</h2></div>
+        <!--gen:strip--><ul class="si-row" id="siRow"><li class="si-p"><a href="/en/products/hair-pomade"><img src="/img/cut/hair-pomade-m.webp" srcset="/img/cut/hair-pomade-m.webp 1x, /img/cut/hair-pomade.webp 2x" alt="" decoding="async"><b>Hair Pomade</b><span class="num">€15</span></a></li><li class="si-p"><a href="/en/products/hair-powder-clay"><img src="/img/cut/hair-powder-clay-m.webp" srcset="/img/cut/hair-powder-clay-m.webp 1x, /img/cut/hair-powder-clay.webp 2x" alt="" decoding="async"><b>Hair Powder Clay</b><span class="num">€20</span></a></li><li class="si-p"><a href="/en/products/beard-oil"><img src="/img/cut/beard-oil-m.webp" srcset="/img/cut/beard-oil-m.webp 1x, /img/cut/beard-oil.webp 2x" alt="" decoding="async"><b>Beard Oil</b><span class="num">€15</span></a></li><li class="si-p"><a href="/en/products/eco-spray"><img src="/img/cut/eco-spray-m.webp" srcset="/img/cut/eco-spray-m.webp 1x, /img/cut/eco-spray.webp 2x" alt="" decoding="async"><b>Eco Spray</b><span class="num">€15</span></a></li><li class="si-p"><a href="/en/products/curl-man"><img src="/img/cut/curl-man-m.webp" srcset="/img/cut/curl-man-m.webp 1x, /img/cut/curl-man.webp 2x" alt="" decoding="async"><b>Curl Man</b><span class="num">€20</span></a></li><li class="si-p"><a href="/en/products/curl-control"><img src="/img/cut/curl-control-m.webp" srcset="/img/cut/curl-control-m.webp 1x, /img/cut/curl-control.webp 2x" alt="" decoding="async"><b>Curl Control</b><span class="num">€20</span></a></li><li class="si-p si-all"><a href="/en/shop"><b>Go to the shop</b><svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></a></li></ul><!--/gen:strip-->
       </section>
     </div>
   </div>
@@ -162,7 +153,7 @@
         <p class="lead rv">Haircut, beard or both. Every service has its own page: choose, then book in the app in seconds.</p>
         <div class="cta-row rv"><a class="btn btn-p" href="/en/services">All services</a><button type="button" class="btn btn-g" data-book><svg class="i"><use href="#i-cal"/></svg>Book</button></div>
       </div>
-      <!--gen:svc-groups--><ul class="svc-groups rv"><li><a href="/en/services#capelli"><b>Hair</b><span>4 services · from €15</span></a></li><li><a href="/en/services#barba"><b>Beard</b><span>3 services · from €12</span></a></li><li><a href="/en/services#combo"><b>Combos</b><span>2 services · from €35</span></a></li></ul><!--/gen:svc-groups-->
+      <!--gen:svc-groups--><ul class="svc-groups rv"><li><a href="/en/services/capelli"><b>Hair</b><span>Price coming soon</span></a></li><li><a href="/en/services/barba"><b>Beard</b><span>Price coming soon</span></a></li><li><a href="/en/services/combo"><b>Combo</b><span>Price coming soon</span></a></li><li><a href="/en/services/decolorazione"><b>Bleaching</b><span>Price coming soon</span></a></li></ul><!--/gen:svc-groups-->
     </div>
   </section>
 
@@ -206,80 +197,10 @@
   <!--gen:plans--><section class="sec plans" id="abbonamenti" aria-labelledby="plansTitle">
     <div class="wrap">
       <p class="eyebrow rv">Monthly membership</p>
-      <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Always</span></span><span class="ln"><span class="rv" style="--i:1"><em>sharp.</em></span></span></h2>
-      <p class="lead rv">Cuts every month, discounts on Darta products and your own Darta Card. Renews automatically, cancel anytime.</p>
-      <div class="plans-row">
-        <article class="plan plan-essential rv" style="--i:0">
-          <h3 class="h3">Essential</h3>
-          <p class="plan-price"><b class="num">€34.90</b><span>/month</span></p>
-          <p class="plan-renew">Renews automatically every month. Cancel anytime.</p>
-          <ul class="plan-perks"><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>2 cuts a month</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>15% off Darta products</li></ul>
-          <button type="button" class="btn btn-g" data-plan="essential">Start Essential</button>
-        </article><article class="plan plan-premium rv" style="--i:1">
-          <h3 class="h3"><svg class="i" aria-hidden="true"><use href="#i-crown"/></svg>Premium</h3>
-          <p class="plan-price"><b class="num">€54.90</b><span>/month</span></p>
-          <p class="plan-renew">Renews automatically every month. Cancel anytime.</p>
-          <ul class="plan-perks"><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>2 cut and beard services a month</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>50% off Darta products</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>15% off clothing</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>Priority booking</li></ul>
-          <button type="button" class="btn btn-p" data-plan="premium">Start Premium</button>
-        </article>
-      </div>
-      <p class="note plans-note">Valid with every barber. Unused services do not carry over to the next month. Pay by card, Apple Pay or Google Pay on Stripe's secure page.</p>
+      <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Coming</span></span><span class="ln"><span class="rv" style="--i:1"><em>soon.</em></span></span></h2>
+      <p class="lead rv">Darta's monthly membership is coming soon.</p>
     </div>
   </section><!--/gen:plans-->
-
-  <section class="sec" id="card" aria-labelledby="cardTitle">
-    <div class="wrap club-grid">
-      <div>
-        <p class="eyebrow rv">Included with every membership</p>
-        <h2 class="d h2" id="cardTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Darta <em>card.</em></span></span></h2>
-        <p class="lead rv">Every membership comes with a Darta Card. Keep it in your phone's Wallet if you like. Only Darta can stamp it, in the studio, every time you get a cut.</p>
-        <div class="lc-stage rv">
-          <div class="lc" id="lc" data-f="onyx">
-            <div class="lc-sheen" aria-hidden="true"></div>
-            <div class="lc-top"><img src="/img/logo-darta.webp" alt="Darta" width="950" height="411" loading="lazy"><span class="lc-tier" id="lcTier">Member</span></div>
-            <div class="lc-mid"><span class="lc-k">Stamps</span><b class="lc-count num" id="lcCount">0<small>/10</small></b></div>
-            <div class="stamps" id="stamps"></div>
-            <div class="lc-bot">
-              <div><span class="lc-k">Cardholder</span><b class="lc-name" id="lcName">Your name</b></div>
-              <div><span class="lc-k">Barber</span><b class="lc-barber" id="lcBarber">Thomas</b></div>
-              <div class="lc-no num"><span class="lc-k">N.</span><b>0184</b></div>
-            </div>
-          </div>
-        </div>
-        <p class="lc-msg">The tenth haircut is free.</p>
-        <div class="lc-actions">
-          <a class="btn btn-p" href="#abbonamenti">Choose a membership<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></a>
-        </div>
-      </div>
-      <div class="lc-edit" id="lcEdit" role="group" aria-label="Customise your Darta Card">
-        <h3 class="h3">Customise it</h3>
-        <label class="fld"><span>Name on the card</span><input type="text" id="inName" maxlength="16" autocomplete="off" placeholder="E.g. Lorenzo"></label>
-        <fieldset class="fld"><legend>Finish</legend>
-          <div class="chips" id="inFinish">
-            <label><input type="radio" name="f" value="onyx" checked><span><i class="sw sw-onyx"></i>Onyx</span></label>
-            <label><input type="radio" name="f" value="gobetti"><span><i class="sw sw-gobetti"></i>Gobetti</span></label>
-            <label><input type="radio" name="f" value="chrome"><span><i class="sw sw-chrome"></i>Chrome</span></label>
-            <label><input type="radio" name="f" value="holo"><span><i class="sw sw-holo"></i>Holo</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="fld"><legend>Stamp icon</legend>
-          <div class="chips" id="inIcon">
-            <label><input type="radio" name="ic" value="scissors" checked><span><svg class="i"><use href="#i-scissors"/></svg>Scissors</span></label>
-            <label><input type="radio" name="ic" value="bolt"><span><svg class="i"><use href="#i-bolt"/></svg>Bolt</span></label>
-            <label><input type="radio" name="ic" value="crown"><span><svg class="i"><use href="#i-crown"/></svg>Crown</span></label>
-            <label><input type="radio" name="ic" value="fire"><span><svg class="i"><use href="#i-fire"/></svg>Fire</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="fld"><legend>Your barber</legend>
-          <div class="chips" id="inBarber">
-            <label><input type="radio" name="b" value="Thomas" checked><span>Thomas</span></label>
-            <label><input type="radio" name="b" value="Mattia"><span>Mattia</span></label>
-            <label><input type="radio" name="b" value="Rrapi"><span>Rrapi</span></label>
-          </div>
-        </fieldset>
-      </div>
-    </div>
-  </section>
 
   <section class="sec" id="orari">
     <div class="wrap info-grid">
@@ -410,17 +331,15 @@
 </dialog>
 <!--/shared:dialogs-->
 
-<script defer src="/js/en.js?v=c146c39f"></script>
+<script defer src="/js/en.js?v=d2e878d8"></script>
 <script defer src="/js/vendor/anime.umd.min.js?v=99b376c4"></script>
-<script defer src="/js/core.js?v=e44cd281"></script>
+<script defer src="/js/core.js?v=4b08288d"></script>
 <script defer src="/js/store.js?v=95e81d00"></script>
 <script defer src="/js/pay.js?v=c0b6419f"></script>
 <script defer src="/js/cart.js?v=6e4e7199"></script>
 <script defer src="/js/motion.js?v=64437ee6"></script>
-<script defer src="/js/club.js?v=90190813"></script>
-<script defer src="/js/journey.js?v=607d5d6e"></script>
-<script defer src="/js/shopintro.js?v=81412b73"></script>
+<script defer src="/js/shopintro.js?v=a997f30a"></script>
 <script defer src="/js/works.js?v=36f25944"></script>
-<script defer src="/js/main.js?v=ed273be4"></script>
+<script defer src="/js/main.js?v=42bc21d0"></script>
 </body>
 </html>

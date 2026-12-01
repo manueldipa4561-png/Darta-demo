@@ -17,12 +17,12 @@
 <link rel="icon" href="/img/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/BarlowCondensed-800.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/Barlow-400.woff2" crossorigin>
-<link rel="preload" as="image" href="/img/p/hair-pomade-a.webp" imagesrcset="/img/p/hair-pomade-a.webp 640w, /img/p/hair-pomade-a-lg.webp 1280w" imagesizes="(min-width:900px) 48vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="/img/cut/hair-pomade.webp" fetchpriority="high">
 <link rel="preload" as="fetch" href="/data/catalog.json" crossorigin="anonymous">
 <script>/* set layout flags before first paint: GL corridor, first-visit curtain */(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('gl');try{if(location.pathname.length<2&&!sessionStorage.getItem('darta-seen')&&!location.hash){d.classList.add('intro');sessionStorage.setItem('darta-seen','1')}}catch(e){}}})(document.documentElement)</script>
-<link rel="stylesheet" href="/css/styles.css?v=f9c35c25">
-<link rel="stylesheet" href="/css/shop.css?v=a8d35c03">
-<link rel="stylesheet" href="/css/pages.css?v=0b70ce44">
+<link rel="stylesheet" href="/css/styles.css?v=733c1fc4">
+<link rel="stylesheet" href="/css/shop.css?v=288ab54d">
+<link rel="stylesheet" href="/css/pages.css?v=7dec1ce2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Pomata per capelli", "description": "La pomata Darta per modellare e definire il taglio. Si lavora con le mani e si pettina.", "image": "/img/p/hair-pomade-a.webp", "brand": {"@type": "Brand", "name": "Darta Barber Studio"}, "offers": {"@type": "Offer", "priceCurrency": "EUR", "price": "15.00", "availability": "https://schema.org/InStock", "url": "/prodotti/hair-pomade"}}</script>
 </head>
 <body class="page-inner page-product">
@@ -55,7 +55,14 @@
 
 <header class="hdr" id="hdr">
   <a class="logo" href="/" aria-label="Darta Barber Studio, torna su"><img src="/img/logo-darta.webp" alt="Darta Barber Studio" width="950" height="411"></a>
-  <nav aria-label="Principale"><a href="/#lavori">Lavori</a><a href="/shop">Shop</a><a href="/servizi">Servizi</a><a href="/#storia">Storia</a><a href="/#orari">Orari</a></nav>
+  <details class="mnu" id="mnu"><summary>Menu<svg class="i" aria-hidden="true"><use href="#s-chev-r"/></svg></summary>
+    <nav class="mnu-panel" aria-label="Principale">
+      <p class="mnu-h">Shop</p>
+      <a href="/shop#hairstyle">Hairstyle</a><a href="/shop#outfit">Outfit</a>
+      <p class="mnu-h">Salone</p>
+      <a href="/servizi">Servizi</a><a href="/#lavori">Lavori</a><a href="/#storia">Storia</a><a href="/#orari">Orari</a>
+    </nav>
+  </details>
   <div class="hdr-r">
     <a class="lang-sw" id="langSw" href="/en/products/hair-pomade" hreflang="en" lang="en" aria-label="Read this site in English">EN</a>
     <span class="chip" id="hdrOpen" role="status"><i></i><span>Orari</span></span>
@@ -70,7 +77,7 @@
     <div class="pp-grid">
       <div class="pdp-stage pp-stage" id="ppStage" style="--glow:214,170,120" data-use="/img/use/hair-pomade.mp4">
         <span class="pdp-no">/01 · Capelli</span>
-        <img class="pdp-fallback" id="ppFallback" src="/img/p/hair-pomade-a.webp" srcset="/img/p/hair-pomade-a.webp 640w, /img/p/hair-pomade-a-lg.webp 1280w" sizes="(min-width:900px) 48vw, 100vw" alt="Pomata per capelli" width="640" height="640" fetchpriority="high">
+        <img class="pdp-fallback pdp-cut" id="ppFallback" src="/img/cut/hair-pomade.webp" alt="Pomata per capelli" fetchpriority="high">
       </div>
       <div class="pp-info">
         
@@ -98,7 +105,7 @@
       <div><p class="kicker">In salone</p><h2 class="d h2" id="ppSpotT">Il prodotto vero.</h2><p class="lead">Lo stesso che trovi sullo scaffale del salone, in Via Gobetti 184.</p></div>
       <div class="pp-spot-media"><video class="pp-spot-v" id="ppSpot" muted playsinline loop preload="none" width="720" height="960" poster="/img/spot/hair-pomade.webp" data-src="/img/spot/hair-pomade.mp4" aria-label="Video: Pomata per capelli sullo scaffale del salone"></video></div>
     </section>
-    <section class="pp-more" aria-labelledby="ppMoreTitle"><h2 class="h3" id="ppMoreTitle">Abbinalo con</h2><div class="more"><a class="mini" href="/prodotti/beard-oil"><img src="/img/p/beard-oil-a-xs.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Olio da barba</b><small>15€</small></span></a><a class="mini" href="/prodotti/hair-powder-clay"><img src="/img/p/hair-powder-clay-a-xs.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Polvere volumizzante</b><small>20€</small></span></a><a class="mini" href="/prodotti/eco-spray"><img src="/img/p/eco-spray-a-xs.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Spray ecologico</b><small>15€</small></span></a></div></section>
+    <section class="pp-more" aria-labelledby="ppMoreTitle"><h2 class="h3" id="ppMoreTitle">Abbinalo con</h2><div class="more"><a class="mini" href="/prodotti/beard-oil"><img src="/img/cut/beard-oil-m.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Olio da barba</b><small>15€</small></span></a><a class="mini" href="/prodotti/hair-powder-clay"><img src="/img/cut/hair-powder-clay-m.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Polvere volumizzante</b><small>20€</small></span></a><a class="mini" href="/prodotti/eco-spray"><img src="/img/cut/eco-spray-m.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Spray ecologico</b><small>15€</small></span></a></div></section>
     <p class="note shop-note">Prodotto, prezzo e descrizione sono d'esempio per la demo e da confermare con il salone. Nessun pagamento reale.</p>
   </div>
 </main>
@@ -205,12 +212,12 @@
 
 
 <script defer src="/js/vendor/anime.umd.min.js?v=99b376c4"></script>
-<script defer src="/js/core.js?v=e44cd281"></script>
+<script defer src="/js/core.js?v=4b08288d"></script>
 <script defer src="/js/store.js?v=95e81d00"></script>
 <script defer src="/js/pay.js?v=c0b6419f"></script>
 <script defer src="/js/cart.js?v=6e4e7199"></script>
 <script defer src="/js/motion.js?v=64437ee6"></script>
 <script defer src="/js/product.js?v=6b180deb"></script>
-<script defer src="/js/main.js?v=ed273be4"></script>
+<script defer src="/js/main.js?v=42bc21d0"></script>
 </body>
 </html>

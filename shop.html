@@ -17,12 +17,12 @@
 <link rel="icon" href="/img/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/BarlowCondensed-800.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/Barlow-400.woff2" crossorigin>
-<link rel="preload" as="image" href="/img/p/hair-pomade-a.webp" imagesrcset="/img/p/hair-pomade-a-sm.webp 480w, /img/p/hair-pomade-a.webp 640w" imagesizes="(min-width:900px) 370px, 46vw" fetchpriority="high">
+<link rel="preload" as="image" href="/img/cut/hair-pomade-m.webp" fetchpriority="high">
 <link rel="preload" as="fetch" href="/data/catalog.json" crossorigin="anonymous">
 <script>/* set layout flags before first paint: GL corridor, first-visit curtain */(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('gl');try{if(location.pathname.length<2&&!sessionStorage.getItem('darta-seen')&&!location.hash){d.classList.add('intro');sessionStorage.setItem('darta-seen','1')}}catch(e){}}})(document.documentElement)</script>
-<link rel="stylesheet" href="/css/styles.css?v=f9c35c25">
-<link rel="stylesheet" href="/css/shop.css?v=a8d35c03">
-<link rel="stylesheet" href="/css/pages.css?v=0b70ce44">
+<link rel="stylesheet" href="/css/styles.css?v=733c1fc4">
+<link rel="stylesheet" href="/css/shop.css?v=288ab54d">
+<link rel="stylesheet" href="/css/pages.css?v=7dec1ce2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "/prodotti/hair-pomade", "name": "Pomata per capelli"}, {"@type": "ListItem", "position": 2, "url": "/prodotti/hair-powder-clay", "name": "Polvere volumizzante"}, {"@type": "ListItem", "position": 3, "url": "/prodotti/beard-oil", "name": "Olio da barba"}, {"@type": "ListItem", "position": 4, "url": "/prodotti/eco-spray", "name": "Spray ecologico"}, {"@type": "ListItem", "position": 5, "url": "/prodotti/curl-man", "name": "Fluido ricci"}, {"@type": "ListItem", "position": 6, "url": "/prodotti/curl-control", "name": "Controllo ricci"}]}</script>
 </head>
 <body class="page-inner page-shop">
@@ -55,7 +55,14 @@
 
 <header class="hdr" id="hdr">
   <a class="logo" href="/" aria-label="Darta Barber Studio, torna su"><img src="/img/logo-darta.webp" alt="Darta Barber Studio" width="950" height="411"></a>
-  <nav aria-label="Principale"><a href="/#lavori">Lavori</a><a href="/shop">Shop</a><a href="/servizi">Servizi</a><a href="/#storia">Storia</a><a href="/#orari">Orari</a></nav>
+  <details class="mnu" id="mnu"><summary>Menu<svg class="i" aria-hidden="true"><use href="#s-chev-r"/></svg></summary>
+    <nav class="mnu-panel" aria-label="Principale">
+      <p class="mnu-h">Shop</p>
+      <a href="/shop#hairstyle">Hairstyle</a><a href="/shop#outfit">Outfit</a>
+      <p class="mnu-h">Salone</p>
+      <a href="/servizi">Servizi</a><a href="/#lavori">Lavori</a><a href="/#storia">Storia</a><a href="/#orari">Orari</a>
+    </nav>
+  </details>
   <div class="hdr-r">
     <a class="lang-sw" id="langSw" href="/en/shop" hreflang="en" lang="en" aria-label="Read this site in English">EN</a>
     <span class="chip" id="hdrOpen" role="status"><i></i><span>Orari</span></span>
@@ -70,7 +77,7 @@
       <nav class="crumbs" aria-label="Percorso"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Shop</span></nav>
       <div class="shop-head">
         <div>
-          <p class="eyebrow rv">/ Shop online</p>
+          <p class="eyebrow rv">Shop online</p>
           <h1 class="d h2" id="shopTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Il banco</span></span><span class="ln"><span class="rv" style="--i:1">di <em>Thomas.</em></span></span></h1>
         </div>
         <div class="shop-side">
@@ -79,7 +86,7 @@
           <p class="note rv" style="margin-top:1rem">Resi: i prodotti aperti non si possono rendere. I capi di abbigliamento si rendono solo se non indossati, senza macchie e con l'etichetta.</p>
         </div>
       </div>
-      <div class="shop-film rv"><video class="shop-film-v" id="shopFilm" muted loop playsinline preload="none" width="1280" height="720" poster="/img/spot/banco.webp" data-src="/img/spot/banco.mp4" data-src-m="/img/spot/banco-m.mp4" tabindex="-1" aria-hidden="true"></video></div>
+      <h2 class="h3 shop-sec" id="hairstyle">Hairstyle</h2>
       <div class="shop-bar">
         <div class="filters" id="filters" role="group" aria-label="Filtra per categoria"><button class="fbtn" type="button" data-cat="tutti" aria-pressed="true">Tutti</button><button class="fbtn" type="button" data-cat="capelli" aria-pressed="false">Capelli</button><button class="fbtn" type="button" data-cat="barba" aria-pressed="false">Barba</button></div>
         <p class="count num" id="shopCount" aria-live="polite">6 prodotti</p>
@@ -89,10 +96,7 @@
   <a class="pcard-media" href="/prodotti/hair-pomade" aria-label="Pomata per capelli, 15€. Apri la pagina del prodotto">
     <span class="pcard-no">/01</span>
     <span class="pcard-cat">Capelli</span>
-    <span class="pcard-play" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>
-    <img class="pcard-img a ready" src="/img/p/hair-pomade-a.webp" srcset="/img/p/hair-pomade-a-sm.webp 480w, /img/p/hair-pomade-a.webp 640w" sizes="(min-width:900px) 370px, 46vw" alt="" width="640" height="640" fetchpriority="high" loading="eager" decoding="async">
-    <video class="pcard-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="640" height="640" data-src="/img/v/hair-pomade.mp4"></video>
-    <span class="pcard-glow" aria-hidden="true"></span>
+    <img class="pcard-img a ready" src="/img/cut/hair-pomade-m.webp" srcset="/img/cut/hair-pomade-m.webp 1x, /img/cut/hair-pomade.webp 2x" alt="" fetchpriority="high" loading="eager" decoding="async">
     
   </a>
   <div class="pcard-body">
@@ -104,10 +108,7 @@
   <a class="pcard-media" href="/prodotti/hair-powder-clay" aria-label="Polvere volumizzante, 20€. Apri la pagina del prodotto">
     <span class="pcard-no">/02</span>
     <span class="pcard-cat">Capelli</span>
-    <span class="pcard-play" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>
-    <img class="pcard-img a ready" src="/img/p/hair-powder-clay-a.webp" srcset="/img/p/hair-powder-clay-a-sm.webp 480w, /img/p/hair-powder-clay-a.webp 640w" sizes="(min-width:900px) 370px, 46vw" alt="" width="640" height="640" fetchpriority="high" loading="eager" decoding="async">
-    <video class="pcard-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="640" height="640" data-src="/img/v/hair-powder-clay.mp4"></video>
-    <span class="pcard-glow" aria-hidden="true"></span>
+    <img class="pcard-img a ready" src="/img/cut/hair-powder-clay-m.webp" srcset="/img/cut/hair-powder-clay-m.webp 1x, /img/cut/hair-powder-clay.webp 2x" alt="" fetchpriority="high" loading="eager" decoding="async">
     
   </a>
   <div class="pcard-body">
@@ -119,10 +120,7 @@
   <a class="pcard-media" href="/prodotti/beard-oil" aria-label="Olio da barba, 15€. Apri la pagina del prodotto">
     <span class="pcard-no">/03</span>
     <span class="pcard-cat">Barba</span>
-    <span class="pcard-play" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>
-    <img class="pcard-img a ready" src="/img/p/beard-oil-a.webp" srcset="/img/p/beard-oil-a-sm.webp 480w, /img/p/beard-oil-a.webp 640w" sizes="(min-width:900px) 370px, 46vw" alt="" width="640" height="640" loading="eager" decoding="async">
-    <video class="pcard-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="640" height="640" data-src="/img/v/beard-oil.mp4"></video>
-    <span class="pcard-glow" aria-hidden="true"></span>
+    <img class="pcard-img a ready" src="/img/cut/beard-oil-m.webp" srcset="/img/cut/beard-oil-m.webp 1x, /img/cut/beard-oil.webp 2x" alt="" loading="eager" decoding="async">
     
   </a>
   <div class="pcard-body">
@@ -134,10 +132,7 @@
   <a class="pcard-media" href="/prodotti/eco-spray" aria-label="Spray ecologico, 15€. Apri la pagina del prodotto">
     <span class="pcard-no">/04</span>
     <span class="pcard-cat">Capelli</span>
-    <span class="pcard-play" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>
-    <img class="pcard-img a ready" src="/img/p/eco-spray-a.webp" srcset="/img/p/eco-spray-a-sm.webp 480w, /img/p/eco-spray-a.webp 640w" sizes="(min-width:900px) 370px, 46vw" alt="" width="640" height="640" loading="lazy" decoding="async">
-    <video class="pcard-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="640" height="640" data-src="/img/v/eco-spray.mp4"></video>
-    <span class="pcard-glow" aria-hidden="true"></span>
+    <img class="pcard-img a ready" src="/img/cut/eco-spray-m.webp" srcset="/img/cut/eco-spray-m.webp 1x, /img/cut/eco-spray.webp 2x" alt="" loading="lazy" decoding="async">
     
   </a>
   <div class="pcard-body">
@@ -149,10 +144,7 @@
   <a class="pcard-media" href="/prodotti/curl-man" aria-label="Fluido ricci, 20€. Apri la pagina del prodotto">
     <span class="pcard-no">/05</span>
     <span class="pcard-cat">Capelli</span>
-    <span class="pcard-play" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>
-    <img class="pcard-img a ready" src="/img/p/curl-man-a.webp" srcset="/img/p/curl-man-a-sm.webp 480w, /img/p/curl-man-a.webp 640w" sizes="(min-width:900px) 370px, 46vw" alt="" width="640" height="640" loading="lazy" decoding="async">
-    <video class="pcard-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="640" height="640" data-src="/img/v/curl-man.mp4"></video>
-    <span class="pcard-glow" aria-hidden="true"></span>
+    <img class="pcard-img a ready" src="/img/cut/curl-man-m.webp" srcset="/img/cut/curl-man-m.webp 1x, /img/cut/curl-man.webp 2x" alt="" loading="lazy" decoding="async">
     
   </a>
   <div class="pcard-body">
@@ -164,10 +156,7 @@
   <a class="pcard-media" href="/prodotti/curl-control" aria-label="Controllo ricci, 20€. Apri la pagina del prodotto">
     <span class="pcard-no">/06</span>
     <span class="pcard-cat">Capelli</span>
-    <span class="pcard-play" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span>
-    <img class="pcard-img a ready" src="/img/p/curl-control-a.webp" srcset="/img/p/curl-control-a-sm.webp 480w, /img/p/curl-control-a.webp 640w" sizes="(min-width:900px) 370px, 46vw" alt="" width="640" height="640" loading="lazy" decoding="async">
-    <video class="pcard-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="640" height="640" data-src="/img/v/curl-control.mp4"></video>
-    <span class="pcard-glow" aria-hidden="true"></span>
+    <img class="pcard-img a ready" src="/img/cut/curl-control-m.webp" srcset="/img/cut/curl-control-m.webp 1x, /img/cut/curl-control.webp 2x" alt="" loading="lazy" decoding="async">
     
   </a>
   <div class="pcard-body">
@@ -176,31 +165,18 @@
   </div>
 </article>
       </div>
-      <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Pomata per capelli</span><i aria-hidden="true">&#10022;</i><span>Polvere volumizzante</span><i aria-hidden="true">&#10022;</i><span>Olio da barba</span><i aria-hidden="true">&#10022;</i><span>Spray ecologico</span><i aria-hidden="true">&#10022;</i><span>Fluido ricci</span><i aria-hidden="true">&#10022;</i><span>Controllo ricci</span><i aria-hidden="true">&#10022;</i><span>Pomata per capelli</span><i aria-hidden="true">&#10022;</i><span>Polvere volumizzante</span><i aria-hidden="true">&#10022;</i><span>Olio da barba</span><i aria-hidden="true">&#10022;</i><span>Spray ecologico</span><i aria-hidden="true">&#10022;</i><span>Fluido ricci</span><i aria-hidden="true">&#10022;</i><span>Controllo ricci</span><i aria-hidden="true">&#10022;</i></div></div>
+      <div class="shop-soon" id="outfit">
+        <h2 class="h3 shop-sec">Outfit</h2>
+        <p class="lead">L'abbigliamento Darta arriva presto.</p>
+      </div>
       <p class="note shop-note">Prodotti, prezzi e descrizioni sono d'esempio per la demo e da confermare con il salone. Nessun pagamento reale.</p>
     </div>
   </section>
   <!--gen:plans--><section class="sec plans" id="abbonamenti" aria-labelledby="plansTitle">
     <div class="wrap">
       <p class="eyebrow rv">Abbonamento mensile</p>
-      <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Sempre</span></span><span class="ln"><span class="rv" style="--i:1"><em>in ordine.</em></span></span></h2>
-      <p class="lead rv">Tagli ogni mese, sconti sui prodotti Darta e la tua Darta Card. Si rinnova in automatico, disdici quando vuoi.</p>
-      <div class="plans-row">
-        <article class="plan plan-essential rv" style="--i:0">
-          <h3 class="h3">Essential</h3>
-          <p class="plan-price"><b class="num">34,90€</b><span>/mese</span></p>
-          <p class="plan-renew">Rinnovo automatico ogni mese. Disdici quando vuoi.</p>
-          <ul class="plan-perks"><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>2 tagli al mese</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>15% di sconto sui prodotti Darta</li></ul>
-          <button type="button" class="btn btn-g" data-plan="essential">Attiva Essential</button>
-        </article><article class="plan plan-premium rv" style="--i:1">
-          <h3 class="h3"><svg class="i" aria-hidden="true"><use href="#i-crown"/></svg>Premium</h3>
-          <p class="plan-price"><b class="num">54,90€</b><span>/mese</span></p>
-          <p class="plan-renew">Rinnovo automatico ogni mese. Disdici quando vuoi.</p>
-          <ul class="plan-perks"><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>2 servizi taglio e barba al mese</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>50% di sconto sui prodotti Darta</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>15% di sconto sull&#x27;abbigliamento</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>Prenotazione prioritaria</li></ul>
-          <button type="button" class="btn btn-p" data-plan="premium">Attiva Premium</button>
-        </article>
-      </div>
-      <p class="note plans-note">Valido con tutti i barber. I servizi non usati non passano al mese dopo. Paghi con carta, Apple Pay o Google Pay sulla pagina sicura di Stripe.</p>
+      <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">In</span></span><span class="ln"><span class="rv" style="--i:1"><em>arrivo.</em></span></span></h2>
+      <p class="lead rv">L'abbonamento mensile di Darta arriva presto.</p>
     </div>
   </section><!--/gen:plans-->
 </main>
@@ -307,12 +283,12 @@
 
 
 <script defer src="/js/vendor/anime.umd.min.js?v=99b376c4"></script>
-<script defer src="/js/core.js?v=e44cd281"></script>
+<script defer src="/js/core.js?v=4b08288d"></script>
 <script defer src="/js/store.js?v=95e81d00"></script>
 <script defer src="/js/pay.js?v=c0b6419f"></script>
 <script defer src="/js/cart.js?v=6e4e7199"></script>
 <script defer src="/js/motion.js?v=64437ee6"></script>
 <script defer src="/js/shop.js?v=d68e5df1"></script>
-<script defer src="/js/main.js?v=ed273be4"></script>
+<script defer src="/js/main.js?v=42bc21d0"></script>
 </body>
 </html>
