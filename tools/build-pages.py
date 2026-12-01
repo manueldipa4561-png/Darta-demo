@@ -304,6 +304,7 @@ def shop_page():
         <div class="shop-side">
           <p class="lead rv">Quello che usa sulla poltrona, da portare a casa. Ritiro gratis in salone oppure spedizione in tutta Italia.</p>
           {PERKS}
+          <p class="note rv" style="margin-top:1rem">Resi: i prodotti aperti non si possono rendere. I capi di abbigliamento si rendono solo se non indossati, senza macchie e con l'etichetta.</p>
         </div>
       </div>
       <div class="shop-film rv"><video class="shop-film-v" id="shopFilm" muted loop playsinline preload="none" width="1280" height="720" poster="/img/spot/banco.webp" data-src="/img/spot/banco.mp4" data-src-m="/img/spot/banco-m.mp4" tabindex="-1" aria-hidden="true"></video></div>
