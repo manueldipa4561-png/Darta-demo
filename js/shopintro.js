@@ -1,5 +1,5 @@
 /* Darta home: the header turns solid once the page moves, and the bottom dock (Book, cart, call) appears after the hero.
-   The best sellers under the hero are a plain row (tools/build-pages.py, gen:strip): it scrolls with the page, no pinning. */
+   Nothing is pinned: the page scrolls normally. */
 (()=>{
 'use strict';
 const {$}=window.DARTA;

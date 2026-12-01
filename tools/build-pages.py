@@ -558,26 +558,10 @@ def plans_html():
 
 
 PLANS_RE = r'<!--gen:plans-->.*?<!--/gen:plans-->'
-STRIP_RE = r'<!--gen:strip-->.*?<!--/gen:strip-->'
-
-
-def strip_html():
-    """The home's first scroll: the best sellers (catalog "best": true; all products until some are marked) standing on the shelf,
-    in a row that js/shopintro.js slides sideways while the section is pinned."""
-    best = [p for p in PRODUCTS if p.get('best')] or PRODUCTS
-    tall = {'pomata': 1.05, 'clay': 1.05, 'olio': 1.6, 'sale': 1.95, 'curlman': 1.65, 'curlcontrol': 1.75}   # true heights on the shelf (the old 3D scene's LOOK)
-    items = ''.join(
-        f'<li class="si-p"><a href="{U("/prodotti/" + p["slug"])}"><span class="si-shelf" style="--h:{tall.get(p["id"], 1.6) / 1.95:.3f}"><img src="{cut(p, True)}" srcset="{cut(p, True)} 1x, {cut(p)} 2x" alt="" decoding="async"></span>'
-        f'<b>{esc(p["name"])}</b><span class="num">{esc(price_text(p))}</span></a></li>' for p in best)
-    more = f'<li class="si-p si-all"><a href="{U("/shop")}"><b>{esc(tr("Vai allo shop"))}</b>{icon("s-arrow")}</a></li>'
-    return f'<!--gen:strip--><ul class="si-row" id="siRow">{items}{more}</ul><!--/gen:strip-->'
-
-
 def home_page():
     """index.html (Italian, hand written) or its English twin, translated from it."""
     html = re.sub(GROUPS_RE, lambda m: groups_html(), INDEX, flags=re.S)
     html = re.sub(PLANS_RE, lambda m: plans_html(), html, flags=re.S)
-    html = re.sub(STRIP_RE, lambda m: strip_html(), html, flags=re.S)
     return html if LANG == 'it' else finish(html, {'it': '/', 'en': '/en/'})
 
 

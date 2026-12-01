@@ -72,7 +72,7 @@
       }
     },
     {
-      "id": "clay", "best": true,
+      "id": "clay",
       "slug": "hair-powder-clay",
       "no": "02",
       "name": "Polvere volumizzante",
@@ -214,7 +214,7 @@
       }
     },
     {
-      "id": "curlman", "best": true,
+      "id": "curlman",
       "slug": "curl-man",
       "no": "05",
       "name": "Fluido ricci",
@@ -259,7 +259,7 @@
       }
     },
     {
-      "id": "curlcontrol", "best": true,
+      "id": "curlcontrol",
       "slug": "curl-control",
       "no": "06",
       "name": "Controllo ricci",
