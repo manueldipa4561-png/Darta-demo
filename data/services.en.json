@@ -1,10 +1,10 @@
 {
-  "note": "Prices coming soon. Durations and descriptions are examples, to be confirmed with the salon.",
+  "note": "Prices and durations as in the Darta booking app. Descriptions are examples, to be confirmed with the salon.",
   "services": {
     "capelli": {
       "name": "Hair",
       "time": "30 min",
-      "tag": "The classic, tailored.",
+      "tag": "Cut and shampoo.",
       "desc": "You talk shape and length with the barber, then it's clippers and scissors where needed. Edges finished and a final style: you walk out ready.",
       "steps": [
         "Choose shape and length with the barber.",
@@ -26,7 +26,7 @@
     "combo": {
       "name": "Combo",
       "time": "60 min",
-      "tag": "Hair and beard, one sitting.",
+      "tag": "Shampoo, cut and beard in one sitting.",
       "desc": "Haircut and beard in the same sitting, with a single appointment: hair and beard planned together for a cohesive look.",
       "steps": [
         "Consultation on hair and beard.",

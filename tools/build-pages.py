@@ -502,7 +502,7 @@ def service_page(s):
       <p class="svc-tag">{esc(s["tag"])}</p>
       <ul class="svc-meta"><li><span>Durata</span><b>{esc(s["time"])}</b></li><li><span>Prezzo</span><b class="num">{esc(svc_price(s))}</b></li></ul>
       <p class="lead">{esc(s["desc"])}</p>
-      <div class="cta-row"><button type="button" class="btn btn-p" data-book data-service="{esc(s["name"])}">{icon("i-cal")}Prenota questo servizio</button><a class="btn btn-g" href="/servizi">Tutti i servizi</a></div>
+      <div class="cta-row"><button type="button" class="btn btn-p" data-book data-service="{esc(s.get("app", s["name"]))}">{icon("i-cal")}Prenota questo servizio</button><a class="btn btn-g" href="/servizi">Tutti i servizi</a></div>
     </article>
     <section class="svc-steps" aria-labelledby="svcSteps"><h2 class="h3" id="svcSteps">Come si svolge</h2><ol>{steps}</ol></section>
     {pairs_html}

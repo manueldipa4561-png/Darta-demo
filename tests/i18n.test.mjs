@@ -144,10 +144,10 @@ test('English product and service pages use the translated copy', () => {
   assert.ok(!/Pomata|Aggiungi|carrello/.test(pomade.replace(/<script[\s\S]*?<\/script>/g, '')));
   const hair = read('en/services/capelli.html');
   assert.match(hair, /Book this service/);
-  assert.match(hair, /data-service="Hair"/);
+  assert.match(hair, /data-service="Taglio e Shampoo Uomo"/);   // named as in the booking app, which is in Italian
   assert.match(read('en/services/decolorazione.html'), /Bleaching/);
   assert.match(read('en/services.html'), /Price coming soon/);
-  assert.match(read('en/index.html'), /<b>Combo<\/b><span>Price coming soon<\/span>/);
+  assert.match(read('en/index.html'), /<b>Combo<\/b><span>€30<\/span>/);
 });
 
 test('the English dictionary file for the scripts is generated and complete', () => {

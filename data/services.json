@@ -1,12 +1,12 @@
 {
-  "note": "Prezzi in arrivo. Durate e descrizioni sono d'esempio e da confermare con il salone.",
+  "note": "Prezzi e durate come nell'app di prenotazione Darta. Le descrizioni sono d'esempio, da confermare con il salone.",
   "services": [
     {
       "slug": "capelli",
       "name": "Capelli",
       "time": "30 min",
       "mins": 30,
-      "tag": "Il classico, su misura.",
+      "tag": "Taglio e shampoo.",
       "desc": "Parli con il barber di forma e lunghezza, poi taglio con macchinetta e forbici dove servono. Contorni rifiniti e styling finale: esci pronto.",
       "steps": [
         "Scegli forma e lunghezza insieme al barber.",
@@ -17,7 +17,8 @@
         "clay",
         "pomata"
       ],
-      "price": null
+      "price": 2000,
+      "app": "Taglio e Shampoo Uomo"
     },
     {
       "slug": "barba",
@@ -34,14 +35,15 @@
       "pairs": [
         "olio"
       ],
-      "price": null
+      "price": 2000,
+      "app": "Barba Uomo"
     },
     {
       "slug": "combo",
       "name": "Combo",
       "time": "60 min",
       "mins": 60,
-      "tag": "Capelli e barba, una sola seduta.",
+      "tag": "Shampoo, taglio e barba in una seduta.",
       "desc": "Taglio e barba nella stessa seduta, con un solo appuntamento: capelli e barba pensati insieme per un risultato coerente.",
       "steps": [
         "Consulenza su capelli e barba.",
@@ -53,7 +55,8 @@
         "clay",
         "olio"
       ],
-      "price": null
+      "price": 3000,
+      "app": "Shampoo, Taglio e Barba"
     },
     {
       "slug": "decolorazione",
