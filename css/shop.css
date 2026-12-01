@@ -103,7 +103,7 @@ body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;op
 
 /* a card: the product on a stage lit in its own colour (--glow = r,g,b from the catalog). The loop video is baked on the same background
    (tools/encode-loops.py), so it melts into the card; on hover (or in view on a phone) it plays the product's own animation. */
-.pcard{--glow:108,192,184;position:relative;display:flex;flex-direction:column;border-radius:20px;background:#101211;border:1px solid var(--line);overflow:hidden;isolation:isolate}
+.pcard{--glow:201,200,195;position:relative;display:flex;flex-direction:column;border-radius:20px;background:#101211;border:1px solid var(--line);overflow:hidden;isolation:isolate}
 .pcard.rv{transition:opacity .9s var(--ease),transform 1s var(--ease),border-color .35s,box-shadow .5s;transition-delay:calc(var(--i,0)*80ms)}
 .pcard.in:hover,.pcard.in:focus-within{transform:translateY(-6px);border-color:rgba(239,233,223,.4)}
 .pcard-media{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;isolation:isolate;background:var(--surface)}
@@ -158,7 +158,7 @@ body::before{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;op
 
 /* ===== product page pieces (stage, viewer, specs, buy bar) ===== */
 @keyframes pdpOut{to{opacity:0;transform:translateY(24px)}}   /* also used by the checkout dialog */
-.pdp-stage{--glow:108,192,184;position:relative;width:100%;aspect-ratio:1/1;max-height:62svh;background:var(--surface);overflow:hidden}
+.pdp-stage{--glow:201,200,195;position:relative;width:100%;aspect-ratio:1/1;max-height:62svh;background:var(--surface);overflow:hidden}
 .pdp-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(239,233,223,.04) 1px,transparent 1px) 0 0/100% 56px,linear-gradient(90deg,rgba(239,233,223,.04) 1px,transparent 1px) 0 0/56px 100%;mask-image:radial-gradient(circle at 50% 45%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 20%,transparent 75%)}
 .pdp-stage::after{content:"";position:absolute;inset:16px;border:1px solid rgba(239,233,223,.09);border-radius:14px;pointer-events:none}
 .pdp-no{position:absolute;top:24px;left:28px;z-index:2;font:500 .75rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}

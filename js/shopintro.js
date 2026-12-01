@@ -38,6 +38,12 @@ function draw(){
   items.forEach((li,i)=>li.classList.toggle('on',i===best&&h>.5));
 }
 const ask=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+// keyboard: a product reached with Tab is scrolled to the centre, so the focused link is never off-screen in the pinned row
+row.addEventListener('focusin',e=>{
+  const i=items.findIndex(li=>li.contains(e.target));if(!live||i<0)return;
+  const q=cl((innerWidth/2-centers[i]-start)/(end-start),0,1)*.88,travel=journey.offsetHeight-innerHeight;
+  scrollTo({top:journey.offsetTop+q*travel,behavior:'instant'});
+});
 if(live)root.classList.add('si-live');
 addEventListener('scroll',ask,{passive:true});
 addEventListener('resize',measure);

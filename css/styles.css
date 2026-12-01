@@ -75,7 +75,7 @@ svg.i{width:1.25em;height:1.25em;flex:none}
 .hero-copy .h1{margin-bottom:.22em}
 .hero-copy .lead{margin-bottom:1.6rem}
 .cta-row{display:flex;flex-wrap:wrap;gap:.75rem}
-.si-live #stage{position:sticky;top:0;height:100svh}
+.si-live #stage{position:sticky;top:0;height:100svh;overflow:clip}   /* clip, not hidden: focusing an off-screen product must not scroll the stage sideways */
 .si-live .hero-copy{position:absolute;inset:0;max-width:min(100%,720px)}
 @media(max-width:700px){.si-live .hero-copy{max-width:none;background:linear-gradient(90deg,var(--bg) 70%,transparent)}}
 
