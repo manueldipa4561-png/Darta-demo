@@ -530,12 +530,28 @@ GROUPS_RE = r'<!--gen:svc-groups-->.*?<!--/gen:svc-groups-->'
 
 
 def plans_html():
-    """The monthly membership on the home and shop pages: announced, not on sale yet (no buttons, so js/pay.js wires nothing)."""
+    """The two monthly memberships (home and shop), from the plans in data/catalog.json: shown, not on sale yet
+    (no data-plan buttons, so js/pay.js wires nothing)."""
+    cards = ''
+    for i, p in enumerate(CAT_IT['plans']):
+        tier = p['name'].replace('Darta ', '')
+        crown = '<svg class="i" aria-hidden="true"><use href="#i-crown"/></svg>' if p['id'] == 'premium' else ''
+        perks = ''.join(f'<li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>{esc(x)}</li>' for x in p['perks'])
+        cards += f'''<article class="plan plan-{p["id"]} rv" style="--i:{i}">
+          <div class="plan-top"><h3 class="h3">{crown}{esc(tier)}</h3><span class="plan-soon">{esc(tr("In arrivo"))}</span></div>
+          <p class="plan-price"><b class="num">{esc(eur(p["price"]))}</b><span>/{esc(tr("mese"))}</span></p>
+          <ul class="plan-perks">{perks}</ul>
+        </article>'''
     return f'''<!--gen:plans--><section class="sec plans" id="abbonamenti" aria-labelledby="plansTitle">
-    <div class="wrap">
-      <p class="eyebrow rv">Abbonamento mensile</p>
-      <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">In</span></span><span class="ln"><span class="rv" style="--i:1"><em>arrivo.</em></span></span></h2>
-      <p class="lead rv">L'abbonamento mensile di Darta arriva presto.</p>
+    <div class="wrap plans-grid">
+      <div>
+        <p class="eyebrow rv">Abbonamento mensile</p>
+        <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">In</span></span><span class="ln"><span class="rv" style="--i:1"><em>arrivo.</em></span></span></h2>
+        <p class="lead rv">L'abbonamento mensile di Darta arriva presto.</p>
+      </div>
+      <div class="plans-row">
+        {cards}
+      </div>
     </div>
   </section><!--/gen:plans-->'''
 

@@ -144,8 +144,23 @@ section{position:relative}
 .chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 .toast{position:fixed;z-index:60;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:.85rem 1.2rem;border-radius:var(--pill);font-weight:600;font-size:.9375rem;transition:opacity .3s,transform .4s var(--ease);pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-/* the monthly membership: announced, coming soon */
+/* the monthly memberships: the title on the left, the two options beside it, both coming soon (nothing to buy yet) */
 .plans .lead{margin-top:1.25rem}
+.plans-grid{display:grid;gap:2.5rem}
+@media(min-width:900px){.plans-grid{grid-template-columns:.9fr 1.4fr;gap:5vw;align-items:center}}
+.plans-row{display:grid;gap:14px}
+@media(min-width:640px){.plans-row{grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}}
+.plan{display:flex;flex-direction:column;gap:1.1rem;padding:clamp(1.4rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.plan-premium{border-color:rgba(201,200,195,.45)}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+.plan .h3{display:flex;align-items:center;gap:.5rem}
+.plan .h3 .i{width:1em;height:1em;color:var(--accent)}
+.plan-soon{flex:none;padding:.45em .8em;border:1px solid var(--line);border-radius:var(--pill);font:500 .6875rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plan-price b{font:800 clamp(2.4rem,6vw,3rem)/1 var(--fd)}
+.plan-price span{color:var(--muted);margin-left:.3rem}
+.plan-perks{list-style:none;display:grid;gap:.6rem}
+.plan-perks li{display:flex;gap:.6rem;align-items:flex-start;color:var(--muted)}
+.plan-perks .i{color:var(--accent);margin-top:.2em}
 
 .info-grid{display:grid;gap:3rem}
 .status{display:inline-flex;align-items:center;gap:.6rem;margin:1.25rem 0 2rem;font-weight:600}
