@@ -25,7 +25,7 @@
 <script>/* set layout flags before first paint: GL corridor, first-visit curtain */(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('gl');try{if(location.pathname.length<2&&!sessionStorage.getItem('darta-seen')&&!location.hash){d.classList.add('intro');sessionStorage.setItem('darta-seen','1')}}catch(e){}}})(document.documentElement)</script>
 <link rel="stylesheet" href="/css/styles.css?v=00c7c959">
 <link rel="stylesheet" href="/css/shop.css?v=8f8c0d10">
-<link rel="stylesheet" href="/css/scenes.css?v=ed6a3c86">
+<link rel="stylesheet" href="/css/scenes.css?v=4bcf31fb">
 </head>
 <body>
 
@@ -89,10 +89,21 @@
       </div>
       <section class="si" id="shopIntro" aria-labelledby="siTitle">
         <div class="si-head"><p class="eyebrow">Online shop</p><h2 class="d h3" id="siTitle">Hairstyle</h2></div>
-        <!--gen:strip--><ul class="si-row" id="siRow"><li class="si-p"><a href="/en/products/hair-pomade"><img src="/img/cut/hair-pomade-m.webp" srcset="/img/cut/hair-pomade-m.webp 1x, /img/cut/hair-pomade.webp 2x" alt="" decoding="async"><b>Hair Pomade</b><span class="num">€15</span></a></li><li class="si-p"><a href="/en/products/hair-powder-clay"><img src="/img/cut/hair-powder-clay-m.webp" srcset="/img/cut/hair-powder-clay-m.webp 1x, /img/cut/hair-powder-clay.webp 2x" alt="" decoding="async"><b>Hair Powder Clay</b><span class="num">€20</span></a></li><li class="si-p"><a href="/en/products/beard-oil"><img src="/img/cut/beard-oil-m.webp" srcset="/img/cut/beard-oil-m.webp 1x, /img/cut/beard-oil.webp 2x" alt="" decoding="async"><b>Beard Oil</b><span class="num">€15</span></a></li><li class="si-p"><a href="/en/products/eco-spray"><img src="/img/cut/eco-spray-m.webp" srcset="/img/cut/eco-spray-m.webp 1x, /img/cut/eco-spray.webp 2x" alt="" decoding="async"><b>Eco Spray</b><span class="num">€15</span></a></li><li class="si-p"><a href="/en/products/curl-man"><img src="/img/cut/curl-man-m.webp" srcset="/img/cut/curl-man-m.webp 1x, /img/cut/curl-man.webp 2x" alt="" decoding="async"><b>Curl Man</b><span class="num">€20</span></a></li><li class="si-p"><a href="/en/products/curl-control"><img src="/img/cut/curl-control-m.webp" srcset="/img/cut/curl-control-m.webp 1x, /img/cut/curl-control.webp 2x" alt="" decoding="async"><b>Curl Control</b><span class="num">€20</span></a></li><li class="si-p si-all"><a href="/en/shop"><b>Go to the shop</b><svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></a></li></ul><!--/gen:strip-->
+        <!--gen:strip--><ul class="si-row" id="siRow"><li class="si-p"><a href="/en/products/hair-pomade"><span class="si-shelf" style="--h:0.538"><img src="/img/cut/hair-pomade-m.webp" srcset="/img/cut/hair-pomade-m.webp 1x, /img/cut/hair-pomade.webp 2x" alt="" decoding="async"></span><b>Hair Pomade</b><span class="num">€15</span></a></li><li class="si-p"><a href="/en/products/hair-powder-clay"><span class="si-shelf" style="--h:0.538"><img src="/img/cut/hair-powder-clay-m.webp" srcset="/img/cut/hair-powder-clay-m.webp 1x, /img/cut/hair-powder-clay.webp 2x" alt="" decoding="async"></span><b>Hair Powder Clay</b><span class="num">€20</span></a></li><li class="si-p"><a href="/en/products/beard-oil"><span class="si-shelf" style="--h:0.821"><img src="/img/cut/beard-oil-m.webp" srcset="/img/cut/beard-oil-m.webp 1x, /img/cut/beard-oil.webp 2x" alt="" decoding="async"></span><b>Beard Oil</b><span class="num">€15</span></a></li><li class="si-p"><a href="/en/products/eco-spray"><span class="si-shelf" style="--h:1.000"><img src="/img/cut/eco-spray-m.webp" srcset="/img/cut/eco-spray-m.webp 1x, /img/cut/eco-spray.webp 2x" alt="" decoding="async"></span><b>Eco Spray</b><span class="num">€15</span></a></li><li class="si-p"><a href="/en/products/curl-man"><span class="si-shelf" style="--h:0.846"><img src="/img/cut/curl-man-m.webp" srcset="/img/cut/curl-man-m.webp 1x, /img/cut/curl-man.webp 2x" alt="" decoding="async"></span><b>Curl Man</b><span class="num">€20</span></a></li><li class="si-p"><a href="/en/products/curl-control"><span class="si-shelf" style="--h:0.897"><img src="/img/cut/curl-control-m.webp" srcset="/img/cut/curl-control-m.webp 1x, /img/cut/curl-control.webp 2x" alt="" decoding="async"></span><b>Curl Control</b><span class="num">€20</span></a></li><li class="si-p si-all"><a href="/en/shop"><b>Go to the shop</b><svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></a></li></ul><!--/gen:strip-->
       </section>
     </div>
   </div>
+
+  <section class="sec shops" aria-labelledby="shopsTitle">
+    <div class="wrap">
+      <p class="eyebrow rv">Online shop</p>
+      <h2 class="d h2" id="shopsTitle" style="margin-top:1rem"><span class="ln"><span class="rv">The shop</span></span><span class="ln"><span class="rv" style="--i:1"><em>Darta.</em></span></span></h2>
+      <div class="shops-row">
+        <a class="shop-tile rv" href="/en/shop#hairstyle"><img src="/img/spot/banco.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="shop-tile-t"><b>Hairstyle</b><span>Thomas's products for hair and beard.</span><span class="shop-tile-go">Go to the shop<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></span></span></a>
+        <a class="shop-tile shop-tile-soon rv" style="--i:1" href="/en/shop#outfit"><span class="shop-tile-t"><b>Outfit</b><span>Darta clothing is coming soon.</span><span class="shop-tile-go">Go to the shop<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></span></span></a>
+      </div>
+    </div>
+  </section>
 
   <section class="works" id="lavori" aria-labelledby="worksTitle">
     <div class="works-track">

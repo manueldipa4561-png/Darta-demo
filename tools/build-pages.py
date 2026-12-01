@@ -545,10 +545,13 @@ STRIP_RE = r'<!--gen:strip-->.*?<!--/gen:strip-->'
 
 
 def strip_html():
-    """The home's first scroll: the products in a row (js/shopintro.js slides it sideways while the section is pinned)."""
+    """The home's first scroll: the best sellers (catalog "best": true; all products until some are marked) standing on the shelf,
+    in a row that js/shopintro.js slides sideways while the section is pinned."""
+    best = [p for p in PRODUCTS if p.get('best')] or PRODUCTS
+    tall = {'pomata': 1.05, 'clay': 1.05, 'olio': 1.6, 'sale': 1.95, 'curlman': 1.65, 'curlcontrol': 1.75}   # true heights on the shelf (the old 3D scene's LOOK)
     items = ''.join(
-        f'<li class="si-p"><a href="{U("/prodotti/" + p["slug"])}"><img src="{cut(p, True)}" srcset="{cut(p, True)} 1x, {cut(p)} 2x" alt="" decoding="async">'
-        f'<b>{esc(p["name"])}</b><span class="num">{esc(price_text(p))}</span></a></li>' for p in PRODUCTS)
+        f'<li class="si-p"><a href="{U("/prodotti/" + p["slug"])}"><span class="si-shelf" style="--h:{tall.get(p["id"], 1.6) / 1.95:.3f}"><img src="{cut(p, True)}" srcset="{cut(p, True)} 1x, {cut(p)} 2x" alt="" decoding="async"></span>'
+        f'<b>{esc(p["name"])}</b><span class="num">{esc(price_text(p))}</span></a></li>' for p in best)
     more = f'<li class="si-p si-all"><a href="{U("/shop")}"><b>{esc(tr("Vai allo shop"))}</b>{icon("s-arrow")}</a></li>'
     return f'<!--gen:strip--><ul class="si-row" id="siRow">{items}{more}</ul><!--/gen:strip-->'
 

@@ -11,11 +11,15 @@
 .si-row::-webkit-scrollbar{display:none}
 .si-p{flex:none;width:min(clamp(210px,24vw,340px),calc((100svh - 300px)*.75));scroll-snap-align:start}
 .si-p a{display:grid;gap:.35rem;text-decoration:none}
-.si-p img{width:100%;aspect-ratio:3/4;height:auto;object-fit:contain;padding:12% 20%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);transition:transform .6s var(--ease)}
-.si-p a:hover img{transform:scale(1.02)}
+/* each product stands on the studio's shelf (img/counter-m.webp: the black wood niche with the LED strips, made with Higgsfield
+   from the salon's own shelf photos). The plank's top edge sits at 81% of the picture's height: the cutout's base goes there. */
+.si-shelf{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:#0d0c0b url(/img/counter-m.webp) 50% 100%/auto 100% no-repeat}
+.si-shelf::after{content:"";position:absolute;left:22%;right:22%;bottom:16.5%;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);pointer-events:none}   /* contact shadow on the plank */
+.si-shelf img{position:absolute;z-index:1;left:12%;right:12%;bottom:18%;width:76%;height:calc(var(--h,.8)*72%);object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55));transition:transform .6s var(--ease)}
+.si-p a:hover .si-shelf img{transform:translateY(-4px)}
 .si-p b{margin-top:.7rem;font:800 clamp(1.3rem,2vw,1.6rem)/1 var(--fd);text-transform:uppercase}
 .si-p span{color:var(--muted)}
-.si-all a{aspect-ratio:3/4;place-content:center;justify-items:center;gap:.8rem;border:1px solid var(--line);border-radius:var(--r)}
+.si-all a{aspect-ratio:3/4;background:var(--surface);place-content:center;justify-items:center;gap:.8rem;border:1px solid var(--line);border-radius:var(--r)}
 .si-all b{margin:0}
 .si-all .i{width:1.6rem;height:1.6rem}
 .si-live .si{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 150px) 0 32px;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
@@ -72,3 +76,17 @@
 
 @media(max-width:700px){.works-live .works-track{height:430svh}}
 
+
+/* ===== the two shops on the home page: hair products and clothing ===== */
+.shops-row{display:grid;gap:14px;margin-top:clamp(2rem,5vw,3rem)}
+@media(min-width:900px){.shops-row{grid-template-columns:1fr 1fr;gap:20px}}
+.shop-tile{position:relative;display:flex;align-items:flex-end;min-height:clamp(320px,42vw,520px);overflow:hidden;border-radius:var(--r);border:1px solid var(--line);background:var(--surface);text-decoration:none;isolation:isolate}
+.shop-tile img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.shop-tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 35%,rgba(11,11,10,.92))}
+.shop-tile:hover img{transform:scale(1.03)}
+.shop-tile:hover{border-color:rgba(239,233,223,.4)}
+.shop-tile-t{display:grid;gap:.5rem;padding:clamp(1.25rem,3vw,2rem)}
+.shop-tile-t b{font:800 clamp(2.8rem,8vw,4.6rem)/.9 var(--fd);text-transform:uppercase}
+.shop-tile-t>span{color:var(--muted);max-width:34ch}
+.shop-tile .shop-tile-go{display:inline-flex;align-items:center;gap:.5em;margin-top:.6rem;color:var(--text);font-weight:600}
+.shop-tile-soon{background:radial-gradient(70% 60% at 70% 30%,rgba(201,200,195,.08),transparent 70%),var(--surface)}
