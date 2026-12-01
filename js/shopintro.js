@@ -4,7 +4,7 @@
 (()=>{
 'use strict';
 const D=window.DARTA,{$,$$}=D;
-const root=document.documentElement,journey=$('#journey'),row=$('#siRow'),hero=$('#heroCopy'),head=$('.si-head'),hdr=$('#hdr'),dock=$('#dock');
+const root=document.documentElement,journey=$('#journey'),row=$('#siRow'),hero=$('#heroCopy'),pic=$('#heroPic'),head=$('.si-head'),hdr=$('#hdr'),dock=$('#dock');
 if(!journey||!row||!hero)return;
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const items=$$('.si-p',row);
@@ -13,7 +13,7 @@ const live=root.classList.contains('gl');   // set before first paint by the inl
 let start=0,end=0,centers=[],raf=0;
 function measure(){
   const w=innerWidth;
-  start=w*(w<700?.62:.5);                           // the first product peeks in beside the hero copy
+  start=w*1.02;                                     // the row waits just off the right edge: the salon photo stands beside the hero copy
   end=Math.min(0,w-row.scrollWidth-w*.08);          // the last tile ("Vai allo shop") ends near the right edge
   centers=items.map(li=>li.offsetLeft+li.offsetWidth/2);
   journey.style.height=live?`${Math.round(innerHeight+(start-end)*1.15)}px`:'';
@@ -30,6 +30,7 @@ function draw(){
   hero.style.opacity=(1-h).toFixed(3);
   hero.style.transform=`translate3d(${(-h*8).toFixed(2)}vw,0,0)`;
   hero.style.visibility=h>.99?'hidden':'visible';
+  if(pic){pic.style.opacity=(1-h).toFixed(3);pic.style.transform=`scale(${(1+h*.06).toFixed(3)})`}   // the salon recedes as the products arrive
   if(head)head.classList.toggle('on',h>.5);
   const x=start+(end-start)*cl(p/.88,0,1);         // the row arrives a little early and rests on the last tile
   row.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;

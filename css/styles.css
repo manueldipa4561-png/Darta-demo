@@ -77,7 +77,13 @@ svg.i{width:1.25em;height:1.25em;flex:none}
 .cta-row{display:flex;flex-wrap:wrap;gap:.75rem}
 .si-live #stage{position:sticky;top:0;height:100svh;overflow:clip}   /* clip, not hidden: focusing an off-screen product must not scroll the stage sideways */
 .si-live .hero-copy{position:absolute;inset:0;max-width:min(100%,720px)}
-@media(max-width:700px){.si-live .hero-copy{max-width:none;background:linear-gradient(90deg,var(--bg) 70%,transparent)}}
+@media(max-width:700px){.si-live .hero-copy{max-width:none}}
+/* the salon photo beside the hero copy, fading into the black on its left and bottom edges */
+.hero-pic{position:absolute;z-index:1;top:0;right:0;bottom:0;width:min(60vw,980px);pointer-events:none;will-change:opacity,transform;transform-origin:70% 40%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 12%,#000 72%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 12%,#000 72%,transparent);mask-composite:intersect}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:brightness(.78) contrast(1.08) saturate(.85)}
+@media(max-width:899px){.hero-pic{width:100%;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 45%,transparent 85%);mask-image:linear-gradient(transparent,#000 10%,#000 45%,transparent 85%)}}
 
 /* ===== sections ===== */
 section{position:relative}
@@ -124,8 +130,15 @@ section{position:relative}
 .mate{--c:var(--muted);container-type:inline-size}
 .mate .ini{position:absolute;top:-.12em;right:-.04em;font-family:var(--fd);font-weight:800;font-size:17rem;line-height:1;color:transparent;pointer-events:none;transition:transform .7s var(--ease)}
 .mate:hover .ini{transform:translate(-8px,6px)}
-/* three equals: plain dark cards, the initial as a faint outline */
-.mate .ini{-webkit-text-stroke:1.5px rgba(239,233,223,.16)}
+/* three equals: same size and button, each in its own warm finish (gold, copper, steel) with a barbering texture on the initial */
+.mate.m-thomas{--c:#e2b56b;background:radial-gradient(90% 70% at 85% 0%,rgba(226,181,107,.28),transparent 60%),linear-gradient(160deg,#3a2b14,#120f0b 72%);border-color:rgba(226,181,107,.35)}
+.mate.m-thomas .ini{-webkit-text-stroke:1.5px rgba(226,181,107,.55)}                                                       /* the blade edge: outline */
+.mate.m-mattia{--c:#e6936a;background:radial-gradient(90% 70% at 85% 0%,rgba(230,147,106,.26),transparent 60%),linear-gradient(160deg,#3d2017,#130e0c 72%);border-color:rgba(230,147,106,.32)}
+.mate.m-mattia .ini{background:linear-gradient(180deg,rgba(230,147,106,.6),transparent 82%);-webkit-background-clip:text;background-clip:text}   /* the skin fade: solid to nothing */
+.mate.m-rrapi{--c:#c3d0dc;background:radial-gradient(90% 70% at 85% 0%,rgba(195,208,220,.22),transparent 60%),linear-gradient(160deg,#2a3038,#0f1012 72%);border-color:rgba(195,208,220,.3)}
+.mate.m-rrapi .ini{background:repeating-linear-gradient(135deg,rgba(195,208,220,.5) 0 7px,transparent 7px 16px);-webkit-background-clip:text;background-clip:text}   /* the barber pole: stripes */
+.mate .h3{color:#fff}
+.mate p{color:#cfc9bf}
 .mate .role{color:var(--c);font-weight:600;font-size:.9375rem;margin-bottom:.25rem}
 .mate .h3{font-size:clamp(2rem,8vw,2.5rem);font-size:min(2.5rem,11.4cqw)}   /* follows the card width, so the longest name never wraps and the three stay on one baseline */
 .mate p{color:var(--muted);margin:.6rem 0 1.25rem;max-width:32ch}
@@ -151,7 +164,10 @@ section{position:relative}
 .plans-row{display:grid;gap:14px}
 @media(min-width:640px){.plans-row{grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}}
 .plan{display:flex;flex-direction:column;gap:1.1rem;padding:clamp(1.4rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
-.plan-premium{border-color:rgba(201,200,195,.45)}
+.plan-premium{--gold:#e2b56b;border-color:rgba(226,181,107,.6);background:radial-gradient(90% 70% at 90% 0%,rgba(226,181,107,.24),transparent 62%),linear-gradient(160deg,#2b2112,var(--surface) 70%);box-shadow:0 40px 80px -50px rgba(226,181,107,.45)}
+.plan-premium .h3,.plan-premium .h3 .i,.plan-premium .plan-perks .i{color:var(--gold)}
+.plan-premium .plan-soon{border-color:rgba(226,181,107,.5);color:var(--gold)}
+.plan-premium .plan-perks li{color:var(--text)}
 .plan-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
 .plan .h3{display:flex;align-items:center;gap:.5rem}
 .plan .h3 .i{width:1em;height:1em;color:var(--accent)}
