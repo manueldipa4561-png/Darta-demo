@@ -20,3 +20,4 @@ Notes
 - The corridor resamples every photo to a power of two (max 2048 px) and builds mipmaps, so big files stay crisp when shrunk. Files above 2048 px are downscaled on the GPU, there is no benefit in going past ~3000 px.
 - Export WebP at quality 82-88. A 2400 px photo is typically 150-300 KB.
 - Current photos are only 463 px wide, which is why the entrance looks soft when it fills the screen.
+| Home shop tiles | `img/shop/hairstyling.webp`, `img/shop/outfit.webp` (1400 px) and `-m` (800 px) | Higgsfield GPT Image 2.6, 1 Dec 2026, from the studio shelf (`counter.webp`), the real lineup (`spot/banco.webp`), the logo and Pinterest rail references. The hoodie is a preview of the coming clothing line, not a real product. Known slip: the Hair Powder Clay label reads "Tenuta extra forte" (the real pack says "Volumizzante"). |
