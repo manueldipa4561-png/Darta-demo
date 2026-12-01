@@ -53,6 +53,16 @@ $$('#clubs li').forEach(li=>clubIO.observe(li));
   D.openStatus=update;                                    // update(date) lets tests check any moment
 })();
 
+/* header menu (a <details>, so it opens with no script): closes on a link, a click outside or Escape */
+(()=>{
+  const m=$('#mnu');if(!m)return;
+  const close=()=>{m.open=false};
+  m.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+  document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))close()});
+  m.addEventListener('focusout',e=>{if(m.open&&e.relatedTarget&&!m.contains(e.relatedTarget))close()});   // tabbing out closes it too
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){close();$('summary',m).focus()}});
+})();
+
 /* motion layer */
 D.motion&&D.motion.init();
 

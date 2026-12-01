@@ -17,13 +17,13 @@
 <link rel="icon" href="/img/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/BarlowCondensed-800.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/Barlow-400.woff2" crossorigin>
-<link rel="preload" as="image" href="/img/p/beard-oil-a.webp" imagesrcset="/img/p/beard-oil-a.webp 640w, /img/p/beard-oil-a-lg.webp 1280w" imagesizes="(min-width:900px) 48vw, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="/img/cut/beard-oil.webp" fetchpriority="high">
 <link rel="preload" as="fetch" href="/data/catalog.json" crossorigin="anonymous">
 <link rel="preload" as="fetch" href="/data/catalog.en.json" crossorigin="anonymous">
 <script>/* set layout flags before first paint: GL corridor, first-visit curtain */(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('gl');try{if(location.pathname.length<2&&!sessionStorage.getItem('darta-seen')&&!location.hash){d.classList.add('intro');sessionStorage.setItem('darta-seen','1')}}catch(e){}}})(document.documentElement)</script>
-<link rel="stylesheet" href="/css/styles.css?v=f9c35c25">
-<link rel="stylesheet" href="/css/shop.css?v=a8d35c03">
-<link rel="stylesheet" href="/css/pages.css?v=0b70ce44">
+<link rel="stylesheet" href="/css/styles.css?v=926e2551">
+<link rel="stylesheet" href="/css/shop.css?v=03fe7915">
+<link rel="stylesheet" href="/css/pages.css?v=a7ccf384">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Beard Oil", "description": "A nourishing beard serum: a few pumps to soften the beard and give it a neat finish.", "image": "/img/p/beard-oil-a.webp", "brand": {"@type": "Brand", "name": "Darta Barber Studio"}, "offers": {"@type": "Offer", "priceCurrency": "EUR", "price": "15.00", "availability": "https://schema.org/InStock", "url": "/en/products/beard-oil"}}</script>
 </head>
 <body class="page-inner page-product">
@@ -56,7 +56,14 @@
 
 <header class="hdr" id="hdr">
   <a class="logo" href="/en/" aria-label="Darta Barber Studio, home"><img src="/img/logo-darta.webp" alt="Darta Barber Studio" width="950" height="411"></a>
-  <nav aria-label="Main"><a href="/en/#lavori">Work</a><a href="/en/shop">Shop</a><a href="/en/services">Services</a><a href="/en/#storia">Story</a><a href="/en/#orari">Hours</a></nav>
+  <details class="mnu" id="mnu"><summary>Menu<svg class="i" aria-hidden="true"><use href="#s-chev-r"/></svg></summary>
+    <nav class="mnu-panel" aria-label="Main">
+      <p class="mnu-h">Shop</p>
+      <a href="/en/shop#hairstyle">Hairstyling</a><a href="/en/shop#outfit">Outfit</a>
+      <p class="mnu-h">Salon</p>
+      <a href="/en/services">Services</a><a href="/en/#lavori">Work</a><a href="/en/#storia">Story</a><a href="/en/#orari">Hours</a>
+    </nav>
+  </details>
   <div class="hdr-r">
     <a class="lang-sw" id="langSw" href="/prodotti/beard-oil" hreflang="it" lang="it" aria-label="Leggi il sito in italiano">IT</a>
     <span class="chip" id="hdrOpen" role="status"><i></i><span>Hours</span></span>
@@ -71,7 +78,7 @@
     <div class="pp-grid">
       <div class="pdp-stage pp-stage" id="ppStage" style="--glow:214,140,40" data-use="/img/use/beard-oil.mp4">
         <span class="pdp-no">/03 · Beard</span>
-        <img class="pdp-fallback" id="ppFallback" src="/img/p/beard-oil-a.webp" srcset="/img/p/beard-oil-a.webp 640w, /img/p/beard-oil-a-lg.webp 1280w" sizes="(min-width:900px) 48vw, 100vw" alt="Beard Oil" width="640" height="640" fetchpriority="high">
+        <img class="pdp-fallback pdp-cut" id="ppFallback" src="/img/cut/beard-oil.webp" alt="Beard Oil" fetchpriority="high">
       </div>
       <div class="pp-info">
         
@@ -99,7 +106,7 @@
       <div><p class="kicker">At the studio</p><h2 class="d h2" id="ppSpotT">The real thing.</h2><p class="lead">The same one you'll find on the shelf at the studio, Via Gobetti 184.</p></div>
       <div class="pp-spot-media"><video class="pp-spot-v" id="ppSpot" muted playsinline loop preload="none" width="720" height="960" poster="/img/spot/beard-oil.webp" data-src="/img/spot/beard-oil.mp4" aria-label="Video: Beard Oil on the studio shelf"></video></div>
     </section>
-    <section class="pp-more" aria-labelledby="ppMoreTitle"><h2 class="h3" id="ppMoreTitle">Pair it with</h2><div class="more"><a class="mini" href="/en/products/hair-pomade"><img src="/img/p/hair-pomade-a-xs.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Hair Pomade</b><small>€15</small></span></a><a class="mini" href="/en/products/hair-powder-clay"><img src="/img/p/hair-powder-clay-a-xs.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Hair Powder Clay</b><small>€20</small></span></a><a class="mini" href="/en/products/eco-spray"><img src="/img/p/eco-spray-a-xs.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Eco Spray</b><small>€15</small></span></a></div></section>
+    <section class="pp-more" aria-labelledby="ppMoreTitle"><h2 class="h3" id="ppMoreTitle">Pair it with</h2><div class="more"><a class="mini" href="/en/products/hair-pomade"><img src="/img/cut/hair-pomade-m.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Hair Pomade</b><small>€15</small></span></a><a class="mini" href="/en/products/hair-powder-clay"><img src="/img/cut/hair-powder-clay-m.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Hair Powder Clay</b><small>€20</small></span></a><a class="mini" href="/en/products/eco-spray"><img src="/img/cut/eco-spray-m.webp" alt="" width="96" height="96" loading="lazy" decoding="async"><span><b>Eco Spray</b><small>€15</small></span></a></div></section>
     <p class="note shop-note">Product, price and description are examples for the demo, to be confirmed with the studio. No real payments.</p>
   </div>
 </main>
@@ -109,7 +116,6 @@
     <img src="/img/logo-darta.webp" alt="Darta Barber Studio" width="950" height="411" loading="lazy">
     <p>Darta Barber Studio, Via Piero Gobetti 184, Pescara.</p>
     <nav class="foot-nav" aria-label="Pages"><a href="/en/shop">Shop</a><a href="/en/services">Services</a><a href="/en/#orari">Hours</a><a href="/en/#storia">Story</a></nav>
-    <p class="credit">Demo made by <a href="https://puntoduestudio.it" target="_blank" rel="noopener"><svg class="pds" viewBox="10 23 80 54" aria-hidden="true"><defs><clipPath id="pdsA"><circle cx="37" cy="50" r="27"/></clipPath></defs><circle cx="37" cy="50" r="27" fill="#fff"/><circle cx="63" cy="50" r="27" fill="#ffe000"/><circle cx="63" cy="50" r="27" fill="#0034d6" clip-path="url(#pdsA)"/></svg>Punto Due Studio</a></p>
   </div>
 </footer>
 
@@ -205,14 +211,14 @@
 </dialog>
 
 
-<script defer src="/js/en.js?v=c146c39f"></script>
+<script defer src="/js/en.js?v=d98a21f8"></script>
 <script defer src="/js/vendor/anime.umd.min.js?v=99b376c4"></script>
-<script defer src="/js/core.js?v=e44cd281"></script>
+<script defer src="/js/core.js?v=4b08288d"></script>
 <script defer src="/js/store.js?v=95e81d00"></script>
 <script defer src="/js/pay.js?v=c0b6419f"></script>
 <script defer src="/js/cart.js?v=6e4e7199"></script>
 <script defer src="/js/motion.js?v=64437ee6"></script>
 <script defer src="/js/product.js?v=6b180deb"></script>
-<script defer src="/js/main.js?v=ed273be4"></script>
+<script defer src="/js/main.js?v=4b29db2b"></script>
 </body>
 </html>

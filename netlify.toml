@@ -114,6 +114,97 @@
   to = "/en/products/:slug.html"
   status = 200
 
+# Services cut to four on 1 Dec 2026: the old service pages send visitors to the price list.
+[[redirects]]
+  from = "/servizi/taglio-uomo"
+  to = "/servizi"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/taglio-uomo"
+  to = "/en/services"
+  status = 301
+
+[[redirects]]
+  from = "/servizi/skin-fade"
+  to = "/servizi"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/skin-fade"
+  to = "/en/services"
+  status = 301
+
+[[redirects]]
+  from = "/servizi/taglio-e-styling"
+  to = "/servizi"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/taglio-e-styling"
+  to = "/en/services"
+  status = 301
+
+[[redirects]]
+  from = "/servizi/taglio-bambino"
+  to = "/servizi"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/taglio-bambino"
+  to = "/en/services"
+  status = 301
+
+[[redirects]]
+  from = "/servizi/regolazione-barba"
+  to = "/servizi"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/regolazione-barba"
+  to = "/en/services"
+  status = 301
+
+[[redirects]]
+  from = "/servizi/barba-panno-caldo-e-lama"
+  to = "/servizi"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/barba-panno-caldo-e-lama"
+  to = "/en/services"
+  status = 301
+
+[[redirects]]
+  from = "/servizi/rasatura-tradizionale"
+  to = "/servizi"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/rasatura-tradizionale"
+  to = "/en/services"
+  status = 301
+
+[[redirects]]
+  from = "/servizi/taglio-e-barba"
+  to = "/servizi"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/taglio-e-barba"
+  to = "/en/services"
+  status = 301
+
+[[redirects]]
+  from = "/servizi/platino-e-taglio"
+  to = "/servizi"
+  status = 301
+
+[[redirects]]
+  from = "/en/services/platino-e-taglio"
+  to = "/en/services"
+  status = 301
+
 [[redirects]]
   from = "/en/services/:slug"
   to = "/en/services/:slug.html"

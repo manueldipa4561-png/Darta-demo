@@ -75,7 +75,7 @@ CAT_EN = json.loads(read('data/catalog.en.json'))
 SVC_EN = json.loads(read('data/services.en.json'))
 STAMP_RE = re.compile(r'((?:src|href)="/(?:js|css)/[^"?]+)(?:\?v=[0-9a-f]+)?"')      # an asset URL, with or without its ?v= stamp
 INDEX = STAMP_RE.sub(lambda m: m.group(1) + '"', read('index.html'))
-CAT = SVC = PRODUCTS = BYID = CATLABEL = GROUP = SERVICES = None
+CAT = SVC = PRODUCTS = BYID = CATLABEL = SERVICES = None
 
 
 def merged(base, over):
@@ -87,7 +87,7 @@ def merged(base, over):
 
 def set_lang(lang):
     """Points the generator at the Italian data or the English data (the Italian files with the translated fields laid on top)."""
-    global LANG, CAT, SVC, PRODUCTS, BYID, CATLABEL, GROUP, SERVICES
+    global LANG, CAT, SVC, PRODUCTS, BYID, CATLABEL, SERVICES
     LANG = lang
     CAT, SVC = CAT_IT, SVC_IT
     if lang == 'en':
@@ -95,12 +95,10 @@ def set_lang(lang):
                    cats=[dict(c, label=CAT_EN['cats'][c['id']]) for c in CAT_IT['cats']],
                    products=[merged(p, CAT_EN['products'][p['id']]) for p in CAT_IT['products']])
         SVC = dict(SVC_IT, note=SVC_EN['note'],
-                   groups=[merged(g, SVC_EN['groups'][g['id']]) for g in SVC_IT['groups']],
                    services=[merged(x, SVC_EN['services'][x['slug']]) for x in SVC_IT['services']])
     PRODUCTS = CAT['products']
     BYID = {p['id']: p for p in PRODUCTS}
     CATLABEL = {c['id']: c['label'] for c in CAT['cats']}
-    GROUP = {g['id']: g for g in SVC['groups']}
     SERVICES = SVC['services']
 
 
@@ -145,11 +143,16 @@ def related_products(p):
 
 
 def thumb(p, w='a'):
-    return f"/img/p/{p['slug']}-{w}.webp"
+    return f"/img/p/{p['slug']}-{w}.webp"   # the dark photographic poster: og:image and JSON-LD only
+
+
+def cut(p, small=False):
+    """The product cut out on transparency (img/cut/<slug>.webp, 1000 px tall; -m 560 px): what the light pages show."""
+    return f"/img/cut/{p['slug']}{'-m' if small else ''}.webp"
 
 
 def mini(p):
-    return (f'<a class="mini" href="/prodotti/{p["slug"]}"><img src="{thumb(p, "a-xs")}" alt="" width="96" height="96" loading="lazy" decoding="async">'
+    return (f'<a class="mini" href="/prodotti/{p["slug"]}"><img src="{cut(p, True)}" alt="" width="96" height="96" loading="lazy" decoding="async">'
             f'<span><b>{esc(p["name"])}</b><small>{esc(price_text(p))}</small></span></a>')
 
 
@@ -266,15 +269,12 @@ def card(p, i):
         buy = f'<button class="pcard-add" type="button" data-add="{p["id"]}" aria-label="{add_aria}">{icon("s-plus")}<span>{esc(tr("Aggiungi"))}</span></button>'
     else:
         buy = f'<a class="pcard-add" href="/prodotti/{p["slug"]}" aria-label="{choose_aria}">{icon("s-arrow")}<span>{esc(tr("Aggiungi"))}</span></a>'
-    loop = f'\n    <video class="pcard-vid" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="640" height="640" data-src="/img/v/{p["slug"]}.mp4"></video>' if os.path.exists(os.path.join(ROOT, 'img', 'v', p['slug'] + '.mp4')) else ''
     feature = ' feature' if p.get('items') else ''
     return f'''<article class="pcard rv shot{feature}" data-id="{p["id"]}" data-cat="{p["cat"]}" style="--i:{i % 3};--glow:{glow(p)}">
   <a class="pcard-media" href="/prodotti/{p["slug"]}" aria-label="{esc(label)}">
     <span class="pcard-no">/{p["no"]}</span>
     <span class="pcard-cat">{esc(CATLABEL.get(p["cat"], p["cat"]))}</span>
-    <span class="pcard-play" aria-hidden="true">{icon("i-play")}</span>
-    <img class="pcard-img a ready" src="{thumb(p)}" srcset="{thumb(p, 'a-sm')} 480w, {thumb(p)} 640w" sizes="(min-width:900px) 370px, 46vw" alt="" width="640" height="640" {'fetchpriority="high" ' if i < 2 else ''}loading="{'eager' if i < 3 else 'lazy'}" decoding="async">{loop}
-    <span class="pcard-glow" aria-hidden="true"></span>
+    <img class="pcard-img a ready" src="{cut(p, True)}" srcset="{cut(p, True)} 1x, {cut(p)} 2x" alt="" {'fetchpriority="high" ' if i < 2 else ''}loading="{'eager' if i < 3 else 'lazy'}" decoding="async">
     {badge}
   </a>
   <div class="pcard-body">
@@ -290,23 +290,23 @@ PERKS = (f'<ul class="perks"><li>{icon("s-store")}Ritiro gratis in salone</li><l
 def shop_page():
     filters = ''.join(f'<button class="fbtn" type="button" data-cat="{c["id"]}" aria-pressed="{"true" if c["id"] == "tutti" else "false"}">{esc(c["label"])}</button>' for c in CAT['cats'])
     cards = '\n'.join(card(p, i) for i, p in enumerate(PRODUCTS))
-    names = ''.join(f'<span>{esc(p["name"])}</span><i aria-hidden="true">&#10022;</i>' for p in PRODUCTS)
-    ticker = f'<div class="ticker" aria-hidden="true"><div class="ticker-track">{names}{names}</div></div>'
     main = f'''<main id="top">
   <section class="sec shop shop-top" aria-labelledby="shopTitle">
     <div class="wrap">
       {crumbs(('Shop', None))}
       <div class="shop-head">
         <div>
-          <p class="eyebrow rv">/ Shop online</p>
+          <p class="eyebrow rv">Shop online</p>
           <h1 class="d h2" id="shopTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Il banco</span></span><span class="ln"><span class="rv" style="--i:1">di <em>Thomas.</em></span></span></h1>
         </div>
         <div class="shop-side">
           <p class="lead rv">Quello che usa sulla poltrona, da portare a casa. Ritiro gratis in salone oppure spedizione in tutta Italia.</p>
           {PERKS}
+          <p class="note rv" style="margin-top:1rem">Resi: i prodotti aperti non si possono rendere. I capi di abbigliamento si rendono solo se non indossati, senza macchie e con l'etichetta.</p>
         </div>
       </div>
-      <div class="shop-film rv"><video class="shop-film-v" id="shopFilm" muted loop playsinline preload="none" width="1280" height="720" poster="/img/spot/banco.webp" data-src="/img/spot/banco.mp4" data-src-m="/img/spot/banco-m.mp4" tabindex="-1" aria-hidden="true"></video></div>
+      <h2 class="h3 shop-sec" id="hairstyle">Hairstyle</h2>
+      <div class="shop-banner rv"><img src="/img/shop/hairstyling-m.webp" srcset="/img/shop/hairstyling-m.webp 800w, /img/shop/hairstyling.webp 1400w" sizes="(min-width:1320px) 1200px, 92vw" alt="I prodotti Darta sullo scaffale del salone" width="1400" height="1045" loading="lazy" decoding="async"></div>
       <div class="shop-bar">
         <div class="filters" id="filters" role="group" aria-label="Filtra per categoria">{filters}</div>
         <p class="count num" id="shopCount" aria-live="polite">{esc(tr("{n} prodotti", n=len(PRODUCTS)))}</p>
@@ -314,7 +314,10 @@ def shop_page():
       <div class="shelf" id="shelf">
 {cards}
       </div>
-      {ticker}
+      <div class="shop-soon" id="outfit">
+        <h2 class="h3 shop-sec">Outfit</h2>
+        <p class="lead">L'abbigliamento Darta arriva presto.</p>
+      </div>
       <p class="note shop-note">Prodotti, prezzi e descrizioni sono d'esempio per la demo e da confermare con il salone. Nessun pagamento reale.</p>
     </div>
   </section>
@@ -326,7 +329,7 @@ def shop_page():
                 "Lo shop di Darta Barber Studio: pomata per capelli, polvere volumizzante, olio da barba, spray ecologico, fluido e controllo ricci. Ritiro gratis in salone o spedizione in Italia.",
                 'page-shop', main, ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'shop.js', 'main.js'], {'it': '/shop', 'en': '/en/shop'},
                 og=thumb(PRODUCTS[0]), jsonld=ld,
-                head_extra=f'\n<link rel="preload" as="image" href="{thumb(PRODUCTS[0])}" imagesrcset="{thumb(PRODUCTS[0], "a-sm")} 480w, {thumb(PRODUCTS[0])} 640w" imagesizes="(min-width:900px) 370px, 46vw" fetchpriority="high">')
+                head_extra=f'\n<link rel="preload" as="image" href="{cut(PRODUCTS[0], True)}" fetchpriority="high">')
 
 
 # ---------------------------------------------------------------- product pages
@@ -379,7 +382,7 @@ def product_page(p):
     <div class="pp-grid">
       <div class="pdp-stage pp-stage" id="ppStage" style="--glow:{glow(p)}"{use_attr}>
         <span class="pdp-no">/{p["no"]} · {esc(CATLABEL.get(p["cat"], p["cat"]))}</span>
-        <img class="pdp-fallback" id="ppFallback" src="{thumb(p)}" srcset="{thumb(p)} 640w, {thumb(p, "a-lg")} 1280w" sizes="(min-width:900px) 48vw, 100vw" alt="{esc(p["name"])}" width="640" height="640" fetchpriority="high">
+        <img class="pdp-fallback pdp-cut" id="ppFallback" src="{cut(p)}" alt="{esc(p["name"])}" fetchpriority="high">
       </div>
       <div class="pp-info">
         {badge}
@@ -414,7 +417,7 @@ def product_page(p):
     return page(f'{p["name"]} | Shop Darta Barber Studio', f'{p["name"]}: {p["short"]} {p["desc"]}'[:300], 'page-product', main,
                 ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'product.js', 'main.js'],
                 {'it': f'/prodotti/{p["slug"]}', 'en': f'/en/products/{p["slug"]}'}, og=thumb(p), jsonld=ld,
-                head_extra=f'\n<link rel="preload" as="image" href="{thumb(p)}" imagesrcset="{thumb(p)} 640w, {thumb(p, "a-lg")} 1280w" imagesizes="(min-width:900px) 48vw, 100vw" fetchpriority="high">')   # same choice as the stage photo, so it is fetched once
+                head_extra=f'\n<link rel="preload" as="image" href="{cut(p)}" fetchpriority="high">')
 
 
 # ---------------------------------------------------------------- order confirmation (Stripe sends the customer back here)
@@ -429,13 +432,6 @@ def order_page():
         <p class="mono num" id="ordNo" hidden></p>
         <p id="ordTxt"></p>
         <ul class="done-list" id="ordList"></ul>
-        <div class="cta-row" id="ordCard" hidden>
-          <button type="button" class="btn btn-p" id="ordWallet">Aggiungi la Darta Card al Wallet</button>
-        </div>
-        <div class="lc-pick" id="ordPick" role="group" aria-label="Scegli il wallet" hidden>
-          <button type="button" class="btn btn-g" data-wallet="apple">Apple Wallet</button>
-          <button type="button" class="btn btn-g" data-wallet="google">Google Wallet</button>
-        </div>
         <div class="cta-row">
           <a class="btn btn-p" id="ordRetry" href="/shop#carrello" hidden>Torna al carrello</a>
           <a class="btn btn-p" href="/shop">Torna allo shop</a>
@@ -446,24 +442,23 @@ def order_page():
   </section>
 </main>'''
     return page('Il tuo ordine | Darta Barber Studio', 'Conferma del tuo ordine su Darta Barber Studio.', 'page-order', main,
-                ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'wallet.js', 'order.js', 'main.js'], {'it': '/ordine', 'en': '/en/order'}, preload_catalog=False)
+                ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'order.js', 'main.js'], {'it': '/ordine', 'en': '/en/order'}, preload_catalog=False)
 
 
 # ---------------------------------------------------------------- services
 def svc_price(s):
+    if s.get('price') is None:
+        return tr('Prezzo in arrivo')
     return tr('da {price}', price=eur(s['price'])) if s.get('from') else eur(s['price'])
 
 
 def svc_row(s, tag='a'):
     return (f'<a class="row" href="/servizi/{s["slug"]}"><span class="n">{esc(s["name"])}</span><span class="t">{esc(s["time"])}</span>'
-            f'<span class="p num">{esc(svc_price(s))}</span></a>')
+            f'<span class="p num{" soon" if s.get("price") is None else ""}">{esc(svc_price(s))}</span></a>')
 
 
 def services_page():
-    groups = ''
-    for g in SVC['groups']:
-        rows = ''.join(svc_row(s) for s in SERVICES if s['group'] == g['id'])
-        groups += f'<div class="grp rv" id="{g["id"]}"><h2 class="h3">{esc(g["label"])}</h2>{rows}</div>\n'
+    groups = '<div class="grp rv">' + ''.join(svc_row(s) for s in SERVICES) + '</div>\n'
     main = f'''<main id="top" class="svc-page">
   <section class="sec" aria-labelledby="svcPageTitle">
     <div class="wrap">
@@ -484,33 +479,30 @@ def services_page():
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'url': U(f'/servizi/{s["slug"]}'), 'name': s['name']} for i, s in enumerate(SERVICES)]}
     return page('Servizi e listino | Darta Barber Studio, Pescara',
-                'Servizi di Darta Barber Studio: taglio uomo, skin fade, barba a lama, rasatura tradizionale, combo. Prezzi e durate, prenota dall\'app.',
+                'Servizi di Darta Barber Studio: capelli, barba, combo e decolorazione. Prenota dall\'app.',
                 'page-services', main, ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'main.js'], {'it': '/servizi', 'en': '/en/services'},
                 jsonld=ld, preload_catalog=False)
 
 
 def service_page(s):
-    g = GROUP[s['group']]
     steps = ''.join(f'<li>{esc(t)}</li>' for t in s['steps'])
     pairs = [BYID[i] for i in s['pairs'] if i in BYID]
     pairs_html = ''
     if pairs:
         pairs_html = ('<section class="pp-more" aria-labelledby="svcPairs"><h2 class="h3" id="svcPairs">Per tenerlo a casa</h2><div class="more">'
                       + ''.join(mini(x) for x in pairs) + '</div></section>')
-    same = [x for x in SERVICES if x['group'] == s['group'] and x['slug'] != s['slug']]
-    rest = [x for x in SERVICES if x['group'] != s['group']]
-    others = (same + rest)[:3]
+    others = [x for x in SERVICES if x['slug'] != s['slug']]
     others_html = '<section class="svc-more" aria-labelledby="svcOthers"><h2 class="h3" id="svcOthers">Altri servizi</h2><div class="menu-list">' + ''.join(svc_row(x) for x in others) + '</div></section>'
     main = f'''<main id="top" class="svc-page">
   <div class="wrap">
     {crumbs(('Servizi', '/servizi'), (s['name'], None))}
     <article class="svc-hero">
-      <p class="eyebrow">/ {esc(g["label"])}</p>
+      <p class="eyebrow">Servizi</p>
       <h1 class="d pdp-h svc-h">{esc(s["name"])}</h1>
       <p class="svc-tag">{esc(s["tag"])}</p>
       <ul class="svc-meta"><li><span>Durata</span><b>{esc(s["time"])}</b></li><li><span>Prezzo</span><b class="num">{esc(svc_price(s))}</b></li></ul>
       <p class="lead">{esc(s["desc"])}</p>
-      <div class="cta-row"><button type="button" class="btn btn-p" data-book data-service="{esc(s["name"])}">{icon("i-cal")}Prenota questo servizio</button><a class="btn btn-g" href="/servizi">Tutti i servizi</a></div>
+      <div class="cta-row"><button type="button" class="btn btn-p" data-book data-service="{esc(s.get("app", s["name"]))}">{icon("i-cal")}Prenota questo servizio</button><a class="btn btn-g" href="/servizi">Tutti i servizi</a></div>
     </article>
     <section class="svc-steps" aria-labelledby="svcSteps"><h2 class="h3" id="svcSteps">Come si svolge</h2><ol>{steps}</ol></section>
     {pairs_html}
@@ -518,10 +510,11 @@ def service_page(s):
     <p class="note shop-note">{esc(SVC["note"])}</p>
   </div>
 </main>'''
-    ld = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'], 'description': s['desc'], 'serviceType': g['label'],
+    ld = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'], 'description': s['desc'],
           'provider': {'@type': 'HairSalon', 'name': 'Darta Barber Studio',
-                       'address': {'@type': 'PostalAddress', 'streetAddress': 'Via Piero Gobetti 184', 'postalCode': '65129', 'addressLocality': 'Pescara', 'addressCountry': 'IT'}},
-          'offers': {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': f'{s["price"] / 100:.2f}'}}
+                       'address': {'@type': 'PostalAddress', 'streetAddress': 'Via Piero Gobetti 184', 'postalCode': '65129', 'addressLocality': 'Pescara', 'addressCountry': 'IT'}}}
+    if s.get('price') is not None:
+        ld['offers'] = {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': f'{s["price"] / 100:.2f}'}
     return page(tr('{name} | Servizi Darta Barber Studio', name=s['name']), f'{s["name"]}, {s["time"]}, {svc_price(s)}. {s["desc"]}'[:300], 'page-service', main,
                 ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'main.js'], {'it': f'/servizi/{s["slug"]}', 'en': f'/en/services/{s["slug"]}'},
                 jsonld=ld, preload_catalog=False)
@@ -529,13 +522,8 @@ def service_page(s):
 
 # ---------------------------------------------------------------- home page
 def groups_html():
-    """The service-group teaser of the home page, kept in sync with the data."""
-    items = ''
-    for g in SVC['groups']:
-        ss = [x for x in SERVICES if x['group'] == g['id']]
-        lowest = min(x['price'] for x in ss)
-        count = tr('{n} servizi · da {price}' if len(ss) != 1 else '{n} servizio · da {price}', n=len(ss), price=eur(lowest))
-        items += f'<li><a href="/servizi#{g["id"]}"><b>{esc(g["label"])}</b><span>{esc(count)}</span></a></li>'
+    """The services teaser of the home page, kept in sync with the data."""
+    items = ''.join(f'<li><a href="{U("/servizi/" + x["slug"])}"><b>{esc(x["name"])}</b><span>{esc(svc_price(x))}</span></a></li>' for x in SERVICES)
     return f'<!--gen:svc-groups--><ul class="svc-groups rv">{items}</ul><!--/gen:svc-groups-->'
 
 
@@ -543,35 +531,33 @@ GROUPS_RE = r'<!--gen:svc-groups-->.*?<!--/gen:svc-groups-->'
 
 
 def plans_html():
-    """The two Darta memberships (home and shop), from the plans in data/catalog.json. The buttons are wired in js/pay.js."""
+    """The two monthly memberships (home and shop), from the plans in data/catalog.json: shown, not on sale yet
+    (no data-plan buttons, so js/pay.js wires nothing)."""
     cards = ''
     for i, p in enumerate(CAT_IT['plans']):
         tier = p['name'].replace('Darta ', '')
         crown = '<svg class="i" aria-hidden="true"><use href="#i-crown"/></svg>' if p['id'] == 'premium' else ''
         perks = ''.join(f'<li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>{esc(x)}</li>' for x in p['perks'])
         cards += f'''<article class="plan plan-{p["id"]} rv" style="--i:{i}">
-          <h3 class="h3">{crown}{esc(tier)}</h3>
+          <div class="plan-top"><h3 class="h3">{crown}{esc(tier)}</h3><span class="plan-soon">{esc(tr("In arrivo"))}</span></div>
           <p class="plan-price"><b class="num">{esc(eur(p["price"]))}</b><span>/{esc(tr("mese"))}</span></p>
-          <p class="plan-renew">Rinnovo automatico ogni mese. Disdici quando vuoi.</p>
           <ul class="plan-perks">{perks}</ul>
-          <button type="button" class="btn {"btn-p" if p["id"] == "premium" else "btn-g"}" data-plan="{p["id"]}">{esc(tr("Attiva {name}", name=tier))}</button>
         </article>'''
     return f'''<!--gen:plans--><section class="sec plans" id="abbonamenti" aria-labelledby="plansTitle">
-    <div class="wrap">
-      <p class="eyebrow rv">Abbonamento mensile</p>
-      <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Sempre</span></span><span class="ln"><span class="rv" style="--i:1"><em>in ordine.</em></span></span></h2>
-      <p class="lead rv">Tagli ogni mese, sconti sui prodotti Darta e la tua Darta Card. Si rinnova in automatico, disdici quando vuoi.</p>
+    <div class="wrap plans-grid">
+      <div>
+        <p class="eyebrow rv">Abbonamento mensile</p>
+        <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">In</span></span><span class="ln"><span class="rv" style="--i:1"><em>arrivo.</em></span></span></h2>
+        <p class="lead rv">L'abbonamento mensile di Darta arriva presto.</p>
+      </div>
       <div class="plans-row">
         {cards}
       </div>
-      <p class="note plans-note">Valido con tutti i barber. I servizi non usati non passano al mese dopo. Paghi con carta, Apple Pay o Google Pay sulla pagina sicura di Stripe.</p>
     </div>
   </section><!--/gen:plans-->'''
 
 
 PLANS_RE = r'<!--gen:plans-->.*?<!--/gen:plans-->'
-
-
 def home_page():
     """index.html (Italian, hand written) or its English twin, translated from it."""
     html = re.sub(GROUPS_RE, lambda m: groups_html(), INDEX, flags=re.S)

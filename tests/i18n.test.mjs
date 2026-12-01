@@ -120,7 +120,7 @@ test('each page links to its twin in the other language, and says so with hrefla
   const pairs = [['index.html', 'en/index.html', '/', '/en/'], ['shop.html', 'en/shop.html', '/shop', '/en/shop'],
     ['servizi.html', 'en/services.html', '/servizi', '/en/services'], ['ordine.html', 'en/order.html', '/ordine', '/en/order'],
     ['prodotti/hair-pomade.html', 'en/products/hair-pomade.html', '/prodotti/hair-pomade', '/en/products/hair-pomade'],
-    ['servizi/skin-fade.html', 'en/services/skin-fade.html', '/servizi/skin-fade', '/en/services/skin-fade']];
+    ['servizi/capelli.html', 'en/services/capelli.html', '/servizi/capelli', '/en/services/capelli']];
   for (const [itFile, enFile, itUrl, enUrl] of pairs) {
     const it = read(itFile), en = read(enFile);
     assert.match(it, new RegExp(`<a class="lang-sw"[^>]*href="${enUrl}"[^>]*hreflang="en"`), itFile);
@@ -142,12 +142,12 @@ test('English product and service pages use the translated copy', () => {
   assert.match(pomade, /How to use/);
   assert.match(pomade, /Add <span class="opt">to cart<\/span> · €15/);
   assert.ok(!/Pomata|Aggiungi|carrello/.test(pomade.replace(/<script[\s\S]*?<\/script>/g, '')));
-  const fade = read('en/services/skin-fade.html');
-  assert.match(fade, /Book this service/);
-  assert.match(fade, /data-service="Skin fade"/);
-  assert.match(read('en/services/taglio-e-barba.html'), /Haircut &amp; beard/);
-  assert.match(read('en/services.html'), /from €60|€35/);
-  assert.match(read('en/index.html'), /3 services · from €12|4 services · from €15/);
+  const hair = read('en/services/capelli.html');
+  assert.match(hair, /Book this service/);
+  assert.match(hair, /data-service="Taglio e Shampoo Uomo"/);   // named as in the booking app, which is in Italian
+  assert.match(read('en/services/decolorazione.html'), /Bleaching/);
+  assert.match(read('en/services.html'), /Price coming soon/);
+  assert.match(read('en/index.html'), /<b>Combo<\/b><span>€30<\/span>/);
 });
 
 test('the English dictionary file for the scripts is generated and complete', () => {
@@ -168,7 +168,7 @@ test('every script and stylesheet is stamped with ?v=<hash>, because netlify.tom
     if (statSync(join(root, rel)).isDirectory()) walk(rel); else if (n.endsWith('.html')) pages.push(rel);
   });
   walk('');
-  assert.ok(pages.length > 30, `found ${pages.length} pages`);
+  assert.ok(pages.length > 25, `found ${pages.length} pages`);
   for (const f of pages) {
     const html = read(f);
     for (const m of html.matchAll(/(?:src|href)="(\/(?:js|css)\/[^"]+)"/g)) assert.match(m[1], /\?v=[0-9a-f]{8}$/, `${f}: ${m[1]}`);
