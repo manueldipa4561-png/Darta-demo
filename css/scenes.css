@@ -1,14 +1,14 @@
 /* Darta scenes: the shop intro (inside the hero stage) and the Lavori deck.
-   Default = a plain, readable static layout. js adds .si-live / .works-live to switch to the pinned scroll versions. */
-
+   Default = a plain, readable static layout. js adds .works-live to switch the Lavori deck to its pinned scroll version. */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* ===== first scroll: the product row (static and swipeable by default; js/shopintro.js adds .si-live and moves it) ===== */
+/* ===== the best sellers under the hero: a plain row, swipeable, each product on the studio shelf ===== */
 .si{position:relative;padding:calc(var(--sec)*.6) 0}
 .si-head{padding:0 var(--g);margin-bottom:1.6rem}
 .si-head .h3{margin-top:.6rem}
 .si-row{list-style:none;display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--g);scroll-padding:0 var(--g);scrollbar-width:none}
 .si-row::-webkit-scrollbar{display:none}
+@media(min-width:900px){.si-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:1320px;margin:0 auto;overflow:visible}.si-row .si-p{width:auto}}   /* desktop: the best sellers and the shop link side by side, nothing cut off */
 .si-p{flex:none;width:min(clamp(210px,24vw,340px),calc((100svh - 300px)*.75));scroll-snap-align:start}
 .si-p a{display:grid;gap:.35rem;text-decoration:none}
 /* each product stands on the studio's shelf (img/counter-m.webp: the black wood niche with the LED strips, made with Higgsfield
@@ -22,12 +22,6 @@
 .si-all a{aspect-ratio:3/4;background:var(--surface);place-content:center;justify-items:center;gap:.8rem;border:1px solid var(--line);border-radius:var(--r)}
 .si-all b{margin:0}
 .si-all .i{width:1.6rem;height:1.6rem}
-.si-live .si{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 150px) 0 32px;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
-.si-live .si-head{position:absolute;left:0;top:calc(env(safe-area-inset-top) + 96px);margin:0;opacity:0;transition:opacity .5s}
-.si-live .si-head.on{opacity:1}
-.si-live .si-row{overflow:visible;padding:0;scroll-snap-type:none;will-change:transform;pointer-events:auto}
-.si-live .si-p{transition:opacity .5s,transform .7s var(--ease)}
-.si-live .si-p:not(.on){opacity:.45;transform:scale(.9)}
 @media(max-width:700px){.si-p{width:min(64vw,calc((100svh - 300px)*.75))}}
 
 /* ===== lavori: the four cuts, a scroll-driven deck ===== */

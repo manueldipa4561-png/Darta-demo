@@ -83,7 +83,6 @@ window.DARTA_EN={
 "Troppi tentativi ravvicinati. Aspetta qualche minuto e riprova.":"Too many attempts in a row. Wait a few minutes and try again.",
 "Un attimo…":"One moment…",
 "Un prodotto del carrello non è più disponibile. Aggiorna il carrello.":"A product in your cart is no longer available. Refresh your cart.",
-"Vai allo shop":"Go to the shop",
 "Visualizzatore 3D: {name}. Trascina o usa le frecce per ruotare.":"3D viewer: {name}. Drag or use the arrow keys to rotate.",
 "[DEMO Punto Due Studio] Ordine {no}: {items}. Totale {total}. {how}.":"[DEMO Punto Due Studio] Order {no}: {items}. Total {total}. {how}.",
 "al carrello":"to cart",
