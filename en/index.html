@@ -23,9 +23,9 @@
 <link rel="preload" as="fetch" href="/data/catalog.json" crossorigin="anonymous">
 <link rel="preload" as="fetch" href="/data/catalog.en.json" crossorigin="anonymous">
 <script>/* set layout flags before first paint: GL corridor, first-visit curtain */(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('gl');try{if(location.pathname.length<2&&!sessionStorage.getItem('darta-seen')&&!location.hash){d.classList.add('intro');sessionStorage.setItem('darta-seen','1')}}catch(e){}}})(document.documentElement)</script>
-<link rel="stylesheet" href="/css/styles.css?v=496b4daa">
-<link rel="stylesheet" href="/css/shop.css?v=a8d35c03">
-<link rel="stylesheet" href="/css/scenes.css?v=37392533">
+<link rel="stylesheet" href="/css/styles.css?v=eb9f0cdf">
+<link rel="stylesheet" href="/css/shop.css?v=03fe7915">
+<link rel="stylesheet" href="/css/scenes.css?v=022ca7d6">
 </head>
 <body>
 
@@ -59,7 +59,14 @@
 
 <!--shared:header--><header class="hdr" id="hdr">
   <a class="logo" href="/en/" aria-label="Darta Barber Studio, home"><img src="/img/logo-darta.webp" alt="Darta Barber Studio" width="950" height="411"></a>
-  <nav aria-label="Main"><a href="/en/#lavori">Work</a><a href="/en/shop">Shop</a><a href="/en/services">Services</a><a href="/en/#storia">Story</a><a href="/en/#orari">Hours</a></nav>
+  <details class="mnu" id="mnu"><summary>Menu<svg class="i" aria-hidden="true"><use href="#s-chev-r"/></svg></summary>
+    <nav class="mnu-panel" aria-label="Main">
+      <p class="mnu-h">Shop</p>
+      <a href="/en/shop#hairstyle">Hairstyling</a><a href="/en/shop#outfit">Outfit</a>
+      <p class="mnu-h">Salon</p>
+      <a href="/en/services">Services</a><a href="/en/#lavori">Work</a><a href="/en/#storia">Story</a><a href="/en/#orari">Hours</a>
+    </nav>
+  </details>
   <div class="hdr-r">
     <a class="lang-sw" id="langSw" href="/" hreflang="it" lang="it" aria-label="Leggi il sito in italiano">IT</a>
     <span class="chip" id="hdrOpen" role="status"><i></i><span>Hours</span></span>
@@ -71,11 +78,7 @@
 <main id="top">
   <div id="journey">
     <div id="stage">
-      <picture><source media="(min-aspect-ratio: 23/20)" srcset="/img/sign-wide-m.webp 1600w, /img/sign-wide.webp 3200w" sizes="100vw" width="3200" height="1792"><img class="hero-img" src="/img/sign-hd.webp" srcset="/img/sign-m.webp 1400w, /img/sign-hd.webp 2400w" sizes="82vh" alt="The Darta Barber Studio sign on the studio wall" width="2400" height="2934" fetchpriority="high"></picture>
-      <i class="wipe" id="wipe" aria-hidden="true"></i>
-      <div id="glShop" aria-hidden="true"></div>
-      <canvas id="gl" role="img" aria-label="3D scene: the studio sign. Scroll to enter."></canvas>
-
+      <div class="hero-pic" id="heroPic"><img src="/img/salon.webp" srcset="/img/salon-m.webp 640w, /img/salon.webp 1100w" sizes="(min-width:900px) 58vw, 100vw" alt="The Darta studio at Via Gobetti 184" width="1100" height="1437" fetchpriority="high"></div>
       <div class="hero-copy" id="heroCopy">
         <p class="kicker rv">Barber studio <b></b> Pescara <b></b> Online shop</p>
         <h1 class="d h1"><span class="ln"><span class="rv">Cuts by</span></span><span class="ln"><span class="rv" style="--i:1"><em>champions.</em></span></span></h1>
@@ -85,23 +88,40 @@
           <a class="btn btn-g mag" href="/en/shop"><svg class="i"><use href="#s-bag"/></svg>Go to the shop</a>
         </div>
       </div>
-
-      <section class="si" id="shopIntro" aria-labelledby="siTitle">
-        <p class="si-kicker" aria-hidden="true">/ Online shop</p>
-        <a class="btn btn-g si-all" href="/en/shop" tabindex="-1" aria-hidden="true">All products<svg class="i"><use href="#s-arrow"/></svg></a>
-        <div class="si-words" id="siWords" aria-hidden="true"></div>
-        <div class="si-end" id="siEnd">
-          <h2 class="d h2" id="siTitle"><span class="ln"><span>Thomas's</span></span><span class="ln"><span><em>counter.</em></span></span></h2>
-          <p class="lead">What he uses in the chair, to take home. Free pickup at the studio or shipping across Italy.</p>
-          <ul class="perks">
-            <li><svg class="i" aria-hidden="true"><use href="#s-store"/></svg>Free pickup at the studio</li>
-            <li><svg class="i" aria-hidden="true"><use href="#s-truck"/></svg>Free shipping from €40</li>
-          </ul>
-          <div class="cta-row"><a class="btn btn-p" href="/en/shop">Go to the shop<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></a></div>
-        </div>
-      </section>
     </div>
   </div>
+
+  <section class="sec shops" aria-labelledby="shopsTitle">
+    <div class="wrap">
+      <p class="eyebrow rv">Online shop</p>
+      <h2 class="d h2" id="shopsTitle" style="margin-top:1rem"><span class="ln"><span class="rv">The shop</span></span><span class="ln"><span class="rv" style="--i:1"><em>Darta.</em></span></span></h2>
+      <div class="shops-row">
+        <a class="shop-tile rv" href="/en/shop#hairstyle"><img src="/img/shop/hairstyling-m.webp" srcset="/img/shop/hairstyling-m.webp 800w, /img/shop/hairstyling.webp 1400w" sizes="(min-width:900px) 46vw, 92vw" alt="" width="1400" height="1045" loading="lazy" decoding="async"><span class="shop-tile-t"><b>Hairstyling</b><span>Thomas's products for hair and beard.</span><span class="shop-tile-go">Go to the shop<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></span></span></a>
+        <a class="shop-tile rv" style="--i:1" href="/en/shop#outfit"><img src="/img/shop/outfit-m.webp" srcset="/img/shop/outfit-m.webp 800w, /img/shop/outfit.webp 1400w" sizes="(min-width:900px) 46vw, 92vw" alt="" width="1400" height="1045" loading="lazy" decoding="async"><span class="shop-tile-t"><b>Outfit</b><span>The Darta collection: tees, knitwear, overshirts and trousers.</span><span class="shop-tile-go">Go to the shop<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!--gen:plans--><section class="sec plans" id="abbonamenti" aria-labelledby="plansTitle">
+    <div class="wrap plans-grid">
+      <div>
+        <p class="eyebrow rv">Monthly membership</p>
+        <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Coming</span></span><span class="ln"><span class="rv" style="--i:1"><em>soon.</em></span></span></h2>
+        <p class="lead rv">Darta's monthly membership is coming soon.</p>
+      </div>
+      <div class="plans-row">
+        <article class="plan plan-essential rv" style="--i:0">
+          <div class="plan-top"><h3 class="h3">Essential</h3><span class="plan-soon">Coming soon</span></div>
+          <p class="plan-price"><b class="num">€34.90</b><span>/month</span></p>
+          <ul class="plan-perks"><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>2 cuts a month</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>15% off Darta products</li></ul>
+        </article><article class="plan plan-premium rv" style="--i:1">
+          <div class="plan-top"><h3 class="h3"><svg class="i" aria-hidden="true"><use href="#i-crown"/></svg>Premium</h3><span class="plan-soon">Coming soon</span></div>
+          <p class="plan-price"><b class="num">€54.90</b><span>/month</span></p>
+          <ul class="plan-perks"><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>2 cut and beard services a month</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>50% off Darta products</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>15% off clothing</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>Priority booking</li></ul>
+        </article>
+      </div>
+    </div>
+  </section><!--/gen:plans-->
 
   <section class="works" id="lavori" aria-labelledby="worksTitle">
     <div class="works-track">
@@ -167,25 +187,6 @@
       <li class="look rv" style="--i:3"><figure><span class="look-pic"><img src="/img/look/waves.webp" srcset="/img/look/waves-m.webp 480w, /img/look/waves.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt="Model with natural waves in the black VIVE FELIZ tee"><img class="look-back" aria-hidden="true" src="/img/look/waves-back.webp" srcset="/img/look/waves-back-m.webp 480w, /img/look/waves-back.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt=""></span><figcaption><strong>Natural waves</strong><span>Black VIVE FELIZ tee</span></figcaption></figure><p class="look-hair">In his hair: <a href="/en/products/curl-control">Curl Control</a></p></li>
       <li class="look rv" style="--i:4"><figure><img src="/img/look/side-part.webp" srcset="/img/look/side-part-m.webp 480w, /img/look/side-part.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt="Model with a side part in the black coach jacket"><figcaption><strong>Side part</strong><span>Black coach jacket</span></figcaption></figure><p class="look-hair">In his hair: <a href="/en/products/hair-powder-clay">Hair Powder Clay</a> + <a href="/en/products/eco-spray">Eco Spray</a></p></li>
     </ul>
-    <div class="wrap capi-wrap">
-      <h3 class="h3 rv">The pieces</h3>
-      <p class="lead rv">The whole collection, front and back.</p>
-      <ul class="capi" aria-label="The pieces in the collection">
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/coach-jacket.webp" srcset="/img/capi/coach-jacket-m.webp 360w, /img/capi/coach-jacket.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Black coach jacket"><img class="look-back" aria-hidden="true" src="/img/capi/coach-jacket-back.webp" srcset="/img/capi/coach-jacket-back-m.webp 360w, /img/capi/coach-jacket-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Black coach jacket</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/tee-vive-feliz.webp" srcset="/img/capi/tee-vive-feliz-m.webp 360w, /img/capi/tee-vive-feliz.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Black VIVE FELIZ tee"><img class="look-back" aria-hidden="true" src="/img/capi/tee-vive-feliz-back.webp" srcset="/img/capi/tee-vive-feliz-back-m.webp 360w, /img/capi/tee-vive-feliz-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Black VIVE FELIZ tee</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/tee-mas-amor.webp" srcset="/img/capi/tee-mas-amor-m.webp 360w, /img/capi/tee-mas-amor.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="White MÀS AMOR tee"><img class="look-back" aria-hidden="true" src="/img/capi/tee-mas-amor-back.webp" srcset="/img/capi/tee-mas-amor-back-m.webp 360w, /img/capi/tee-mas-amor-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>White MÀS AMOR tee</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/tee-grigio.webp" srcset="/img/capi/tee-grigio-m.webp 360w, /img/capi/tee-grigio.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Washed grey tee"><img class="look-back" aria-hidden="true" src="/img/capi/tee-grigio-back.webp" srcset="/img/capi/tee-grigio-back-m.webp 360w, /img/capi/tee-grigio-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Washed grey tee</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/tee-nera-usata.webp" srcset="/img/capi/tee-nera-usata-m.webp 360w, /img/capi/tee-nera-usata.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Black distressed tee"><img class="look-back" aria-hidden="true" src="/img/capi/tee-nera-usata-back.webp" srcset="/img/capi/tee-nera-usata-back-m.webp 360w, /img/capi/tee-nera-usata-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Black distressed tee</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/cardigan.webp" srcset="/img/capi/cardigan-m.webp 360w, /img/capi/cardigan.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Black knit cardigan"><img class="look-back" aria-hidden="true" src="/img/capi/cardigan-back.webp" srcset="/img/capi/cardigan-back-m.webp 360w, /img/capi/cardigan-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Black knit cardigan</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/longsleeve-stampa.webp" srcset="/img/capi/longsleeve-stampa-m.webp 360w, /img/capi/longsleeve-stampa.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Black printed long sleeve"><img class="look-back" aria-hidden="true" src="/img/capi/longsleeve-stampa-back.webp" srcset="/img/capi/longsleeve-stampa-back-m.webp 360w, /img/capi/longsleeve-stampa-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Black printed long sleeve</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/longsleeve-quadri-nera.webp" srcset="/img/capi/longsleeve-quadri-nera-m.webp 360w, /img/capi/longsleeve-quadri-nera.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Black long sleeve, plaid sleeves"><img class="look-back" aria-hidden="true" src="/img/capi/longsleeve-quadri-nera-back.webp" srcset="/img/capi/longsleeve-quadri-nera-back-m.webp 360w, /img/capi/longsleeve-quadri-nera-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Black long sleeve, plaid sleeves</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/longsleeve-quadri-bianca.webp" srcset="/img/capi/longsleeve-quadri-bianca-m.webp 360w, /img/capi/longsleeve-quadri-bianca.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="White long sleeve, plaid sleeves"><img class="look-back" aria-hidden="true" src="/img/capi/longsleeve-quadri-bianca-back.webp" srcset="/img/capi/longsleeve-quadri-bianca-back-m.webp 360w, /img/capi/longsleeve-quadri-bianca-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>White long sleeve, plaid sleeves</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/overshirt.webp" srcset="/img/capi/overshirt-m.webp 360w, /img/capi/overshirt.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Washed grey overshirt"><img class="look-back" aria-hidden="true" src="/img/capi/overshirt-back.webp" srcset="/img/capi/overshirt-back-m.webp 360w, /img/capi/overshirt-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Washed grey overshirt</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/longsleeve-nera.webp" srcset="/img/capi/longsleeve-nera-m.webp 360w, /img/capi/longsleeve-nera.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Black long sleeve"><img class="look-back" aria-hidden="true" src="/img/capi/longsleeve-nera-back.webp" srcset="/img/capi/longsleeve-nera-back-m.webp 360w, /img/capi/longsleeve-nera-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Black long sleeve</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/pantalone-bottoni.webp" srcset="/img/capi/pantalone-bottoni-m.webp 360w, /img/capi/pantalone-bottoni.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Grey trousers, side buttons"><img class="look-back" aria-hidden="true" src="/img/capi/pantalone-bottoni-back.webp" srcset="/img/capi/pantalone-bottoni-back-m.webp 360w, /img/capi/pantalone-bottoni-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Grey trousers, side buttons</p></li>
-        <li class="capo look"><span class="look-pic"><img src="/img/capi/pantalone-elastico.webp" srcset="/img/capi/pantalone-elastico-m.webp 360w, /img/capi/pantalone-elastico.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Grey trousers, elastic waist"><img class="look-back" aria-hidden="true" src="/img/capi/pantalone-elastico-back.webp" srcset="/img/capi/pantalone-elastico-back-m.webp 360w, /img/capi/pantalone-elastico-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Grey trousers, elastic waist</p></li>
-      </ul>
-    </div>
   </section>
 
   <section class="sec" id="servizi" aria-labelledby="svcTitle">
@@ -196,7 +197,7 @@
         <p class="lead rv">Haircut, beard or both. Every service has its own page: choose, then book in the app in seconds.</p>
         <div class="cta-row rv"><a class="btn btn-p" href="/en/services">All services</a><button type="button" class="btn btn-g" data-book><svg class="i"><use href="#i-cal"/></svg>Book</button></div>
       </div>
-      <!--gen:svc-groups--><ul class="svc-groups rv"><li><a href="/en/services#capelli"><b>Hair</b><span>4 services · from €15</span></a></li><li><a href="/en/services#barba"><b>Beard</b><span>3 services · from €12</span></a></li><li><a href="/en/services#combo"><b>Combos</b><span>2 services · from €35</span></a></li></ul><!--/gen:svc-groups-->
+      <!--gen:svc-groups--><ul class="svc-groups rv"><li><a href="/en/services/capelli"><b>Hair</b><span>€20</span></a></li><li><a href="/en/services/barba"><b>Beard</b><span>€20</span></a></li><li><a href="/en/services/combo"><b>Combo</b><span>€30</span></a></li><li><a href="/en/services/decolorazione"><b>Bleaching</b><span>Price coming soon</span></a></li></ul><!--/gen:svc-groups-->
     </div>
   </section>
 
@@ -237,83 +238,6 @@
     </div>
   </section>
 
-  <!--gen:plans--><section class="sec plans" id="abbonamenti" aria-labelledby="plansTitle">
-    <div class="wrap">
-      <p class="eyebrow rv">Monthly membership</p>
-      <h2 class="d h2" id="plansTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Always</span></span><span class="ln"><span class="rv" style="--i:1"><em>sharp.</em></span></span></h2>
-      <p class="lead rv">Cuts every month, discounts on Darta products and your own Darta Card. Renews automatically, cancel anytime.</p>
-      <div class="plans-row">
-        <article class="plan plan-essential rv" style="--i:0">
-          <h3 class="h3">Essential</h3>
-          <p class="plan-price"><b class="num">€34.90</b><span>/month</span></p>
-          <p class="plan-renew">Renews automatically every month. Cancel anytime.</p>
-          <ul class="plan-perks"><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>2 cuts a month</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>15% off Darta products</li></ul>
-          <button type="button" class="btn btn-g" data-plan="essential">Start Essential</button>
-        </article><article class="plan plan-premium rv" style="--i:1">
-          <h3 class="h3"><svg class="i" aria-hidden="true"><use href="#i-crown"/></svg>Premium</h3>
-          <p class="plan-price"><b class="num">€54.90</b><span>/month</span></p>
-          <p class="plan-renew">Renews automatically every month. Cancel anytime.</p>
-          <ul class="plan-perks"><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>2 cut and beard services a month</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>50% off Darta products</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>15% off clothing</li><li><svg class="i" aria-hidden="true"><use href="#s-check"/></svg>Priority booking</li></ul>
-          <button type="button" class="btn btn-p" data-plan="premium">Start Premium</button>
-        </article>
-      </div>
-      <p class="note plans-note">Valid with every barber. Unused services do not carry over to the next month. Pay by card, Apple Pay or Google Pay on Stripe's secure page.</p>
-    </div>
-  </section><!--/gen:plans-->
-
-  <section class="sec" id="card" aria-labelledby="cardTitle">
-    <div class="wrap club-grid">
-      <div>
-        <p class="eyebrow rv">Included with every membership</p>
-        <h2 class="d h2" id="cardTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Darta <em>card.</em></span></span></h2>
-        <p class="lead rv">Every membership comes with a Darta Card. Keep it in your phone's Wallet if you like. Only Darta can stamp it, in the studio, every time you get a cut.</p>
-        <div class="lc-stage rv">
-          <div class="lc" id="lc" data-f="onyx">
-            <div class="lc-sheen" aria-hidden="true"></div>
-            <div class="lc-top"><img src="/img/logo-darta.webp" alt="Darta" width="950" height="411" loading="lazy"><span class="lc-tier" id="lcTier">Member</span></div>
-            <div class="lc-mid"><span class="lc-k">Stamps</span><b class="lc-count num" id="lcCount">0<small>/10</small></b></div>
-            <div class="stamps" id="stamps"></div>
-            <div class="lc-bot">
-              <div><span class="lc-k">Cardholder</span><b class="lc-name" id="lcName">Your name</b></div>
-              <div><span class="lc-k">Barber</span><b class="lc-barber" id="lcBarber">Thomas</b></div>
-              <div class="lc-no num"><span class="lc-k">N.</span><b>0184</b></div>
-            </div>
-          </div>
-        </div>
-        <p class="lc-msg">The tenth haircut is free.</p>
-        <div class="lc-actions">
-          <a class="btn btn-p" href="#abbonamenti">Choose a membership<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></a>
-        </div>
-      </div>
-      <div class="lc-edit" id="lcEdit" role="group" aria-label="Customise your Darta Card">
-        <h3 class="h3">Customise it</h3>
-        <label class="fld"><span>Name on the card</span><input type="text" id="inName" maxlength="16" autocomplete="off" placeholder="E.g. Lorenzo"></label>
-        <fieldset class="fld"><legend>Finish</legend>
-          <div class="chips" id="inFinish">
-            <label><input type="radio" name="f" value="onyx" checked><span><i class="sw sw-onyx"></i>Onyx</span></label>
-            <label><input type="radio" name="f" value="gobetti"><span><i class="sw sw-gobetti"></i>Gobetti</span></label>
-            <label><input type="radio" name="f" value="chrome"><span><i class="sw sw-chrome"></i>Chrome</span></label>
-            <label><input type="radio" name="f" value="holo"><span><i class="sw sw-holo"></i>Holo</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="fld"><legend>Stamp icon</legend>
-          <div class="chips" id="inIcon">
-            <label><input type="radio" name="ic" value="scissors" checked><span><svg class="i"><use href="#i-scissors"/></svg>Scissors</span></label>
-            <label><input type="radio" name="ic" value="bolt"><span><svg class="i"><use href="#i-bolt"/></svg>Bolt</span></label>
-            <label><input type="radio" name="ic" value="crown"><span><svg class="i"><use href="#i-crown"/></svg>Crown</span></label>
-            <label><input type="radio" name="ic" value="fire"><span><svg class="i"><use href="#i-fire"/></svg>Fire</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="fld"><legend>Your barber</legend>
-          <div class="chips" id="inBarber">
-            <label><input type="radio" name="b" value="Thomas" checked><span>Thomas</span></label>
-            <label><input type="radio" name="b" value="Mattia"><span>Mattia</span></label>
-            <label><input type="radio" name="b" value="Rrapi"><span>Rrapi</span></label>
-          </div>
-        </fieldset>
-      </div>
-    </div>
-  </section>
 
   <section class="sec" id="orari">
     <div class="wrap info-grid">
@@ -348,7 +272,6 @@
     <img src="/img/logo-darta.webp" alt="Darta Barber Studio" width="950" height="411" loading="lazy">
     <p>Darta Barber Studio, Via Piero Gobetti 184, Pescara.</p>
     <nav class="foot-nav" aria-label="Pages"><a href="/en/shop">Shop</a><a href="/en/services">Services</a><a href="/en/#orari">Hours</a><a href="/en/#storia">Story</a></nav>
-    <p class="credit">Demo made by <a href="https://puntoduestudio.it" target="_blank" rel="noopener"><svg class="pds" viewBox="10 23 80 54" aria-hidden="true"><defs><clipPath id="pdsA"><circle cx="37" cy="50" r="27"/></clipPath></defs><circle cx="37" cy="50" r="27" fill="#fff"/><circle cx="63" cy="50" r="27" fill="#ffe000"/><circle cx="63" cy="50" r="27" fill="#0034d6" clip-path="url(#pdsA)"/></svg>Punto Due Studio</a></p>
   </div>
 </footer><!--/shared:footer-->
 
@@ -444,17 +367,15 @@
 </dialog>
 <!--/shared:dialogs-->
 
-<script defer src="/js/en.js?v=c146c39f"></script>
+<script defer src="/js/en.js?v=d98a21f8"></script>
 <script defer src="/js/vendor/anime.umd.min.js?v=99b376c4"></script>
-<script defer src="/js/core.js?v=e44cd281"></script>
+<script defer src="/js/core.js?v=4b08288d"></script>
 <script defer src="/js/store.js?v=95e81d00"></script>
 <script defer src="/js/pay.js?v=c0b6419f"></script>
 <script defer src="/js/cart.js?v=6e4e7199"></script>
 <script defer src="/js/motion.js?v=64437ee6"></script>
-<script defer src="/js/club.js?v=90190813"></script>
-<script defer src="/js/journey.js?v=607d5d6e"></script>
-<script defer src="/js/shopintro.js?v=81412b73"></script>
+<script defer src="/js/shopintro.js?v=0f3bd7ba"></script>
 <script defer src="/js/works.js?v=36f25944"></script>
-<script defer src="/js/main.js?v=ed273be4"></script>
+<script defer src="/js/main.js?v=4b29db2b"></script>
 </body>
 </html>

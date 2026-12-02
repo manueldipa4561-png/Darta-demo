@@ -6,7 +6,7 @@
 :root{
   --bg:#0b0b0a; --bg2:#121210; --surface:#171715; --line:#2b2a27;
   --text:#efe9df; --muted:#aaa498; --dim:#8a857c;
-  --accent:#6cc0b8; /* teal of the Via Gobetti wall sign: the only accent */
+  --accent:#c9c8c3; /* light gray: the only accent (it replaced the teal of the wall sign, Dec 2026) */
   --r:14px; --pill:999px;
   --g:clamp(20px,5vw,64px);
   --sec:clamp(5.5rem,15vw,10rem);
@@ -51,53 +51,36 @@ svg.i{width:1.25em;height:1.25em;flex:none}
 .hdr{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:calc(env(safe-area-inset-top) + 14px) var(--g) 14px;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
 .hdr.solid{background:rgba(11,11,10,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--line)}
 .hdr .logo img{width:clamp(104px,26vw,138px);height:auto}
-.hdr nav{display:none;gap:2rem;font:500 .9375rem/1 var(--fb);color:var(--muted)}
-.hdr nav a:hover{color:var(--text)}
 .hdr .btn{min-height:44px;padding:0 1.25em;font-size:.9375rem}
-@media(min-width:900px){.hdr nav{display:flex}}
+/* the menu: a <details> dropdown on every screen size (closes on outside click / Escape in js/main.js) */
+.hdr .logo{margin-right:auto}
+.mnu{position:relative;margin-right:.6rem}
+.mnu summary{list-style:none;display:inline-flex;align-items:center;gap:.4em;min-height:44px;padding:0 1.1em;border-radius:var(--pill);border:1px solid rgba(239,233,223,.28);background:rgba(11,11,10,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:600 .9375rem/1 var(--fb);cursor:pointer;user-select:none;-webkit-user-select:none}
+.mnu summary::-webkit-details-marker{display:none}
+.mnu summary:hover{border-color:var(--text)}
+.mnu summary .i{width:1em;height:1em;transform:rotate(90deg);transition:transform .3s var(--ease)}
+.mnu[open] summary .i{transform:rotate(-90deg)}
+.mnu-panel{position:absolute;right:0;top:calc(100% + 10px);min-width:230px;display:grid;padding:.6rem;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 30px 60px -24px rgba(0,0,0,.8);animation:mnuIn .25s var(--ease)}
+@keyframes mnuIn{from{opacity:0;transform:translateY(-6px)}}
+.mnu-h{padding:.7rem .8rem .3rem;font:600 .6875rem/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.mnu-panel a{display:flex;align-items:center;min-height:44px;padding:0 .8rem;border-radius:10px;font-weight:600}
+.mnu-panel a:hover,.mnu-panel a:focus-visible{background:var(--bg2)}
+@media(max-width:520px){.mnu{margin-right:.2rem}.mnu summary{padding:0 .9em}}
+@media(max-width:699px){.hdr-r>.btn{display:none}}   /* phones: the dock at the bottom has Book, the menu gets the room
 
-/* ===== journey: hero ===== */
+/* ===== home hero + first scroll (js/shopintro.js): the copy steps back, the product row slides through while pinned ===== */
 #journey{position:relative}
-#stage{position:relative;min-height:100svh;overflow:hidden;background:var(--bg)}
-#stage canvas{position:absolute;inset:0;width:100%;height:100%}
-#gl,#glShop{opacity:0}
-.gl-ready #gl{opacity:1;animation:glIn .8s}   /* the script's inline opacity takes over during the dissolve */
-@keyframes glIn{from{opacity:0}}
-#glShop{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-/* the shop scene's products: real photo cutouts placed by js/shopintro.js with the scene camera (1000 px tall, scaled down) */
-.si-p{position:absolute;left:0;top:0;height:1000px;transform-origin:0 0;opacity:0;will-change:transform,opacity}
-.si-p img{display:block;width:100%;height:100%;-webkit-user-drag:none;user-select:none}
-.si-sheen{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;pointer-events:none;
-  background:linear-gradient(100deg,transparent 42%,rgba(255,240,218,.5) 50%,transparent 58%) 50% 0/320% 100% no-repeat;
-  -webkit-mask:var(--cut) 0 0/100% 100% no-repeat;mask:var(--cut) 0 0/100% 100% no-repeat}
-.si-floor{position:absolute;left:0;top:0;width:1000px;height:240px;transform-origin:0 0;opacity:0;pointer-events:none;will-change:transform,opacity;
-  background:radial-gradient(28% 15% at 50% 50%,rgba(0,0,0,.78),transparent),radial-gradient(50% 50% at 50% 46%,rgba(242,199,140,calc(var(--g,0)*.6)),transparent 72%)}
-/* sign -> counter: a vertical light wipes across (js/journey.js moves it); the real shelf stands behind the 3D row (js/shopintro.js places it) */
-.wipe{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;z-index:2;pointer-events:none;opacity:0;background:#fff4e2;box-shadow:0 0 14px 3px rgba(255,232,196,.7),0 0 72px 22px rgba(255,208,150,.26);will-change:transform,opacity}
-.si-bg{position:absolute;left:0;top:0;width:1000px;height:428.6px;max-width:none;transform-origin:0 0;opacity:0;pointer-events:none;will-change:transform,opacity;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 16%,#000 90%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 16%,#000 90%,transparent);mask-composite:intersect}
-.hero-img{position:absolute;inset:0;width:100%;height:100svh;object-fit:cover;filter:brightness(.62)}
-.gl-ready .hero-img{opacity:0;transition:opacity .8s}
-/* phones: the photo itself plays the dive (js/journey.js cssHero) above the counter scene, moved by transforms only; no canvas */
-.hero-css #gl{display:none}
-.hero-css #stage picture{position:absolute;inset:0;z-index:1;display:block;overflow:hidden;will-change:transform}
-.hero-css .hero-img{will-change:transform;transform-origin:50% 50%;backface-visibility:hidden}
-#stage::before,#stage::after{content:"";position:absolute;left:0;right:0;pointer-events:none;z-index:2}
-#stage::before{top:0;height:22%;background:linear-gradient(rgba(11,11,10,.75),transparent)}
-#stage::after{bottom:0;height:58%;background:linear-gradient(transparent,rgba(11,11,10,.55) 40%,rgba(11,11,10,.94))}
-.hero-copy{position:absolute;z-index:3;left:0;right:0;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g) calc(env(safe-area-inset-bottom) + clamp(28px,7vh,72px));will-change:opacity,transform}
+#stage{position:relative;overflow:hidden;background:var(--bg)}
+.hero-copy{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--g) calc(env(safe-area-inset-bottom) + clamp(28px,7vh,72px));will-change:opacity,transform}
 .hero-copy .h1{margin-bottom:.22em}
-.hero-copy .lead{margin-bottom:1.6rem;color:#d3cdc2}
+.hero-copy .lead{margin-bottom:1.6rem}
 .cta-row{display:flex;flex-wrap:wrap;gap:.75rem}
-
-/* hero: the camera dives into the sign, which dissolves into the shop scene underneath (same pinned stage) */
-html:not(.gl) html:not(.gl) #stage{overflow:visible}
-html:not(.gl) .hero-copy{position:relative}
-html:not(.gl) #stage::after{height:100svh;top:0;bottom:auto;background:linear-gradient(transparent 42%,rgba(11,11,10,.94))}
-.gl #journey{height:960svh}
-@media(max-width:700px){.gl #journey{height:780svh}}
-.gl #stage{position:sticky;top:0;height:100svh}
+/* the salon photo beside the hero copy, fading into the black on its left and bottom edges */
+.hero-pic{position:absolute;z-index:1;top:0;right:0;height:100svh;width:min(60vw,980px);pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 12%,#000 72%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 12%,#000 72%,transparent);mask-composite:intersect}
+.hero-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:brightness(.78) contrast(1.08) saturate(.85)}
+@media(max-width:899px){.hero-pic{width:100%;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 45%,transparent 85%);mask-image:linear-gradient(transparent,#000 10%,#000 45%,transparent 85%)}}
 
 /* ===== sections ===== */
 section{position:relative}
@@ -118,6 +101,7 @@ section{position:relative}
 .row .n{font:600 1.125rem/1.3 var(--fb)}
 .row .t{grid-column:1;color:var(--dim);font-size:.9375rem}
 .row .p{grid-row:1/span 2;grid-column:2;font-family:var(--fd);font-weight:800;font-size:2rem;line-height:1}
+.row .p.soon{align-self:center;font:500 .75rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}   /* prices still to come */
 .menu .btn{margin-top:2.25rem}
 @media(min-width:900px){.menu{grid-template-columns:5fr 7fr;gap:6vw}.menu-head{position:sticky;top:120px;align-self:start}}
 
@@ -140,65 +124,24 @@ section{position:relative}
 .team-rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(82vw,400px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:2.5rem;padding:0 var(--g) 6px;scroll-padding:0 var(--g);scrollbar-width:none}
 .team-rail::-webkit-scrollbar{display:none}
 .mate{scroll-snap-align:start;position:relative;overflow:hidden;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);padding:1.5rem;min-height:400px;display:flex;flex-direction:column;justify-content:flex-end}
-.mate{--c:var(--accent);container-type:inline-size}
+.mate{--c:var(--muted);container-type:inline-size}
 .mate .ini{position:absolute;top:-.12em;right:-.04em;font-family:var(--fd);font-weight:800;font-size:17rem;line-height:1;color:transparent;pointer-events:none;transition:transform .7s var(--ease)}
 .mate:hover .ini{transform:translate(-8px,6px)}
-/* three equals: same size, same weight, same button; each has its own finish and a barbering texture on the initial */
-.mate.m-thomas{--c:#6cc0b8;background:linear-gradient(160deg,#16302e,#101312 70%)}
-.mate.m-thomas .ini{-webkit-text-stroke:1.5px rgba(108,192,184,.45)}                                                            /* the blade edge: outline */
-.mate.m-mattia{--c:#dcab6a;background:linear-gradient(160deg,#34250f,#14110d 70%)}
-.mate.m-mattia .ini{background:linear-gradient(180deg,rgba(220,171,106,.5),transparent 82%);-webkit-background-clip:text;background-clip:text}     /* the skin fade: solid to nothing */
-.mate.m-rrapi{--c:#b9c6d2;background:linear-gradient(160deg,#252c33,#0f1012 70%)}
-.mate.m-rrapi .ini{background:repeating-linear-gradient(135deg,rgba(185,198,210,.5) 0 7px,transparent 7px 16px);-webkit-background-clip:text;background-clip:text}   /* the barber pole: stripes */
+/* three equals: same size and button, each in its own warm finish (gold, copper, steel) with a barbering texture on the initial */
+.mate.m-thomas{--c:#e2b56b;background:radial-gradient(90% 70% at 85% 0%,rgba(226,181,107,.28),transparent 60%),linear-gradient(160deg,#3a2b14,#120f0b 72%);border-color:rgba(226,181,107,.35)}
+.mate.m-thomas .ini{-webkit-text-stroke:1.5px rgba(226,181,107,.55)}                                                       /* the blade edge: outline */
+.mate.m-mattia{--c:#e6936a;background:radial-gradient(90% 70% at 85% 0%,rgba(230,147,106,.26),transparent 60%),linear-gradient(160deg,#3d2017,#130e0c 72%);border-color:rgba(230,147,106,.32)}
+.mate.m-mattia .ini{background:linear-gradient(180deg,rgba(230,147,106,.6),transparent 82%);-webkit-background-clip:text;background-clip:text}   /* the skin fade: solid to nothing */
+.mate.m-rrapi{--c:#c3d0dc;background:radial-gradient(90% 70% at 85% 0%,rgba(195,208,220,.22),transparent 60%),linear-gradient(160deg,#2a3038,#0f1012 72%);border-color:rgba(195,208,220,.3)}
+.mate.m-rrapi .ini{background:repeating-linear-gradient(135deg,rgba(195,208,220,.5) 0 7px,transparent 7px 16px);-webkit-background-clip:text;background-clip:text}   /* the barber pole: stripes */
+.mate .h3{color:#fff}
+.mate p{color:#cfc9bf}
 .mate .role{color:var(--c);font-weight:600;font-size:.9375rem;margin-bottom:.25rem}
 .mate .h3{font-size:clamp(2rem,8vw,2.5rem);font-size:min(2.5rem,11.4cqw)}   /* follows the card width, so the longest name never wraps and the three stay on one baseline */
 .mate p{color:var(--muted);margin:.6rem 0 1.25rem;max-width:32ch}
 .mate .btn{align-self:flex-start}
 @media(min-width:1100px){.team-rail{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;max-width:1320px;margin-left:auto;margin-right:auto}}
 
-.club-grid{display:grid;gap:3rem}
-/* loyalty card: wallet pass look, 3D tilt + sheen */
-.lc-stage{margin-top:2rem;perspective:1100px}
-.lc{--rx:0deg;--ry:0deg;--mx:50%;--my:30%;--ink:#efe9df;--sub:rgba(239,233,223,.62);--stroke:rgba(239,233,223,.28);--fill:#6cc0b8;--on:#0b0b0a;
-  position:relative;width:100%;max-width:420px;border-radius:20px;padding:clamp(14px,4.4vw,22px);color:var(--ink);overflow:hidden;
-  display:grid;gap:clamp(14px,4vw,18px);transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s var(--ease),background .5s;
-  background:radial-gradient(120% 90% at 100% 0%,#26302f 0%,transparent 55%),linear-gradient(150deg,#1d1d1b,#0c0c0b 70%);
-  border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 40px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4);touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.lc.drag{transition:background .5s}
-.lc-sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.22),transparent 45%);mix-blend-mode:overlay}
-.lc[data-f=gobetti]{background:radial-gradient(110% 80% at 0% 0%,#3d8c86 0%,transparent 60%),linear-gradient(160deg,#1e4a47,#0d2322 75%);--stroke:rgba(239,233,223,.34);--fill:#efe9df}
-.lc[data-f=chrome]{background:linear-gradient(125deg,#8d918f 0%,#e9ebe8 28%,#9ea3a0 46%,#f4f5f2 62%,#7f8482 100%);--ink:#101110;--sub:rgba(16,17,16,.62);--stroke:rgba(16,17,16,.3);--fill:#101110;--on:#e9ebe8}
-.lc[data-f=holo]{background:linear-gradient(115deg,#1a1a2e,#101216 40%),#101216;--fill:#efe9df}
-.lc[data-f=holo] .lc-sheen{mix-blend-mode:color-dodge;opacity:.9;background:linear-gradient(115deg,transparent 20%,rgba(108,192,184,.55) 36%,rgba(173,140,255,.45) 48%,rgba(255,170,200,.4) 58%,transparent 74%);background-size:220% 220%;background-position:var(--mx) var(--my)}
-.lc[data-f=chrome] .lc-top img{filter:invert(1)}
-.lc-top{display:flex;justify-content:space-between;align-items:center}
-.lc-top img{width:clamp(78px,22vw,104px)}
-.lc-tier{font:600 .6875rem/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;padding:.45em .8em;border-radius:var(--pill);border:1px solid var(--stroke);color:var(--sub)}
-.lc-k{display:block;font:600 .625rem/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--sub);margin-bottom:.35em}
-.lc-mid{display:flex;justify-content:space-between;align-items:end}
-.lc-count{font-family:var(--fd);font-weight:800;font-size:clamp(1.9rem,8vw,2.5rem);line-height:.8}
-.lc-count small{font-size:.5em;color:var(--sub);margin-left:.08em}
-.lc-bot{display:grid;grid-template-columns:1.5fr 1fr auto;gap:.75rem;align-items:end}
-.lc-bot b{font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:clamp(1rem,4.6vw,1.3rem);line-height:1;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lc-no{text-align:right}
-.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(5px,1.8vw,9px);align-content:center}
-.stamp{aspect-ratio:1;max-height:100%;border-radius:50%;border:1.5px dashed var(--stroke);display:grid;place-items:center;font:800 clamp(.7rem,2.6vw,.9rem)/1 var(--fd);color:var(--sub);transition:transform .35s var(--ease),background .3s,border-color .3s,color .3s}
-.stamp svg{grid-area:1/1;width:50%;height:50%;opacity:0;transform:scale(.3) rotate(-40deg);transition:opacity .35s var(--ease),transform .5s cubic-bezier(.34,1.56,.64,1)}
-.stamp b{grid-area:1/1;transition:opacity .2s}
-.stamp.on{background:var(--fill);border:1.5px solid var(--fill);color:var(--on)}
-.stamp.on svg{opacity:1;transform:none}
-.stamp.on b{opacity:0}
-.stamp.gift:not(.on){border-style:solid;color:var(--ink)}
-.lc.idle:not(.drag){animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:rotateX(4deg) rotateY(-8deg)}50%{transform:rotateX(-3deg) rotateY(8deg)}}
-.lc.full{animation:win .9s var(--ease)}
-@keyframes win{30%{transform:rotateX(0) rotateY(0) scale(1.04)}}
-.lc-msg{margin:1.1rem 0 1rem;color:var(--muted);min-height:1.6em}
-.lc-msg b{color:var(--accent)}
-.lc-actions{display:flex;flex-wrap:wrap;gap:.75rem}
-.lc-pick{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.75rem}
-.lc-pick[hidden]{display:none}
-.lc-edit{display:grid;gap:1.6rem;align-content:start;padding:1.5rem;border-radius:var(--r);background:var(--surface);border:1px solid var(--line)}
 .fld{border:0;display:grid;gap:.6rem}
 .fld>span,.fld legend{font:600 .875rem/1 var(--fb);color:var(--text);margin-bottom:.6rem}
 .fld input[type=text],.fld input:not([type]){height:52px;border-radius:12px;border:1px solid #45433e;background:var(--bg);color:var(--text);padding:0 1rem;font:500 1.0625rem var(--fb)}
@@ -207,30 +150,30 @@ section{position:relative}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips span{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 1em;border-radius:var(--pill);border:1px solid var(--line);color:var(--muted);font-weight:600;font-size:.9375rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
-.chips input:checked+span{border-color:var(--accent);color:var(--text);background:rgba(108,192,184,.1)}
+.chips input:checked+span{border-color:var(--accent);color:var(--text);background:rgba(201,200,195,.1)}
 .chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-.sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
-.sw-onyx{background:#1b1b19}.sw-gobetti{background:#2f6f6a}.sw-chrome{background:linear-gradient(135deg,#8d918f,#f4f5f2,#8d918f)}.sw-holo{background:conic-gradient(#6cc0b8,#ad8cff,#ffaac8,#6cc0b8)}
 .toast{position:fixed;z-index:60;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translate(-50%,20px);opacity:0;background:var(--text);color:var(--bg);padding:.85rem 1.2rem;border-radius:var(--pill);font-weight:600;font-size:.9375rem;transition:opacity .3s,transform .4s var(--ease);pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-/* Darta plans: two monthly memberships, Premium highlighted in the wall-sign teal */
-.plans-row{display:grid;gap:1.25rem;margin-top:clamp(2.5rem,6vw,4rem)}
-@media(min-width:900px){.plans-row{grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch}}
-.plan{display:flex;flex-direction:column;gap:1.25rem;padding:clamp(1.5rem,4vw,2.4rem);background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+/* the monthly memberships: the title on the left, the two options beside it, both coming soon (nothing to buy yet) */
 .plans .lead{margin-top:1.25rem}
+.plans-grid{display:grid;gap:2.5rem}
+@media(min-width:900px){.plans-grid{grid-template-columns:.9fr 1.4fr;gap:5vw;align-items:center}}
+.plans-row{display:grid;gap:14px}
+@media(min-width:640px){.plans-row{grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}}
+.plan{display:flex;flex-direction:column;gap:1.1rem;padding:clamp(1.4rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.plan-premium{--gold:#e2b56b;border-color:rgba(226,181,107,.6);background:radial-gradient(90% 70% at 90% 0%,rgba(226,181,107,.24),transparent 62%),linear-gradient(160deg,#2b2112,var(--surface) 70%);box-shadow:0 40px 80px -50px rgba(226,181,107,.45)}
+.plan-premium .h3,.plan-premium .h3 .i,.plan-premium .plan-perks .i{color:var(--gold)}
+.plan-premium .plan-soon{border-color:rgba(226,181,107,.5);color:var(--gold)}
+.plan-premium .plan-perks li{color:var(--text)}
+.plan-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
 .plan .h3{display:flex;align-items:center;gap:.5rem}
-.plan .h3 .i{width:1em;height:1em}
-.plan-premium{border-color:var(--accent);background:linear-gradient(160deg,rgba(108,192,184,.14),var(--surface) 55%)}
-.plan-premium .h3{color:var(--accent)}
-.plan-price b{font:800 clamp(2.6rem,9vw,3.4rem)/1 var(--fd)}
+.plan .h3 .i{width:1em;height:1em;color:var(--accent)}
+.plan-soon{flex:none;padding:.45em .8em;border:1px solid var(--line);border-radius:var(--pill);font:500 .6875rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.plan-price b{font:800 clamp(2.4rem,6vw,3rem)/1 var(--fd)}
 .plan-price span{color:var(--muted);margin-left:.3rem}
-.plan-renew{margin-top:-.75rem;color:var(--dim);font-size:.875rem}
-.plan-perks{list-style:none;display:grid;gap:.6rem;flex:1;align-content:start}
-.plan-perks li{display:flex;gap:.6rem;align-items:flex-start}
+.plan-perks{list-style:none;display:grid;gap:.6rem}
+.plan-perks li{display:flex;gap:.6rem;align-items:flex-start;color:var(--muted)}
 .plan-perks .i{color:var(--accent);margin-top:.2em}
-.plan .btn{align-self:flex-start}
-.plans-note{margin-top:1.5rem;color:var(--dim);font-size:.9rem;max-width:60ch}
-@media(min-width:900px){.club-grid{grid-template-columns:1fr 1fr;gap:6vw;align-items:start}}
 
 .info-grid{display:grid;gap:3rem}
 .status{display:inline-flex;align-items:center;gap:.6rem;margin:1.25rem 0 2rem;font-weight:600}

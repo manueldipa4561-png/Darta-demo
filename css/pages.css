@@ -17,7 +17,15 @@
 .pcard-name a:hover{color:var(--accent)}
 a.pcard-add{text-decoration:none}
 
+/* Hairstyle and Outfit: the two parts of the shop (the header menu links to them) */
+.shop-sec{margin:0 0 1rem}
+.shop-banner{margin:0 0 clamp(1.6rem,4vw,2.4rem);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.shop-banner img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:50% 55%}
+.shop-soon{margin-top:clamp(3rem,8vw,5rem);padding-top:clamp(2rem,5vw,3rem);border-top:1px solid var(--line)}
+.shop-soon .lead{margin-top:.4rem}
+
 /* ===== product page ===== */
+.pdp-cut{object-fit:contain;padding:9% 0}   /* the cutout on the stage */
 .pp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
 .pp-stage{aspect-ratio:1/1;max-height:72svh;border-radius:var(--r);border:1px solid var(--line)}
 .pp-info{min-width:0}

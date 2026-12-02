@@ -108,10 +108,8 @@ D.router={
     if(r&&this.routes[r.name])this.routes[r.name].open(r.arg);
   }
 };
-// home journey timeline (fractions of the pinned scroll): the dive into the sign takes [0, hero]; the shop scene starts to fade in at `scene`
-D.J={hero:.26,scene:.12};
 // where things live (the English pages sit under /en/)
-D.url={product:p=>(EN?'/en/products/':'/prodotti/')+p.slug,service:s=>(EN?'/en/services/':'/servizi/')+s.slug,thumb:(p,w='a')=>'/img/p/'+p.slug+'-'+w+'.webp'};
+D.url={product:p=>(EN?'/en/products/':'/prodotti/')+p.slug,service:s=>(EN?'/en/services/':'/servizi/')+s.slug,thumb:p=>'/img/cut/'+p.slug+'-m.webp'};
 D.path={home:EN?'/en/':'/',shop:EN?'/en/shop':'/shop',services:EN?'/en/services':'/servizi',order:EN?'/en/order':'/ordine'};
 D.hash={cart:EN?'#cart':'#carrello',checkout:'#checkout'};
 // old shared links (#prodotto/<slug>) now have their own page
