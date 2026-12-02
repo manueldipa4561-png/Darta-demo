@@ -269,3 +269,11 @@ Site: img/look/{middle-part,wet-curls,waves}{,-back}{,-m}.webp cut from panels 1
 
 Spend (transactions): Soul V2 3 x 0.12 = 0.36 (15:29 UTC); Nano Banana Pro 3 x 4.75 = 14.25 (15:31 UTC). Approved 6 for the sheets, so 8.25 over: the price was quoted from yesterday's 2 per image without a fresh quote. Logged in the aigen-shot lessons and prices.
 Also outside this session: MAGI-2 75 credits at 14:50 UTC. Balance after: 163.76.
+
+## Outfit cover: group photo (2026-12-02)
+
+Take 1 (approved "Yes, run it (4)"): 2 x Nano Banana 2.1 2K 4:3, refs = sheets m1/m2/m3 r6 + m4 v3, overshirt packshot, wide trousers. Jobs: A 3006a85a-4af5-49de-8947-1f319b19d43f, B 2521d924-ad88-40c9-a42d-3b2a4309eaeb (out/group-a.png, out/group-b.png, sheet group-takes.jpg). Faces and outfits right in both; both stiff line-ups. Manuel: "re make them", campaign style.
+Campaign refs, Pinterest "menswear campaign group shot models", Less AI on, 40 pins in refs/group/ (urls.txt). Used as layout refs only: 12 (seated and standing group, close) acd246f2-6911-436c-84fc-03da4be43649, 31 (tight cropped cluster, depth) 4d9da81e-f2f0-422f-b814-e73175f0a9e3, 03 (tiered heights on steps) b6675c1e-0267-4efb-a32d-fdca3c62951e.
+Quote for the remake: 2 per take (estimate_image_cost, 9 refs, 2K), 2 takes = 4.
+Manuel picked pin 29 (low-angle group on an outdoor court, crouching front row, standing back row): d3f19aa1-a1c3-4055-82f5-6aba62beabe4, the only layout ref for the remake.
+Remake (approved "Yes, run it (4)"), pin 29 as layout: C 70f09ae0-81fb-4080-90f5-9cdde3f79ed6 (out/group-c.png, tight cluster, two crouching) and D cfc90cc8-74d8-417f-82b5-57499a809cc6 (out/group-d.png, trousers in full). Both PASS: four faces match the sheets, clothes right. C is on the Outfit tile (img/shop/outfit.webp, dark fade at the bottom for the text). Sheet: group-remake.jpg.
