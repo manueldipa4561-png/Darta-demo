@@ -315,3 +315,28 @@ dialog[open]{animation:up .45s var(--ease)}
   .btn-g{border-color:var(--text);background:var(--bg)}
   .dock{border-color:var(--text)}
 }
+
+/* Collezione: the models in Darta's clothes, each card links the product that holds that cut */
+.look-rail{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:2.5rem;padding:0 var(--g) 6px;scroll-padding:0 var(--g);scrollbar-width:none}
+.look-rail::-webkit-scrollbar{display:none}
+.look{scroll-snap-align:start}
+.look img{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;border-radius:var(--r);background:var(--surface);margin-bottom:1rem}
+.look figcaption strong{display:block;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:1.75rem;line-height:.9;margin-bottom:.35rem}
+.look figcaption span{color:var(--muted)}
+.look-hair{margin-top:.6rem;font-size:.9375rem}
+.look-hair a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1100px){.look-rail{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;max-width:1320px;margin-left:auto;margin-right:auto}}
+.look-pic{position:relative;display:block}
+.look-back{position:absolute;top:0;left:0;opacity:0;transition:opacity .45s var(--ease)}   /* the back of the piece, so the print shows */
+.look:hover .look-back,.look:focus-within .look-back{opacity:1}
+@media(hover:none){.look-back{animation:look-flip 7s ease-in-out infinite}}   /* phones have no hover: show the back by itself */
+@keyframes look-flip{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.look-back{transition:none;animation:none}}
+/* I capi: every piece of the collection, front with the back on hover */
+.capi-wrap{margin-top:var(--sec)}
+.capi-wrap .lead{margin-top:.5rem}
+.capi{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:2rem}
+.capo img{aspect-ratio:3/4;width:100%;height:auto;margin:0;object-fit:cover;border-radius:var(--r);background:#e6e6e4}
+.capo p{margin-top:.6rem;font-size:.9375rem;color:var(--muted)}
+@media(min-width:760px){.capi{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.capi{grid-template-columns:repeat(4,1fr)}}
