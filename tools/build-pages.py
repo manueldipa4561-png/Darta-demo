@@ -476,12 +476,6 @@ def product_page(p):
     if p.get('items'):
         contains = '<div class="pp-contains"><h2 class="h3">Nel kit</h2><div class="more">' + ''.join(mini(BYID[i]) for i in p['items']) + '</div></div>'
     more = ''.join(mini(x) for x in related_products(p))
-    spot = ''   # the real product on the studio shelf: a short clip made from the studio's own photos (img/spot/<slug>.mp4, see img/README.md)
-    if os.path.exists(os.path.join(ROOT, 'img', 'spot', p['slug'] + '.mp4')):
-        spot = f'''<section class="pp-spot" aria-labelledby="ppSpotT">
-      <div><p class="kicker">In salone</p><h2 class="d h2" id="ppSpotT">Il prodotto vero.</h2><p class="lead">Lo stesso che trovi sullo scaffale del salone, in Via Gobetti 184.</p></div>
-      <div class="pp-spot-media"><video class="pp-spot-v" id="ppSpot" muted playsinline loop preload="none" width="720" height="960" poster="/img/spot/{p["slug"]}.webp" data-src="/img/spot/{p["slug"]}.mp4" aria-label="{esc(tr("Video: {name} sullo scaffale del salone", name=p["name"]))}"></video></div>
-    </section>'''
     unit = unit_price(p)
     add_label = f'{esc(tr("Aggiungi"))} <span class="opt">{esc(tr("al carrello"))}</span> · {eur(unit)}'
     price = tr('{price} /mese', price=eur(unit)) if p.get('recurring') else eur(unit)
@@ -515,7 +509,6 @@ def product_page(p):
         {contains}
       </div>
     </div>
-    {spot}
     <section class="pp-more" aria-labelledby="ppMoreTitle"><h2 class="h3" id="ppMoreTitle">Abbinalo con</h2><div class="more">{more}</div></section>
     <p class="note shop-note">Prodotto, prezzo e descrizione sono d'esempio per la demo e da confermare con il salone. Nessun pagamento reale.</p>
   </div>

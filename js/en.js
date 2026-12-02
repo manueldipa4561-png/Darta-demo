@@ -28,7 +28,6 @@ window.DARTA_EN={
 "Gratis":"Free",
 "Grazie, ordine pagato.":"Thanks, your order is paid.",
 "Guarda come si usa":"See how it works",
-"Guarda il video":"Watch the video",
 "Il CAP ha 5 cifre.":"The postcode has 5 digits.",
 "Il carrello è vuoto":"Your cart is empty",
 "Il link non è valido. Se hai pagato, controlla l’email di conferma di Stripe o scrivici su WhatsApp.":"This link isn't valid. If you paid, check Stripe's confirmation email or message us on WhatsApp.",
