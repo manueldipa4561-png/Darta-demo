@@ -306,7 +306,7 @@ def shop_page():
         </div>
       </div>
       <h2 class="h3 shop-sec" id="hairstyle">Hairstyle</h2>
-      <div class="shop-banner rv"><img src="/img/shop/hairstyling-m.webp" srcset="/img/shop/hairstyling-m.webp 800w, /img/shop/hairstyling.webp 1400w" sizes="(min-width:1320px) 1200px, 92vw" alt="I prodotti Darta sullo scaffale del salone" width="1400" height="1045" loading="lazy" decoding="async"></div>
+      <div class="shop-banner rv"><img src="/img/shop/hairstyling-m.webp" srcset="/img/shop/hairstyling-m.webp 800w, /img/shop/hairstyling.webp 1400w" sizes="(min-width:1320px) 1200px, 92vw" alt="I prodotti Darta sullo scaffale del salone" width="1400" height="1045" fetchpriority="high" decoding="async"></div>
       <div class="shop-bar">
         <div class="filters" id="filters" role="group" aria-label="Filtra per categoria">{filters}</div>
         <p class="count num" id="shopCount" aria-live="polite">{esc(tr("{n} prodotti", n=len(PRODUCTS)))}</p>
