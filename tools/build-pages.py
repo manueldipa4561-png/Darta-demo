@@ -308,7 +308,7 @@ def card(p, i):
 
 
 PERKS = (f'<ul class="perks"><li>{icon("s-store")}Ritiro gratis in salone</li><li>{icon("s-truck")}Spedizione gratis da 40&euro;</li></ul>')
-DEMO_NOTE = "Prodotti, prezzi e descrizioni sono d'esempio per la demo e da confermare con il salone. Nessun pagamento reale."
+DEMO_NOTE = "Sito in prova: descrizioni da confermare con il salone. Nessun pagamento reale."
 SHOP_SCRIPTS = ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'main.js']   # every shop page has the cart and the checkout
 
 
@@ -384,30 +384,30 @@ def hairstyling_page():
                 head_extra=f'\n<link rel="preload" as="image" href="{cut(PRODUCTS[0], True)}" fetchpriority="high">')
 
 
-# The clothing collection: photo front and back, no prices or sizes yet (so no Product markup: an offer without a price is invalid)
+# The clothing collection: photo front and back and the price in cents (from Thomas, 2 Dec 2026). No sizes yet, so no cart and no Product markup
 CAPI = [
-    ('coach-jacket', 'Coach jacket nera'),
-    ('tee-vive-feliz', 'T-shirt nera VIVE FELIZ'),
-    ('tee-mas-amor', 'T-shirt bianca MÀS AMOR'),
-    ('tee-grigio', 'T-shirt grigio slavato'),
-    ('tee-nera-usata', 'T-shirt nera effetto usato'),
-    ('cardigan', 'Cardigan nero in maglia'),
-    ('longsleeve-stampa', 'Long sleeve nera con stampa'),
-    ('longsleeve-quadri-nera', 'Long sleeve nera, maniche a quadri'),
-    ('longsleeve-quadri-bianca', 'Long sleeve bianca, maniche a quadri'),
-    ('overshirt', 'Overshirt grigio slavato'),
-    ('longsleeve-nera', 'Long sleeve nera'),
-    ('pantalone-bottoni', 'Pantalone grigio, bottoni laterali'),
-    ('pantalone-elastico', 'Pantalone grigio, vita elastica'),
+    ('coach-jacket', 'Coach jacket nera', 2000),
+    ('tee-vive-feliz', 'T-shirt nera VIVE FELIZ', 1000),
+    ('tee-mas-amor', 'T-shirt bianca MÀS AMOR', 1000),
+    ('tee-grigio', 'T-shirt grigio slavato', 1000),
+    ('tee-nera-usata', 'T-shirt nera effetto usato', 1000),
+    ('cardigan', 'Cardigan nero in maglia', 2000),
+    ('longsleeve-stampa', 'Long sleeve nera con stampa', 2000),
+    ('longsleeve-quadri-nera', 'Long sleeve nera, maniche a quadri', 2000),
+    ('longsleeve-quadri-bianca', 'Long sleeve bianca, maniche a quadri', 2000),
+    ('overshirt', 'Overshirt grigio slavato', 2000),
+    ('longsleeve-nera', 'Long sleeve nera', 1800),
+    ('pantalone-bottoni', 'Pantalone grigio, bottoni laterali', 2000),
+    ('pantalone-elastico', 'Pantalone grigio, vita elastica', 2000),
 ]
 
 
-def capo(slug, alt):
+def capo(slug, alt, price):
     def pic(name, a, extra=''):
         return (f'<img{extra} src="/img/capi/{name}.webp" srcset="/img/capi/{name}-m.webp 360w, /img/capi/{name}.webp 640w" '
                 f'sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="{a}">')
     back = pic(slug + '-back', '', ' class="look-back" aria-hidden="true"')
-    return f'<li class="capo look"><span class="look-pic">{pic(slug, esc(alt))}{back}</span><p>{esc(alt)}</p></li>'
+    return f'<li class="capo look"><span class="look-pic">{pic(slug, esc(alt))}{back}</span><p>{esc(alt)}</p><span class="pcard-price num">{esc(eur(price))}</span></li>'
 
 
 def outfit_page():
@@ -422,7 +422,7 @@ def outfit_page():
           <h1 class="d h2" id="shopTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Outfit</span></span><span class="ln"><span class="rv" style="--i:1"><em>Darta.</em></span></span></h1>
         </div>
         <div class="shop-side">
-          <p class="lead rv">Tutta la collezione, davanti e dietro. Prezzi e taglie in arrivo.</p>
+          <p class="lead rv">Tutta la collezione, davanti e dietro. Taglie e acquisto online in arrivo.</p>
           <p class="note rv" style="margin-top:1rem">I capi di abbigliamento si rendono solo se non indossati, senza macchie e con l'etichetta.</p>
         </div>
       </div>
@@ -436,7 +436,7 @@ def outfit_page():
   </section>
 </main>'''
     return page('Outfit, la collezione di abbigliamento | Darta Barber Studio',
-                "La collezione di abbigliamento Darta Barber Studio: coach jacket, t-shirt, long sleeve, cardigan, overshirt e pantaloni, fotografati davanti e dietro. Prezzi e taglie in arrivo.",
+                "La collezione di abbigliamento Darta Barber Studio: coach jacket, t-shirt, long sleeve, cardigan, overshirt e pantaloni, fotografati davanti e dietro, da 10 euro. Taglie in arrivo.",
                 'page-shop page-outfit', main, SHOP_SCRIPTS, {'it': '/shop/outfit', 'en': '/en/shop/outfit'},
                 og='/img/capi/gruppo.webp', preload_catalog=False, trail=[('Shop', '/shop'), ('Outfit', None)])
 
@@ -510,7 +510,7 @@ def product_page(p):
       </div>
     </div>
     <section class="pp-more" aria-labelledby="ppMoreTitle"><h2 class="h3" id="ppMoreTitle">Abbinalo con</h2><div class="more">{more}</div></section>
-    <p class="note shop-note">Prodotto, prezzo e descrizione sono d'esempio per la demo e da confermare con il salone. Nessun pagamento reale.</p>
+    <p class="note shop-note">Sito in prova: descrizione da confermare con il salone. Nessun pagamento reale.</p>
   </div>
 </main>'''
     ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['name'], 'description': p['desc'], 'sku': p['id'],
@@ -637,7 +637,7 @@ BOOKING = {'web': 'https://application.zetabarber.it/barber/dartabs',
            'android': 'https://play.google.com/store/apps/details?id=dartabarberstudioapp.digitalevolutionitalia.it'}
 MAPS = 'https://www.google.com/maps/dir/?api=1&destination=Via+Piero+Gobetti+184+65129+Pescara'
 HOME_DESC = "Il barber studio di Thomas D'Attanasio a Pescara. Skin fade, barba e stile in Via Gobetti 184, i prodotti Darta nello shop online. Prenota dall'app."
-DEMO = True   # the site is a demo: products and prices are examples. False at go-live (llms.txt stops saying so)
+DEMO = True   # the site is a demo: descriptions to confirm, no real payments. False at go-live (llms.txt stops saying so)
 
 
 def salon_ld():
@@ -685,8 +685,8 @@ def llms_txt():
     svc = '\n'.join(f'- {x["name"]}: ' + (f'{svc_price(x)}, {x["time"]}.' if x.get('price') is not None else f'{x["time"]}, price not published yet.')
                      + f' {SITE}/en/services/{x["slug"]}' for x in SERVICES)
     prods = '\n'.join(f'- {p["name"]} ({p["size"]}): {eur(unit_price(p))}. {p["short"]} {SITE}/en/products/{p["slug"]}' for p in PRODUCTS)
-    clothes = ', '.join(MAP.get(alt, alt) for _, alt in CAPI)
-    demo = ('\nThis website is still a demo. Products, prices and descriptions are examples to be confirmed with the salon, and no real payments are taken.\n'
+    clothes = ', '.join(f'{MAP.get(alt, alt)} {eur(price)}' for _, alt, price in CAPI)
+    demo = ('\nThis website is still a demo. Product descriptions are still to be confirmed with the salon, and no real payments are taken.\n'
             if DEMO else '')
     out = f'''# Darta Barber Studio
 
@@ -723,7 +723,7 @@ Free pickup at the studio, Tuesday to Saturday, 10:00 to 19:00. Shipping across 
 
 {SITE}/en/shop/outfit
 
-The Darta clothing collection, photographed front and back: {clothes}. Prices and sizes are not out yet. Clothing can be returned only if unworn, unstained and with its tags.
+The Darta clothing collection, photographed front and back: {clothes}. Sizes are not out yet and the clothing is not sold online yet. Clothing can be returned only if unworn, unstained and with its tags.
 '''
     set_lang('it')
     return out

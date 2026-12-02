@@ -2,7 +2,7 @@
 
 > Barber studio of Thomas D'Attanasio at Via Piero Gobetti 184, 65129 Pescara, Italy, open since 8 November 2025. Haircuts, beards and bleaching, booked through the Darta app. The online shop sells the hair and beard products used in the studio.
 
-This website is still a demo. Products, prices and descriptions are examples to be confirmed with the salon, and no real payments are taken.
+This website is still a demo. Product descriptions are still to be confirmed with the salon, and no real payments are taken.
 
 The site is in Italian (https://dartabarberstudio.it/) with an English version (https://dartabarberstudio.it/en/).
 
@@ -43,4 +43,4 @@ Free pickup at the studio, Tuesday to Saturday, 10:00 to 19:00. Shipping across 
 
 https://dartabarberstudio.it/en/shop/outfit
 
-The Darta clothing collection, photographed front and back: Black coach jacket, Black VIVE FELIZ tee, White MÀS AMOR tee, Washed grey tee, Black distressed tee, Black knit cardigan, Black printed long sleeve, Black long sleeve, plaid sleeves, White long sleeve, plaid sleeves, Washed grey overshirt, Black long sleeve, Grey trousers, side buttons, Grey trousers, elastic waist. Prices and sizes are not out yet. Clothing can be returned only if unworn, unstained and with its tags.
+The Darta clothing collection, photographed front and back: Black coach jacket €20, Black VIVE FELIZ tee €10, White MÀS AMOR tee €10, Washed grey tee €10, Black distressed tee €10, Black knit cardigan €20, Black printed long sleeve €20, Black long sleeve, plaid sleeves €20, White long sleeve, plaid sleeves €20, Washed grey overshirt €20, Black long sleeve €18, Grey trousers, side buttons €20, Grey trousers, elastic waist €20. Sizes are not out yet and the clothing is not sold online yet. Clothing can be returned only if unworn, unstained and with its tags.
