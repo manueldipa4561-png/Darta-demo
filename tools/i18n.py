@@ -51,7 +51,7 @@ def localize_href(h):
     if h.startswith('/#'):
         return '/en/' + h[1:]
     rules = [
-        (r'^/shop(/?)(#[\w-]+)?$', lambda m: '/en/shop' + ('#cart' if m.group(2) == '#carrello' else (m.group(2) or ''))),
+        (r'^/shop(/hairstyling|/outfit)?/?(#[\w-]+)?$', lambda m: '/en/shop' + (m.group(1) or '') + ('#cart' if m.group(2) == '#carrello' else (m.group(2) or ''))),
         (r'^/servizi(#[\w-]*)?$', lambda m: '/en/services' + (m.group(1) or '')),
         (r'^/servizi/([\w-]+)$', lambda m: '/en/services/' + m.group(1)),
         (r'^/prodotti/([\w-]+)$', lambda m: '/en/products/' + m.group(1)),

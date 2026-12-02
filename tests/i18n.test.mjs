@@ -35,7 +35,7 @@ test('the Italian site is untouched: t() returns its own text, euros are written
   assert.equal(D.eur(1600), '16€');
   assert.equal(D.eur(490), '4,90€');
   assert.equal(D.url.product({ slug: 'hair-pomade' }), '/prodotti/hair-pomade');
-  assert.deepEqual([D.path.shop, D.path.services, D.path.order, D.hash.cart], ['/shop', '/servizi', '/ordine', '#carrello']);
+  assert.deepEqual([D.path.shop, D.path.services, D.path.order, D.hash.cart], ['/shop/hairstyling', '/servizi', '/ordine', '#carrello']);
 });
 
 test('the English site: phrases come from the dictionary, placeholders are filled, unknown phrases stay as they are', () => {
@@ -57,7 +57,7 @@ test('English money and links', () => {
   assert.equal(D.eur(123456), '€1,234.56');
   assert.equal(D.url.product({ slug: 'hair-pomade' }), '/en/products/hair-pomade');
   assert.equal(D.url.service({ slug: 'skin-fade' }), '/en/services/skin-fade');
-  assert.deepEqual([D.path.home, D.path.shop, D.path.services, D.path.order, D.hash.cart], ['/en/', '/en/shop', '/en/services', '/en/order', '#cart']);
+  assert.deepEqual([D.path.home, D.path.shop, D.path.services, D.path.order, D.hash.cart], ['/en/', '/en/shop/hairstyling', '/en/services', '/en/order', '#cart']);
 });
 
 test('the router understands #cart as well as #carrello', () => {
@@ -94,7 +94,7 @@ const SERVED = [
   [/^\/en\/?$/, () => 'en/index.html'], [/^\/$/, () => 'index.html'],
   [/^\/(shop|ordine)$/, (m) => `${m[1]}.html`], [/^\/servizi$/, () => 'servizi.html'],
   [/^\/en\/(shop|order)$/, (m) => `en/${m[1]}.html`], [/^\/en\/services$/, () => 'en/services.html'],
-  [/^\/(prodotti|servizi)\/([\w-]+)$/, (m) => `${m[1]}/${m[2]}.html`], [/^\/en\/(products|services)\/([\w-]+)$/, (m) => `en/${m[1]}/${m[2]}.html`],
+  [/^\/(prodotti|servizi|shop)\/([\w-]+)$/, (m) => `${m[1]}/${m[2]}.html`], [/^\/en\/(products|services|shop)\/([\w-]+)$/, (m) => `en/${m[1]}/${m[2]}.html`],
 ];
 function resolves(href) {
   const path = href.split('#')[0].split('?')[0];
@@ -104,7 +104,7 @@ function resolves(href) {
 }
 
 test('every internal link of every page leads to a page that exists, in the same language', () => {
-  for (const file of ['index.html', ...htmlFiles('en'), 'shop.html', 'servizi.html', 'ordine.html', ...htmlFiles('prodotti'), ...htmlFiles('servizi')]) {
+  for (const file of ['index.html', ...htmlFiles('en'), 'shop.html', ...htmlFiles('shop'), 'servizi.html', 'ordine.html', ...htmlFiles('prodotti'), ...htmlFiles('servizi')]) {
     const html = read(file);
     const english = file.startsWith('en/');
     for (const [tag, href] of html.matchAll(/<[a-z]+[^>]*?\bhref="([^"]*)"[^>]*>/g).map((m) => [m[0], m[1]])) {
@@ -118,6 +118,8 @@ test('every internal link of every page leads to a page that exists, in the same
 
 test('each page links to its twin in the other language, and says so with hreflang', () => {
   const pairs = [['index.html', 'en/index.html', '/', '/en/'], ['shop.html', 'en/shop.html', '/shop', '/en/shop'],
+    ['shop/hairstyling.html', 'en/shop/hairstyling.html', '/shop/hairstyling', '/en/shop/hairstyling'],
+    ['shop/outfit.html', 'en/shop/outfit.html', '/shop/outfit', '/en/shop/outfit'],
     ['servizi.html', 'en/services.html', '/servizi', '/en/services'], ['ordine.html', 'en/order.html', '/ordine', '/en/order'],
     ['prodotti/hair-pomade.html', 'en/products/hair-pomade.html', '/prodotti/hair-pomade', '/en/products/hair-pomade'],
     ['servizi/capelli.html', 'en/services/capelli.html', '/servizi/capelli', '/en/services/capelli']];
@@ -126,8 +128,8 @@ test('each page links to its twin in the other language, and says so with hrefla
     assert.match(it, new RegExp(`<a class="lang-sw"[^>]*href="${enUrl}"[^>]*hreflang="en"`), itFile);
     assert.match(en, new RegExp(`<a class="lang-sw"[^>]*href="${itUrl}"[^>]*hreflang="it"`), enFile);
     for (const html of [it, en]) {
-      assert.match(html, new RegExp(`<link rel="alternate" hreflang="it" href="https://darta-demo.netlify.app${itUrl}">`));
-      assert.match(html, new RegExp(`<link rel="alternate" hreflang="en" href="https://darta-demo.netlify.app${enUrl}">`));
+      assert.match(html, new RegExp(`<link rel="alternate" hreflang="it" href="https://dartabarberstudio.it${itUrl}">`));
+      assert.match(html, new RegExp(`<link rel="alternate" hreflang="en" href="https://dartabarberstudio.it${enUrl}">`));
     }
     assert.match(en, /<html lang="en">/);
     assert.match(it, /<html lang="it">/);

@@ -3,7 +3,9 @@
 
     python3 tools/build-pages.py          (run from anywhere; writes into the repository)
 
-Writes:   shop.html                    -> /shop
+Writes:   shop.html                    -> /shop                the shop entry: two tiles, Hairstyling and Outfit
+          shop/hairstyling.html        -> /shop/hairstyling    the products, filters, cart, memberships
+          shop/outfit.html             -> /shop/outfit         the clothing collection (no prices yet)
           servizi.html                 -> /servizi
           ordine.html                  -> /ordine
           prodotti/<slug>.html         -> /prodotti/<slug>     one page per product
@@ -11,6 +13,7 @@ Writes:   shop.html                    -> /shop
           en/index.html, en/shop.html, en/services.html, en/order.html, en/products/<slug>.html, en/services/<slug>.html
                                        -> the same pages in English under /en/
           js/en.js                     -> the Italian->English dictionary the scripts use on the English pages
+          sitemap.xml, llms.txt        -> every page with its twin, and a plain-text summary for AI answer engines
 Updates:  the service-group teaser on the home page (between <!--gen:svc-groups--> markers)
 
 English: data/en.json maps each Italian phrase to its English version, data/catalog.en.json and data/services.en.json hold the
@@ -32,7 +35,7 @@ from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n
 
-SITE = 'https://darta-demo.netlify.app'   # absolute URLs for hreflang; change when the domain changes
+SITE = 'https://dartabarberstudio.it'   # absolute URLs (canonical, hreflang, og, JSON-LD, sitemap); www redirects here
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 esc = lambda s: H.escape(str(s), quote=True)
 
@@ -192,17 +195,20 @@ def finish(html, urls):
         html = html.replace('<link rel="preload" as="fetch" href="/data/catalog.json" crossorigin="anonymous">',
                             '<link rel="preload" as="fetch" href="/data/catalog.json" crossorigin="anonymous">\n'
                             '<link rel="preload" as="fetch" href="/data/catalog.en.json" crossorigin="anonymous">', 1)
+    own = SITE + urls[LANG]
+    html = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{own}">', html, count=1)
+    html = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{own}">', html, count=1)
+    html = re.sub(r'<meta property="og:locale" content="[^"]*">', f'<meta property="og:locale" content="{"en_GB" if LANG == "en" else "it_IT"}">', html, count=1)
     return set_switch(html, urls['en' if LANG == 'it' else 'it'])
 
 
 U = lambda h: i18n.localize_href(h) if LANG == 'en' else h
 
 
-def page(title, desc, body_class, main, scripts, urls, og=None, jsonld=None, preload_catalog=True, head_extra=''):
-    ld = ''
-    if jsonld:
-        ld = '\n<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False).replace('</', '<\\/') + '</script>'
-    og_img = f'\n<meta property="og:image" content="{og}">' if og else ''
+def page(title, desc, body_class, main, scripts, urls, og=None, jsonld=None, preload_catalog=True, head_extra='', trail=None):
+    blocks = ([jsonld] if isinstance(jsonld, dict) else list(jsonld or [])) + ([trail_ld(trail, urls)] if trail else [])
+    ld = ''.join('\n<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace('</', '<\\/') + '</script>' for b in blocks)
+    og_img = f'\n<meta property="og:image" content="{ABS(og)}">' if og else ''
     pre = '\n<link rel="preload" as="fetch" href="/data/catalog.json" crossorigin="anonymous">' if preload_catalog else ''
     js = '\n'.join(f'<script defer src="/js/{s}"></script>' for s in ['vendor/anime.umd.min.js'] + scripts)
     html = f'''<!DOCTYPE html>
@@ -215,9 +221,15 @@ def page(title, desc, body_class, main, scripts, urls, og=None, jsonld=None, pre
 <meta name="robots" content="noindex">
 <meta name="darta-demo" content="1">
 <meta name="theme-color" content="#0b0b0a">
+<link rel="canonical" href="{SITE}{urls[LANG]}">
 {alternates(urls)}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darta Barber Studio">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="{SITE}{urls[LANG]}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">{og_img}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/logo.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/BarlowCondensed-800.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/Barlow-400.woff2" crossorigin>{head_extra}{pre}
@@ -253,6 +265,17 @@ def crumbs(*items):
     return '<nav class="crumbs" aria-label="Percorso">' + ''.join(out) + '</nav>'
 
 
+ABS = lambda path: path if path.startswith('http') else SITE + path   # og:image and JSON-LD need absolute URLs
+
+
+def trail_ld(items, urls):
+    """The breadcrumb of the page as schema.org BreadcrumbList (the same items as crumbs(); the last one is this page).
+    JSON-LD sits in a <script>, which translate_html skips, so the names are translated here."""
+    names = [('Home', '/')] + list(items)
+    return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': tr(n), 'item': SITE + (U(h) if h else urls[LANG])} for i, (n, h) in enumerate(names)]}
+
+
 # ---------------------------------------------------------------- shop
 def glow(p):
     """The product's stage colour as 'r,g,b' (catalog look.glow): lights the shop card and the product stage."""
@@ -285,27 +308,59 @@ def card(p, i):
 
 
 PERKS = (f'<ul class="perks"><li>{icon("s-store")}Ritiro gratis in salone</li><li>{icon("s-truck")}Spedizione gratis da 40&euro;</li></ul>')
+DEMO_NOTE = "Prodotti, prezzi e descrizioni sono d'esempio per la demo e da confermare con il salone. Nessun pagamento reale."
+SHOP_SCRIPTS = ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'main.js']   # every shop page has the cart and the checkout
+
+
+def other_shop(href, label):
+    return f'<div class="cta-row shop-other"><a class="btn btn-g" href="{href}">{esc(label)}{icon("s-arrow")}</a></div>'
+
+
+def shop_tiles(level):
+    """The two doors of the shop (the same tiles as the home page). The ids keep old /shop#hairstyle and /shop#outfit links on target."""
+    return f'''<div class="shops-row">
+        <a class="shop-tile rv" id="hairstyle" href="/shop/hairstyling"><img src="/img/shop/hairstyling-m.webp" srcset="/img/shop/hairstyling-m.webp 800w, /img/shop/hairstyling.webp 1400w" sizes="(min-width:900px) 46vw, 92vw" alt="I prodotti Darta sullo scaffale del salone" width="1400" height="1045" decoding="async"><span class="shop-tile-t"><{level}>Hairstyling</{level}><span>I prodotti di Thomas per capelli e barba.</span><span class="shop-tile-go">Entra nello shop{icon("s-arrow")}</span></span></a>
+        <a class="shop-tile rv" id="outfit" style="--i:1" href="/shop/outfit"><img src="/img/capi/gruppo-m.webp" srcset="/img/capi/gruppo-m.webp 900w, /img/capi/gruppo.webp 1600w" sizes="(min-width:900px) 46vw, 92vw" alt="I quattro modelli Darta visti dall'alto con i capi della collezione" width="1600" height="1200" decoding="async"><span class="shop-tile-t"><{level}>Outfit</{level}><span>La collezione Darta: t-shirt, maglie, overshirt e pantaloni.</span><span class="shop-tile-go">Entra nello shop{icon("s-arrow")}</span></span></a>
+      </div>'''
 
 
 def shop_page():
+    """/shop: the entry, two tiles. Kept so every old link, bookmark and the cart's return path still lands somewhere useful."""
+    main = f'''<main id="top">
+  <section class="sec shop shop-top" aria-labelledby="shopTitle">
+    <div class="wrap">
+      {crumbs(('Shop', None))}
+      <p class="eyebrow rv">Shop online</p>
+      <h1 class="d h2" id="shopTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Lo shop</span></span><span class="ln"><span class="rv" style="--i:1"><em>Darta.</em></span></span></h1>
+      <p class="lead rv shop-intro">I prodotti per capelli e barba che Thomas usa in salone, e i capi della collezione Darta.</p>
+      {shop_tiles('h2')}
+    </div>
+  </section>
+</main>'''
+    return page('Shop | Darta Barber Studio, Pescara',
+                "Lo shop di Darta Barber Studio: i prodotti per capelli e barba che Thomas usa in salone, con ritiro gratis o spedizione in Italia, e la collezione di abbigliamento Darta.",
+                'page-shop page-shop-home', main, SHOP_SCRIPTS, {'it': '/shop', 'en': '/en/shop'},
+                og='/img/shop/hairstyling.webp', preload_catalog=False, trail=[('Shop', None)])
+
+
+def hairstyling_page():
     filters = ''.join(f'<button class="fbtn" type="button" data-cat="{c["id"]}" aria-pressed="{"true" if c["id"] == "tutti" else "false"}">{esc(c["label"])}</button>' for c in CAT['cats'])
     cards = '\n'.join(card(p, i) for i, p in enumerate(PRODUCTS))
     main = f'''<main id="top">
   <section class="sec shop shop-top" aria-labelledby="shopTitle">
     <div class="wrap">
-      {crumbs(('Shop', None))}
+      {crumbs(('Shop', '/shop'), ('Hairstyling', None))}
       <div class="shop-head">
         <div>
-          <p class="eyebrow rv">Shop online</p>
+          <p class="eyebrow rv">Hairstyling</p>
           <h1 class="d h2" id="shopTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Il banco</span></span><span class="ln"><span class="rv" style="--i:1">di <em>Thomas.</em></span></span></h1>
         </div>
         <div class="shop-side">
           <p class="lead rv">Quello che usa sulla poltrona, da portare a casa. Ritiro gratis in salone oppure spedizione in tutta Italia.</p>
           {PERKS}
-          <p class="note rv" style="margin-top:1rem">Resi: i prodotti aperti non si possono rendere. I capi di abbigliamento si rendono solo se non indossati, senza macchie e con l'etichetta.</p>
+          <p class="note rv" style="margin-top:1rem">Resi: i prodotti aperti non si possono rendere.</p>
         </div>
       </div>
-      <h2 class="h3 shop-sec" id="hairstyle">Hairstyle</h2>
       <div class="shop-banner rv"><img src="/img/shop/hairstyling-m.webp" srcset="/img/shop/hairstyling-m.webp 800w, /img/shop/hairstyling.webp 1400w" sizes="(min-width:1320px) 1200px, 92vw" alt="I prodotti Darta sullo scaffale del salone" width="1400" height="1045" loading="lazy" decoding="async"></div>
       <div class="shop-bar">
         <div class="filters" id="filters" role="group" aria-label="Filtra per categoria">{filters}</div>
@@ -314,38 +369,76 @@ def shop_page():
       <div class="shelf" id="shelf">
 {cards}
       </div>
-      <div class="shop-soon" id="outfit">
-        <h2 class="h3 shop-sec">Outfit</h2>
-        <p class="lead">Tutta la collezione, davanti e dietro. Prezzi e taglie in arrivo.</p>
-        <img class="outfit-hero" src="/img/capi/gruppo.webp" srcset="/img/capi/gruppo-m.webp 900w, /img/capi/gruppo.webp 1600w" sizes="(min-width:1100px) 1200px, 92vw" width="1600" height="1200" loading="lazy" decoding="async" alt="I quattro modelli Darta visti dall'alto con i capi della collezione">
-        <ul class="capi" aria-label="I capi della collezione">
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/coach-jacket.webp" srcset="/img/capi/coach-jacket-m.webp 360w, /img/capi/coach-jacket.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Coach jacket nera"><img class="look-back" aria-hidden="true" src="/img/capi/coach-jacket-back.webp" srcset="/img/capi/coach-jacket-back-m.webp 360w, /img/capi/coach-jacket-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Coach jacket nera</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/tee-vive-feliz.webp" srcset="/img/capi/tee-vive-feliz-m.webp 360w, /img/capi/tee-vive-feliz.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="T-shirt nera VIVE FELIZ"><img class="look-back" aria-hidden="true" src="/img/capi/tee-vive-feliz-back.webp" srcset="/img/capi/tee-vive-feliz-back-m.webp 360w, /img/capi/tee-vive-feliz-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>T-shirt nera VIVE FELIZ</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/tee-mas-amor.webp" srcset="/img/capi/tee-mas-amor-m.webp 360w, /img/capi/tee-mas-amor.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="T-shirt bianca MÀS AMOR"><img class="look-back" aria-hidden="true" src="/img/capi/tee-mas-amor-back.webp" srcset="/img/capi/tee-mas-amor-back-m.webp 360w, /img/capi/tee-mas-amor-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>T-shirt bianca MÀS AMOR</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/tee-grigio.webp" srcset="/img/capi/tee-grigio-m.webp 360w, /img/capi/tee-grigio.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="T-shirt grigio slavato"><img class="look-back" aria-hidden="true" src="/img/capi/tee-grigio-back.webp" srcset="/img/capi/tee-grigio-back-m.webp 360w, /img/capi/tee-grigio-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>T-shirt grigio slavato</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/tee-nera-usata.webp" srcset="/img/capi/tee-nera-usata-m.webp 360w, /img/capi/tee-nera-usata.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="T-shirt nera effetto usato"><img class="look-back" aria-hidden="true" src="/img/capi/tee-nera-usata-back.webp" srcset="/img/capi/tee-nera-usata-back-m.webp 360w, /img/capi/tee-nera-usata-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>T-shirt nera effetto usato</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/cardigan.webp" srcset="/img/capi/cardigan-m.webp 360w, /img/capi/cardigan.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Cardigan nero in maglia"><img class="look-back" aria-hidden="true" src="/img/capi/cardigan-back.webp" srcset="/img/capi/cardigan-back-m.webp 360w, /img/capi/cardigan-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Cardigan nero in maglia</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/longsleeve-stampa.webp" srcset="/img/capi/longsleeve-stampa-m.webp 360w, /img/capi/longsleeve-stampa.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Long sleeve nera con stampa"><img class="look-back" aria-hidden="true" src="/img/capi/longsleeve-stampa-back.webp" srcset="/img/capi/longsleeve-stampa-back-m.webp 360w, /img/capi/longsleeve-stampa-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Long sleeve nera con stampa</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/longsleeve-quadri-nera.webp" srcset="/img/capi/longsleeve-quadri-nera-m.webp 360w, /img/capi/longsleeve-quadri-nera.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Long sleeve nera, maniche a quadri"><img class="look-back" aria-hidden="true" src="/img/capi/longsleeve-quadri-nera-back.webp" srcset="/img/capi/longsleeve-quadri-nera-back-m.webp 360w, /img/capi/longsleeve-quadri-nera-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Long sleeve nera, maniche a quadri</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/longsleeve-quadri-bianca.webp" srcset="/img/capi/longsleeve-quadri-bianca-m.webp 360w, /img/capi/longsleeve-quadri-bianca.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Long sleeve bianca, maniche a quadri"><img class="look-back" aria-hidden="true" src="/img/capi/longsleeve-quadri-bianca-back.webp" srcset="/img/capi/longsleeve-quadri-bianca-back-m.webp 360w, /img/capi/longsleeve-quadri-bianca-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Long sleeve bianca, maniche a quadri</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/overshirt.webp" srcset="/img/capi/overshirt-m.webp 360w, /img/capi/overshirt.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Overshirt grigio slavato"><img class="look-back" aria-hidden="true" src="/img/capi/overshirt-back.webp" srcset="/img/capi/overshirt-back-m.webp 360w, /img/capi/overshirt-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Overshirt grigio slavato</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/longsleeve-nera.webp" srcset="/img/capi/longsleeve-nera-m.webp 360w, /img/capi/longsleeve-nera.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Long sleeve nera"><img class="look-back" aria-hidden="true" src="/img/capi/longsleeve-nera-back.webp" srcset="/img/capi/longsleeve-nera-back-m.webp 360w, /img/capi/longsleeve-nera-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Long sleeve nera</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/pantalone-bottoni.webp" srcset="/img/capi/pantalone-bottoni-m.webp 360w, /img/capi/pantalone-bottoni.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Pantalone grigio, bottoni laterali"><img class="look-back" aria-hidden="true" src="/img/capi/pantalone-bottoni-back.webp" srcset="/img/capi/pantalone-bottoni-back-m.webp 360w, /img/capi/pantalone-bottoni-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Pantalone grigio, bottoni laterali</p></li>
-          <li class="capo look"><span class="look-pic"><img src="/img/capi/pantalone-elastico.webp" srcset="/img/capi/pantalone-elastico-m.webp 360w, /img/capi/pantalone-elastico.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="Pantalone grigio, vita elastica"><img class="look-back" aria-hidden="true" src="/img/capi/pantalone-elastico-back.webp" srcset="/img/capi/pantalone-elastico-back-m.webp 360w, /img/capi/pantalone-elastico-back.webp 640w" sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt=""></span><p>Pantalone grigio, vita elastica</p></li>
-        </ul>
-      </div>
-      <p class="note shop-note">Prodotti, prezzi e descrizioni sono d'esempio per la demo e da confermare con il salone. Nessun pagamento reale.</p>
+      {other_shop('/shop/outfit', 'Guarda la collezione Outfit')}
+      <p class="note shop-note">{DEMO_NOTE}</p>
     </div>
   </section>
   {plans_html()}
 </main>'''
-    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'url': U(f'/prodotti/{p["slug"]}'), 'name': p['name']} for i, p in enumerate(PRODUCTS)]}
-    return page('Shop | Darta Barber Studio, Pescara',
+    ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': tr('Prodotti per capelli e barba'), 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'url': SITE + U(f'/prodotti/{p["slug"]}'), 'name': p['name']} for i, p in enumerate(PRODUCTS)]}
+    return page('Prodotti per capelli e barba | Shop Darta Barber Studio',
                 "Lo shop di Darta Barber Studio: pomata per capelli, polvere volumizzante, olio da barba, spray ecologico, fluido e controllo ricci. Ritiro gratis in salone o spedizione in Italia.",
-                'page-shop', main, ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'shop.js', 'main.js'], {'it': '/shop', 'en': '/en/shop'},
-                og=thumb(PRODUCTS[0]), jsonld=ld,
+                'page-shop', main, SHOP_SCRIPTS[:-1] + ['shop.js', 'main.js'], {'it': '/shop/hairstyling', 'en': '/en/shop/hairstyling'},
+                og=thumb(PRODUCTS[0]), jsonld=ld, trail=[('Shop', '/shop'), ('Hairstyling', None)],
                 head_extra=f'\n<link rel="preload" as="image" href="{cut(PRODUCTS[0], True)}" fetchpriority="high">')
+
+
+# The clothing collection: photo front and back, no prices or sizes yet (so no Product markup: an offer without a price is invalid)
+CAPI = [
+    ('coach-jacket', 'Coach jacket nera'),
+    ('tee-vive-feliz', 'T-shirt nera VIVE FELIZ'),
+    ('tee-mas-amor', 'T-shirt bianca MÀS AMOR'),
+    ('tee-grigio', 'T-shirt grigio slavato'),
+    ('tee-nera-usata', 'T-shirt nera effetto usato'),
+    ('cardigan', 'Cardigan nero in maglia'),
+    ('longsleeve-stampa', 'Long sleeve nera con stampa'),
+    ('longsleeve-quadri-nera', 'Long sleeve nera, maniche a quadri'),
+    ('longsleeve-quadri-bianca', 'Long sleeve bianca, maniche a quadri'),
+    ('overshirt', 'Overshirt grigio slavato'),
+    ('longsleeve-nera', 'Long sleeve nera'),
+    ('pantalone-bottoni', 'Pantalone grigio, bottoni laterali'),
+    ('pantalone-elastico', 'Pantalone grigio, vita elastica'),
+]
+
+
+def capo(slug, alt):
+    def pic(name, a, extra=''):
+        return (f'<img{extra} src="/img/capi/{name}.webp" srcset="/img/capi/{name}-m.webp 360w, /img/capi/{name}.webp 640w" '
+                f'sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="{a}">')
+    back = pic(slug + '-back', '', ' class="look-back" aria-hidden="true"')
+    return f'<li class="capo look"><span class="look-pic">{pic(slug, esc(alt))}{back}</span><p>{esc(alt)}</p></li>'
+
+
+def outfit_page():
+    items = '\n          '.join(capo(*c) for c in CAPI)
+    main = f'''<main id="top">
+  <section class="sec shop shop-top" aria-labelledby="shopTitle">
+    <div class="wrap">
+      {crumbs(('Shop', '/shop'), ('Outfit', None))}
+      <div class="shop-head">
+        <div>
+          <p class="eyebrow rv">La collezione</p>
+          <h1 class="d h2" id="shopTitle" style="margin-top:1rem"><span class="ln"><span class="rv">Outfit</span></span><span class="ln"><span class="rv" style="--i:1"><em>Darta.</em></span></span></h1>
+        </div>
+        <div class="shop-side">
+          <p class="lead rv">Tutta la collezione, davanti e dietro. Prezzi e taglie in arrivo.</p>
+          <p class="note rv" style="margin-top:1rem">I capi di abbigliamento si rendono solo se non indossati, senza macchie e con l'etichetta.</p>
+        </div>
+      </div>
+      <img class="outfit-hero" src="/img/capi/gruppo.webp" srcset="/img/capi/gruppo-m.webp 900w, /img/capi/gruppo.webp 1600w" sizes="(min-width:1100px) 1200px, 92vw" width="1600" height="1200" fetchpriority="high" decoding="async" alt="I quattro modelli Darta visti dall'alto con i capi della collezione">
+      <ul class="capi" aria-label="I capi della collezione">
+          {items}
+      </ul>
+      {other_shop('/shop/hairstyling', 'Vai ai prodotti per capelli e barba')}
+      <p class="note shop-note">{DEMO_NOTE}</p>
+    </div>
+  </section>
+</main>'''
+    return page('Outfit, la collezione di abbigliamento | Darta Barber Studio',
+                "La collezione di abbigliamento Darta Barber Studio: coach jacket, t-shirt, long sleeve, cardigan, overshirt e pantaloni, fotografati davanti e dietro. Prezzi e taglie in arrivo.",
+                'page-shop page-outfit', main, SHOP_SCRIPTS, {'it': '/shop/outfit', 'en': '/en/shop/outfit'},
+                og='/img/capi/gruppo.webp', preload_catalog=False, trail=[('Shop', '/shop'), ('Outfit', None)])
 
 
 # ---------------------------------------------------------------- product pages
@@ -394,7 +487,7 @@ def product_page(p):
     price = tr('{price} /mese', price=eur(unit)) if p.get('recurring') else eur(unit)
     main = f'''<main id="top" class="pp" data-slug="{p["slug"]}">
   <div class="wrap">
-    {crumbs(('Shop', '/shop'), (p['name'], None))}
+    {crumbs(('Shop', '/shop'), ('Hairstyling', '/shop/hairstyling'), (p['name'], None))}
     <div class="pp-grid">
       <div class="pdp-stage pp-stage" id="ppStage" style="--glow:{glow(p)}"{use_attr}>
         <span class="pdp-no">/{p["no"]} · {esc(CATLABEL.get(p["cat"], p["cat"]))}</span>
@@ -427,12 +520,15 @@ def product_page(p):
     <p class="note shop-note">Prodotto, prezzo e descrizione sono d'esempio per la demo e da confermare con il salone. Nessun pagamento reale.</p>
   </div>
 </main>'''
-    ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['name'], 'description': p['desc'], 'image': thumb(p),
+    ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': p['name'], 'description': p['desc'], 'sku': p['id'],
+          'image': [ABS(cut(p)), ABS(thumb(p))], 'category': CATLABEL.get(p['cat'], p['cat']),
           'brand': {'@type': 'Brand', 'name': 'Darta Barber Studio'},
-          'offers': {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': f'{unit / 100:.2f}', 'availability': 'https://schema.org/InStock', 'url': U(f'/prodotti/{p["slug"]}')}}
+          'offers': {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': f'{unit / 100:.2f}', 'availability': 'https://schema.org/InStock',
+                     'url': SITE + U(f'/prodotti/{p["slug"]}'), 'seller': {'@id': SALON_ID}}}
     return page(f'{p["name"]} | Shop Darta Barber Studio', f'{p["name"]}: {p["short"]} {p["desc"]}'[:300], 'page-product', main,
                 ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'product.js', 'main.js'],
                 {'it': f'/prodotti/{p["slug"]}', 'en': f'/en/products/{p["slug"]}'}, og=thumb(p), jsonld=ld,
+                trail=[('Shop', '/shop'), ('Hairstyling', '/shop/hairstyling'), (p['name'], None)],
                 head_extra=f'\n<link rel="preload" as="image" href="{cut(p)}" fetchpriority="high">')
 
 
@@ -449,8 +545,8 @@ def order_page():
         <p id="ordTxt"></p>
         <ul class="done-list" id="ordList"></ul>
         <div class="cta-row">
-          <a class="btn btn-p" id="ordRetry" href="/shop#carrello" hidden>Torna al carrello</a>
-          <a class="btn btn-p" href="/shop">Torna allo shop</a>
+          <a class="btn btn-p" id="ordRetry" href="/shop/hairstyling#carrello" hidden>Torna al carrello</a>
+          <a class="btn btn-p" href="/shop/hairstyling">Torna allo shop</a>
           <a class="btn btn-g" id="ordWa" href="https://wa.me/393939031656" target="_blank" rel="noopener noreferrer">Scrivi al salone su WhatsApp</a>
         </div>
       </div>
@@ -493,11 +589,11 @@ def services_page():
   </section>
 </main>'''
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'url': U(f'/servizi/{s["slug"]}'), 'name': s['name']} for i, s in enumerate(SERVICES)]}
+        {'@type': 'ListItem', 'position': i + 1, 'url': SITE + U(f'/servizi/{s["slug"]}'), 'name': s['name']} for i, s in enumerate(SERVICES)]}
     return page('Servizi e listino | Darta Barber Studio, Pescara',
                 'Servizi di Darta Barber Studio: capelli, barba, combo e decolorazione. Prenota dall\'app.',
                 'page-services', main, ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'main.js'], {'it': '/servizi', 'en': '/en/services'},
-                jsonld=ld, preload_catalog=False)
+                jsonld=ld, preload_catalog=False, trail=[('Servizi', None)], og='/img/fade-hd.webp')
 
 
 def service_page(s):
@@ -527,13 +623,117 @@ def service_page(s):
   </div>
 </main>'''
     ld = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'], 'description': s['desc'],
-          'provider': {'@type': 'HairSalon', 'name': 'Darta Barber Studio',
-                       'address': {'@type': 'PostalAddress', 'streetAddress': 'Via Piero Gobetti 184', 'postalCode': '65129', 'addressLocality': 'Pescara', 'addressCountry': 'IT'}}}
+          'url': SITE + U(f'/servizi/{s["slug"]}'), 'provider': {'@type': 'HairSalon', '@id': SALON_ID, 'name': 'Darta Barber Studio', 'address': ADDRESS}}
     if s.get('price') is not None:
         ld['offers'] = {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': f'{s["price"] / 100:.2f}'}
     return page(tr('{name} | Servizi Darta Barber Studio', name=s['name']), f'{s["name"]}, {s["time"]}, {svc_price(s)}. {s["desc"]}'[:300], 'page-service', main,
                 ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'main.js'], {'it': f'/servizi/{s["slug"]}', 'en': f'/en/services/{s["slug"]}'},
-                jsonld=ld, preload_catalog=False)
+                jsonld=ld, preload_catalog=False, trail=[('Servizi', '/servizi'), (s['name'], None)], og='/img/fade-hd.webp')
+
+
+# ---------------------------------------------------------------- the salon (structured data, sitemap, llms.txt)
+# Facts as the home page states them (#orari, #team, #storia, the booking sheet). Change them there and here together.
+SALON_ID = SITE + '/#salon'
+ADDRESS = {'@type': 'PostalAddress', 'streetAddress': 'Via Piero Gobetti 184', 'postalCode': '65129', 'addressLocality': 'Pescara',
+           'addressRegion': 'PE', 'addressCountry': 'IT'}
+PHONE = '+39 393 903 1656'
+DAYS_OPEN = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']   # 10:00-19:00; closed Sunday and Monday
+SOCIAL = ['https://www.instagram.com/darta_barberstudio/', 'https://www.tiktok.com/@darta.barber']
+BOOKING = {'web': 'https://application.zetabarber.it/barber/dartabs',
+           'ios': 'https://apps.apple.com/it/app/darta-barber-studio-app/id6755042985',
+           'android': 'https://play.google.com/store/apps/details?id=dartabarberstudioapp.digitalevolutionitalia.it'}
+MAPS = 'https://www.google.com/maps/dir/?api=1&destination=Via+Piero+Gobetti+184+65129+Pescara'
+HOME_DESC = "Il barber studio di Thomas D'Attanasio a Pescara. Skin fade, barba e stile in Via Gobetti 184, i prodotti Darta nello shop online. Prenota dall'app."
+DEMO = True   # the site is a demo: products and prices are examples. False at go-live (llms.txt stops saying so)
+
+
+def salon_ld():
+    """The home page's JSON-LD: the salon (HairSalon) and the website. No geo coordinates and no rating: not on the site."""
+    offers = [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': x['name'], 'url': SITE + U('/servizi/' + x['slug'])},
+               **({'price': f'{x["price"] / 100:.2f}', 'priceCurrency': 'EUR'} if x.get('price') is not None else {})} for x in SERVICES]
+    salon = {'@context': 'https://schema.org', '@type': 'HairSalon', '@id': SALON_ID, 'name': 'Darta Barber Studio', 'url': SITE + U('/'),
+             'description': tr(HOME_DESC), 'image': [SITE + '/img/salon.webp', SITE + '/img/sign-hd.webp'], 'logo': SITE + '/img/logo.png',
+             'telephone': PHONE, 'address': ADDRESS, 'hasMap': MAPS, 'currenciesAccepted': 'EUR', 'paymentAccepted': tr('Carta, contactless'),
+             'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': DAYS_OPEN, 'opens': '10:00', 'closes': '19:00'}],
+             'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': tr('Ingresso accessibile'), 'value': True}],
+             'founder': {'@type': 'Person', 'name': "Thomas D'Attanasio"}, 'foundingDate': '2025-11-08', 'sameAs': SOCIAL,
+             'potentialAction': {'@type': 'ReserveAction', 'target': BOOKING['web']},
+             'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': tr('Servizi'), 'itemListElement': offers}}
+    site = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + U('/'), 'name': 'Darta Barber Studio',
+            'inLanguage': 'en' if LANG == 'en' else 'it', 'publisher': {'@id': SALON_ID}}
+    return ''.join('<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace('</', '<\\/') + '</script>' for b in (salon, site))
+
+
+LD_RE = r'<!--gen:ld-->.*?<!--/gen:ld-->'
+
+
+def page_pairs():
+    """(Italian URL, English URL) of every page worth finding in a search engine (the order page is not)."""
+    return ([('/', '/en/'), ('/shop', '/en/shop'), ('/shop/hairstyling', '/en/shop/hairstyling'), ('/shop/outfit', '/en/shop/outfit'),
+             ('/servizi', '/en/services')]
+            + [(f'/prodotti/{p["slug"]}', f'/en/products/{p["slug"]}') for p in CAT_IT['products']]
+            + [(f'/servizi/{x["slug"]}', f'/en/services/{x["slug"]}') for x in SVC_IT['services']])
+
+
+def sitemap():
+    rows = []
+    for it, en in page_pairs():
+        alt = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE}{u}"/>' for h, u in (('it', it), ('en', en), ('x-default', it)))
+        rows += [f'  <url>\n    <loc>{SITE}{u}</loc>{alt}\n  </url>' for u in (it, en)]
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<!-- GENERATED by tools/build-pages.py: do not edit -->\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+            + '\n'.join(rows) + '\n</urlset>\n')
+
+
+def llms_txt():
+    """/llms.txt: what the salon and the shop are, in plain text, for AI answer engines. English, from the English data."""
+    set_lang('en')
+    shop = SITE + '/en/shop/hairstyling'
+    svc = '\n'.join(f'- {x["name"]}: ' + (f'{svc_price(x)}, {x["time"]}.' if x.get('price') is not None else f'{x["time"]}, price not published yet.')
+                     + f' {SITE}/en/services/{x["slug"]}' for x in SERVICES)
+    prods = '\n'.join(f'- {p["name"]} ({p["size"]}): {eur(unit_price(p))}. {p["short"]} {SITE}/en/products/{p["slug"]}' for p in PRODUCTS)
+    clothes = ', '.join(MAP.get(alt, alt) for _, alt in CAPI)
+    demo = ('\nThis website is still a demo. Products, prices and descriptions are examples to be confirmed with the salon, and no real payments are taken.\n'
+            if DEMO else '')
+    out = f'''# Darta Barber Studio
+
+> Barber studio of Thomas D'Attanasio at Via Piero Gobetti 184, 65129 Pescara, Italy, open since 8 November 2025. Haircuts, beards and bleaching, booked through the Darta app. The online shop sells the hair and beard products used in the studio.
+{demo}
+The site is in Italian ({SITE}/) with an English version ({SITE}/en/).
+
+## Salon
+
+- Address: Via Piero Gobetti 184, 65129 Pescara, Italy. Directions: {MAPS}
+- Phone and WhatsApp: {PHONE}
+- Hours: Tuesday to Saturday, 10:00 to 19:00. Closed Sunday and Monday.
+- Step-free entrance. Card and contactless payments. Booking recommended.
+- Team: Thomas D'Attanasio (founder and barber), Mattia and Rrapi (barbers).
+- Book: {BOOKING['web']} or the Darta app (iPhone: {BOOKING['ios']}, Android: {BOOKING['android']}), or by phone.
+- Instagram: {SOCIAL[0]}
+- TikTok: {SOCIAL[1]}
+
+## Services
+
+Prices and durations as in the Darta booking app.
+
+{svc}
+
+## Shop: Hairstyling
+
+{shop}
+
+{prods}
+
+Free pickup at the studio, Tuesday to Saturday, 10:00 to 19:00. Shipping across Italy costs {eur(CAT['shipping']['flat'])} and is free from {eur(CAT['shipping']['freeFrom'])}. Opened products can't be returned.
+
+## Shop: Outfit
+
+{SITE}/en/shop/outfit
+
+The Darta clothing collection, photographed front and back: {clothes}. Prices and sizes are not out yet. Clothing can be returned only if unworn, unstained and with its tags.
+'''
+    set_lang('it')
+    return out
 
 
 # ---------------------------------------------------------------- home page
@@ -578,6 +778,7 @@ def home_page():
     """index.html (Italian, hand written) or its English twin, translated from it."""
     html = re.sub(GROUPS_RE, lambda m: groups_html(), INDEX, flags=re.S)
     html = re.sub(PLANS_RE, lambda m: plans_html(), html, flags=re.S)
+    html = re.sub(LD_RE, lambda m: f'<!--gen:ld-->{salon_ld()}<!--/gen:ld-->', html, flags=re.S)
     return html if LANG == 'it' else finish(html, {'it': '/', 'en': '/en/'})
 
 
@@ -623,6 +824,8 @@ def build_all():
     set_lang('it')
     out['index.html'] = home_page()
     out['shop.html'] = shop_page()
+    out['shop/hairstyling.html'] = hairstyling_page()
+    out['shop/outfit.html'] = outfit_page()
     out['servizi.html'] = services_page()
     out['ordine.html'] = order_page()
     for p in PRODUCTS:
@@ -632,6 +835,8 @@ def build_all():
     set_lang('en')
     out['en/index.html'] = home_page()
     out['en/shop.html'] = shop_page()
+    out['en/shop/hairstyling.html'] = hairstyling_page()
+    out['en/shop/outfit.html'] = outfit_page()
     out['en/services.html'] = services_page()
     out['en/order.html'] = order_page()
     for p in PRODUCTS:
@@ -639,7 +844,9 @@ def build_all():
     for x in SERVICES:
         out[f'en/services/{x["slug"]}.html'] = service_page(x)
     out['js/en.js'] = en_js()
+    out['llms.txt'] = llms_txt()
     set_lang('it')
+    out['sitemap.xml'] = sitemap()
     return out
 
 

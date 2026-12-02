@@ -1,0 +1,46 @@
+# Darta Barber Studio
+
+> Barber studio of Thomas D'Attanasio at Via Piero Gobetti 184, 65129 Pescara, Italy, open since 8 November 2025. Haircuts, beards and bleaching, booked through the Darta app. The online shop sells the hair and beard products used in the studio.
+
+This website is still a demo. Products, prices and descriptions are examples to be confirmed with the salon, and no real payments are taken.
+
+The site is in Italian (https://dartabarberstudio.it/) with an English version (https://dartabarberstudio.it/en/).
+
+## Salon
+
+- Address: Via Piero Gobetti 184, 65129 Pescara, Italy. Directions: https://www.google.com/maps/dir/?api=1&destination=Via+Piero+Gobetti+184+65129+Pescara
+- Phone and WhatsApp: +39 393 903 1656
+- Hours: Tuesday to Saturday, 10:00 to 19:00. Closed Sunday and Monday.
+- Step-free entrance. Card and contactless payments. Booking recommended.
+- Team: Thomas D'Attanasio (founder and barber), Mattia and Rrapi (barbers).
+- Book: https://application.zetabarber.it/barber/dartabs or the Darta app (iPhone: https://apps.apple.com/it/app/darta-barber-studio-app/id6755042985, Android: https://play.google.com/store/apps/details?id=dartabarberstudioapp.digitalevolutionitalia.it), or by phone.
+- Instagram: https://www.instagram.com/darta_barberstudio/
+- TikTok: https://www.tiktok.com/@darta.barber
+
+## Services
+
+Prices and durations as in the Darta booking app.
+
+- Hair: €20, 30 min. https://dartabarberstudio.it/en/services/capelli
+- Beard: €20, 30 min. https://dartabarberstudio.it/en/services/barba
+- Combo: €30, 60 min. https://dartabarberstudio.it/en/services/combo
+- Bleaching: By consultation, 120 min, price not published yet. https://dartabarberstudio.it/en/services/decolorazione
+
+## Shop: Hairstyling
+
+https://dartabarberstudio.it/en/shop/hairstyling
+
+- Hair Pomade (100 ml): €15. Hold and a tidy finish. https://dartabarberstudio.it/en/products/hair-pomade
+- Hair Powder Clay (20 g): €20. Volume and texture, without the weight. https://dartabarberstudio.it/en/products/hair-powder-clay
+- Beard Oil (30 ml): €15. A soft, well-kept beard. https://dartabarberstudio.it/en/products/beard-oil
+- Eco Spray (300 ml): €15. Aloe vera and green tea, 300 ml. https://dartabarberstudio.it/en/products/eco-spray
+- Curl Man (150 ml): €20. Defined, soft curls. https://dartabarberstudio.it/en/products/curl-man
+- Curl Control (250 ml): €20. Curls under control. https://dartabarberstudio.it/en/products/curl-control
+
+Free pickup at the studio, Tuesday to Saturday, 10:00 to 19:00. Shipping across Italy costs €4.90 and is free from €40. Opened products can't be returned.
+
+## Shop: Outfit
+
+https://dartabarberstudio.it/en/shop/outfit
+
+The Darta clothing collection, photographed front and back: Black coach jacket, Black VIVE FELIZ tee, White MÀS AMOR tee, Washed grey tee, Black distressed tee, Black knit cardigan, Black printed long sleeve, Black long sleeve, plaid sleeves, White long sleeve, plaid sleeves, Washed grey overshirt, Black long sleeve, Grey trousers, side buttons, Grey trousers, elastic waist. Prices and sizes are not out yet. Clothing can be returned only if unworn, unstained and with its tags.
