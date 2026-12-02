@@ -264,11 +264,11 @@ dialog[open]{animation:up .45s var(--ease)}
 .look-rail::-webkit-scrollbar{display:none}
 .look{scroll-snap-align:start}
 .look img{aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;border-radius:var(--r);background:var(--surface);margin-bottom:1rem}
-.look figcaption strong{display:block;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:1.75rem;line-height:.9;margin-bottom:.35rem}
+.look figcaption strong{display:block;font-family:var(--fd);font-weight:800;text-transform:uppercase;font-size:1.5rem;line-height:.9;margin-bottom:.35rem}
 .look figcaption span{color:var(--muted)}
 .look-hair{margin-top:.6rem;font-size:.9375rem}
 .look-hair a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-@media(min-width:1100px){.look-rail{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);overflow:visible;max-width:1320px;margin-left:auto;margin-right:auto}}
+@media(min-width:1100px){.look-rail{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible;max-width:1320px;margin-left:auto;margin-right:auto}}
 .look-pic{position:relative;display:block}
 .look-back{position:absolute;top:0;left:0;opacity:0;transition:opacity .45s var(--ease)}   /* the back of the piece, so the print shows */
 .look:hover .look-back,.look:focus-within .look-back{opacity:1}
@@ -283,3 +283,4 @@ dialog[open]{animation:up .45s var(--ease)}
 .capo p{margin-top:.6rem;font-size:.9375rem;color:var(--muted)}
 @media(min-width:760px){.capi{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1100px){.capi{grid-template-columns:repeat(4,1fr)}}
+.look-sec .cta-row{margin-top:2rem}
