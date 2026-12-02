@@ -23,7 +23,7 @@
 <link rel="preload" as="fetch" href="/data/catalog.json" crossorigin="anonymous">
 <link rel="preload" as="fetch" href="/data/catalog.en.json" crossorigin="anonymous">
 <script>/* set layout flags before first paint: GL corridor, first-visit curtain */(function(d){var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('gl');try{if(location.pathname.length<2&&!sessionStorage.getItem('darta-seen')&&!location.hash){d.classList.add('intro');sessionStorage.setItem('darta-seen','1')}}catch(e){}}})(document.documentElement)</script>
-<link rel="stylesheet" href="/css/styles.css?v=926e2551">
+<link rel="stylesheet" href="/css/styles.css?v=eb9f0cdf">
 <link rel="stylesheet" href="/css/shop.css?v=03fe7915">
 <link rel="stylesheet" href="/css/scenes.css?v=022ca7d6">
 </head>
@@ -97,7 +97,7 @@
       <h2 class="d h2" id="shopsTitle" style="margin-top:1rem"><span class="ln"><span class="rv">The shop</span></span><span class="ln"><span class="rv" style="--i:1"><em>Darta.</em></span></span></h2>
       <div class="shops-row">
         <a class="shop-tile rv" href="/en/shop#hairstyle"><img src="/img/shop/hairstyling-m.webp" srcset="/img/shop/hairstyling-m.webp 800w, /img/shop/hairstyling.webp 1400w" sizes="(min-width:900px) 46vw, 92vw" alt="" width="1400" height="1045" loading="lazy" decoding="async"><span class="shop-tile-t"><b>Hairstyling</b><span>Thomas's products for hair and beard.</span><span class="shop-tile-go">Go to the shop<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></span></span></a>
-        <a class="shop-tile shop-tile-soon rv" style="--i:1" href="/en/shop#outfit"><img src="/img/shop/outfit-m.webp" srcset="/img/shop/outfit-m.webp 800w, /img/shop/outfit.webp 1400w" sizes="(min-width:900px) 46vw, 92vw" alt="" width="1400" height="1045" loading="lazy" decoding="async"><span class="shop-tile-t"><b>Outfit</b><span>Darta clothing is coming soon.</span><span class="shop-tile-go">Go to the shop<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></span></span></a>
+        <a class="shop-tile rv" style="--i:1" href="/en/shop#outfit"><img src="/img/shop/outfit-m.webp" srcset="/img/shop/outfit-m.webp 800w, /img/shop/outfit.webp 1400w" sizes="(min-width:900px) 46vw, 92vw" alt="" width="1400" height="1045" loading="lazy" decoding="async"><span class="shop-tile-t"><b>Outfit</b><span>The Darta collection: tees, knitwear, overshirts and trousers.</span><span class="shop-tile-go">Go to the shop<svg class="i" aria-hidden="true"><use href="#s-arrow"/></svg></span></span></a>
       </div>
     </div>
   </section>
@@ -172,6 +172,21 @@
       <p class="scrub">The fade leaves the studio. Thomas's products help you keep it fresh until next time.</p>
       <div class="cta-row rv"><a class="btn btn-p" href="/en/shop"><svg class="i"><use href="#s-bag"/></svg>Explore the products</a><button type="button" class="btn btn-g" data-book><svg class="i"><use href="#i-cal"/></svg>Book</button></div>
     </div>
+  </section>
+
+  <section class="sec look-sec" id="collezione" aria-labelledby="lookTitle">
+    <div class="wrap">
+      <p class="eyebrow rv">/ Collection</p>
+      <h2 class="d h2" id="lookTitle" style="margin-top:1rem"><span class="ln"><span class="rv">The cut,</span></span><span class="ln"><span class="rv" style="--i:1"><em>worn.</em></span></span></h2>
+      <p class="lead rv">Every model wears a different cut and a piece from Darta. Under each photo is the product that holds that cut.</p>
+    </div>
+    <ul class="look-rail" aria-label="Models in the collection">
+      <li class="look rv"><figure><img src="/img/look/fade.webp" srcset="/img/look/fade-m.webp 480w, /img/look/fade.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt="Model seen from behind with a skin fade and the black VIVE FELIZ tee"><figcaption><strong>Skin fade</strong><span>Black VIVE FELIZ tee</span></figcaption></figure><p class="look-hair">In his hair: <a href="/en/products/hair-pomade">Hair Pomade</a></p></li>
+      <li class="look rv" style="--i:1"><figure><span class="look-pic"><img src="/img/look/middle-part.webp" srcset="/img/look/middle-part-m.webp 480w, /img/look/middle-part.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt="Model with a middle part in the white MÀS AMOR tee"><img class="look-back" aria-hidden="true" src="/img/look/middle-part-back.webp" srcset="/img/look/middle-part-back-m.webp 480w, /img/look/middle-part-back.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt=""></span><figcaption><strong>Middle part</strong><span>White MÀS AMOR tee</span></figcaption></figure><p class="look-hair">In his hair: <a href="/en/products/eco-spray">Eco Spray</a></p></li>
+      <li class="look rv" style="--i:2"><figure><span class="look-pic"><img src="/img/look/wet-curls.webp" srcset="/img/look/wet-curls-m.webp 480w, /img/look/wet-curls.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt="Model with wet curls in the black coach jacket"><img class="look-back" aria-hidden="true" src="/img/look/wet-curls-back.webp" srcset="/img/look/wet-curls-back-m.webp 480w, /img/look/wet-curls-back.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt=""></span><figcaption><strong>Wet curls</strong><span>Black coach jacket</span></figcaption></figure><p class="look-hair">In his hair: <a href="/en/products/curl-man">Curl Man</a></p></li>
+      <li class="look rv" style="--i:3"><figure><span class="look-pic"><img src="/img/look/waves.webp" srcset="/img/look/waves-m.webp 480w, /img/look/waves.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt="Model with natural waves in the black VIVE FELIZ tee"><img class="look-back" aria-hidden="true" src="/img/look/waves-back.webp" srcset="/img/look/waves-back-m.webp 480w, /img/look/waves-back.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt=""></span><figcaption><strong>Natural waves</strong><span>Black VIVE FELIZ tee</span></figcaption></figure><p class="look-hair">In his hair: <a href="/en/products/curl-control">Curl Control</a></p></li>
+      <li class="look rv" style="--i:4"><figure><img src="/img/look/side-part.webp" srcset="/img/look/side-part-m.webp 480w, /img/look/side-part.webp 800w" sizes="(min-width:1100px) 20vw, 78vw" width="800" height="1000" loading="lazy" decoding="async" alt="Model with a side part in the black coach jacket"><figcaption><strong>Side part</strong><span>Black coach jacket</span></figcaption></figure><p class="look-hair">In his hair: <a href="/en/products/hair-powder-clay">Hair Powder Clay</a> + <a href="/en/products/eco-spray">Eco Spray</a></p></li>
+    </ul>
   </section>
 
   <section class="sec" id="servizi" aria-labelledby="svcTitle">
