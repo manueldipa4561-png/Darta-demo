@@ -10,7 +10,8 @@
         "Choose shape and length with the barber.",
         "Cut with clippers and scissors.",
         "Edges finished and final styling."
-      ]
+      ],
+      "seo": "Men's haircut in Pescara"
     },
     "barba": {
       "name": "Beard",
@@ -21,7 +22,8 @@
         "Hot towel to open and soften.",
         "Shaping and blade finish.",
         "Oil and final touch."
-      ]
+      ],
+      "seo": "Beard trim with razor finish in Pescara"
     },
     "combo": {
       "name": "Combo",
@@ -32,7 +34,8 @@
         "Consultation on hair and beard.",
         "Haircut and beard shaping.",
         "Edges and final styling."
-      ]
+      ],
+      "seo": "Haircut and beard in Pescara"
     },
     "decolorazione": {
       "name": "Bleaching",
@@ -43,7 +46,8 @@
         "Consultation on your starting base.",
         "Bleaching and toning.",
         "Cut and styling."
-      ]
+      ],
+      "seo": "Men's bleaching in Pescara"
     }
   }
 }

@@ -1,9 +1,6 @@
 # Darta Barber Studio. Crawlers (search engines and AI assistants) may read every page.
-# While the site is a demo, the pages themselves say noindex (X-Robots-Tag in netlify.toml and the robots meta):
-# reading is allowed so that crawlers can see that noindex. Nothing here changes at go-live.
+# The order page is not blocked here on purpose: it says noindex itself, and a crawler has to read the page to see that.
 User-agent: *
 Allow: /
-Disallow: /ordine
-Disallow: /en/order
 
 Sitemap: https://dartabarberstudio.it/sitemap.xml

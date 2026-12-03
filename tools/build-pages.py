@@ -207,7 +207,8 @@ def finish(html, urls):
 U = lambda h: i18n.localize_href(h) if LANG == 'en' else h
 
 
-def page(title, desc, body_class, main, scripts, urls, og=None, jsonld=None, preload_catalog=True, head_extra='', trail=None):
+def page(title, desc, body_class, main, scripts, urls, og=None, jsonld=None, preload_catalog=True, head_extra='', trail=None, index=True):
+    robots = '' if index else '<meta name="robots" content="noindex">\n'   # only the order page stays out of search results
     blocks = ([jsonld] if isinstance(jsonld, dict) else list(jsonld or [])) + ([trail_ld(trail, urls)] if trail else [])
     ld = ''.join('\n<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace('</', '<\\/') + '</script>' for b in blocks)
     og_img = f'\n<meta property="og:image" content="{ABS(og)}">' if og else ''
@@ -220,8 +221,7 @@ def page(title, desc, body_class, main, scripts, urls, og=None, jsonld=None, pre
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="robots" content="noindex">
-<meta name="darta-demo" content="1">
+{robots}<meta name="darta-demo" content="1">
 <meta name="theme-color" content="#0b0b0a">
 <link rel="canonical" href="{SITE}{urls[LANG]}">
 {alternates(urls)}
@@ -549,7 +549,7 @@ def order_page():
   </section>
 </main>'''
     return page('Il tuo ordine | Darta Barber Studio', 'Conferma del tuo ordine su Darta Barber Studio.', 'page-order', main,
-                ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'order.js', 'main.js'], {'it': '/ordine', 'en': '/en/order'}, preload_catalog=False)
+                ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'order.js', 'main.js'], {'it': '/ordine', 'en': '/en/order'}, preload_catalog=False, index=False)
 
 
 # ---------------------------------------------------------------- legal pages (text lives in data/legal/, one file per language)
@@ -607,15 +607,34 @@ def services_page():
 {groups}          <button type="button" class="btn btn-p" data-book>{icon("i-cal")}Prenota</button>
         </div>
       </div>
+      <section class="faq" aria-labelledby="faqTitle">
+        <h2 class="h3" id="faqTitle">Domande frequenti</h2>
+        {''.join(f'<details class="acc"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in faq())}
+      </section>
     </div>
   </section>
 </main>'''
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'url': SITE + U(f'/servizi/{s["slug"]}'), 'name': s['name']} for i, s in enumerate(SERVICES)]}
-    return page('Servizi e listino | Darta Barber Studio, Pescara',
-                'Servizi di Darta Barber Studio: capelli, barba, combo e decolorazione. Prenota dall\'app.',
+    faq_ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq()]}
+    priced = ', '.join(f'{x["name"]} {svc_price(x)}' for x in SERVICES if x.get('price') is not None)
+    return page(tr('Barbiere a Pescara: servizi e prezzi | Darta Barber Studio'),
+                tr("Il listino di Darta Barber Studio, barbiere in Via Gobetti 184 a Pescara: {list}. Aperto dal martedì al sabato, 10-19. Prenota dall'app.", list=priced),
                 'page-services', main, ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'main.js'], {'it': '/servizi', 'en': '/en/services'},
-                jsonld=ld, preload_catalog=False, trail=[('Servizi', None)], og='/img/fade-hd.webp')
+                jsonld=[ld, faq_ld], preload_catalog=False, trail=[('Servizi', None)], og='/img/fade-hd.webp')
+
+
+def faq():
+    """The listino's FAQ, from facts the home page and the data already state. Visible on the page and repeated as FAQPage markup."""
+    prices = ', '.join(f'{x["name"]} {svc_price(x)} ({x["time"]})' for x in SERVICES if x.get('price') is not None)
+    rest = ' '.join(tr('{name}: su consulenza.', name=x['name']) for x in SERVICES if x.get('price') is None)
+    return [(tr('Dove si trova Darta Barber Studio?'), tr("In Via Piero Gobetti 184, 65129 Pescara. L'ingresso è accessibile.")),
+            (tr('Che orari fa?'), tr('Dal martedì al sabato, dalle 10 alle 19. Domenica e lunedì è chiuso.')),
+            (tr('Quanto costa un taglio?'), f'{prices}. {rest}'.strip()),
+            (tr('Come si prenota?'), tr("Dal pulsante Prenota: con l'app Darta per iPhone e Android, online, oppure chiamando il 393 903 1656. La prenotazione è consigliata.")),
+            (tr('Si può pagare con la carta?'), tr('Sì, con carta e contactless.')),
+            (tr('Dove compro i prodotti che usa Thomas?'), tr('Nello shop online: ritiro gratis in salone oppure spedizione in tutta Italia.'))]
 
 
 def service_page(s):
@@ -645,10 +664,11 @@ def service_page(s):
   </div>
 </main>'''
     ld = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'], 'description': s['desc'],
-          'url': SITE + U(f'/servizi/{s["slug"]}'), 'provider': {'@type': 'HairSalon', '@id': SALON_ID, 'name': 'Darta Barber Studio', 'address': ADDRESS}}
+          'url': SITE + U(f'/servizi/{s["slug"]}'), 'areaServed': AREA,
+          'provider': {'@type': 'HairSalon', '@id': SALON_ID, 'name': 'Darta Barber Studio', 'address': ADDRESS}}
     if s.get('price') is not None:
         ld['offers'] = {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': f'{s["price"] / 100:.2f}'}
-    return page(tr('{name} | Servizi Darta Barber Studio', name=s['name']), f'{s["name"]}, {s["time"]}, {svc_price(s)}. {s["desc"]}'[:300], 'page-service', main,
+    return page(f'{s["seo"]} | Darta Barber Studio', f'{s["seo"]}: {s["time"]}, {svc_price(s)}. {s["desc"]}'[:300], 'page-service', main,
                 ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'main.js'], {'it': f'/servizi/{s["slug"]}', 'en': f'/en/services/{s["slug"]}'},
                 jsonld=ld, preload_catalog=False, trail=[('Servizi', '/servizi'), (s['name'], None)], og='/img/fade-hd.webp')
 
@@ -658,6 +678,7 @@ def service_page(s):
 SALON_ID = SITE + '/#salon'
 ADDRESS = {'@type': 'PostalAddress', 'streetAddress': 'Via Piero Gobetti 184', 'postalCode': '65129', 'addressLocality': 'Pescara',
            'addressRegion': 'PE', 'addressCountry': 'IT'}
+AREA = {'@type': 'City', 'name': 'Pescara'}
 PHONE = '+39 393 903 1656'
 DAYS_OPEN = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']   # 10:00-19:00; closed Sunday and Monday
 SOCIAL = ['https://www.instagram.com/darta_barberstudio/', 'https://www.tiktok.com/@darta.barber']
@@ -675,7 +696,7 @@ def salon_ld():
                **({'price': f'{x["price"] / 100:.2f}', 'priceCurrency': 'EUR'} if x.get('price') is not None else {})} for x in SERVICES]
     salon = {'@context': 'https://schema.org', '@type': 'HairSalon', '@id': SALON_ID, 'name': 'Darta Barber Studio', 'url': SITE + U('/'),
              'description': tr(HOME_DESC), 'image': [SITE + '/img/salon.webp', SITE + '/img/sign-hd.webp'], 'logo': SITE + '/img/logo.png',
-             'telephone': PHONE, 'address': ADDRESS, 'hasMap': MAPS, 'currenciesAccepted': 'EUR', 'paymentAccepted': tr('Carta, contactless'),
+             'telephone': PHONE, 'address': ADDRESS, 'areaServed': AREA, 'hasMap': MAPS, 'currenciesAccepted': 'EUR', 'paymentAccepted': tr('Carta, contactless'),
              'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': DAYS_OPEN, 'opens': '10:00', 'closes': '19:00'}],
              'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': tr('Ingresso accessibile'), 'value': True}],
              'founder': {'@type': 'Person', 'name': "Thomas D'Attanasio"}, 'foundingDate': '2025-11-08', 'sameAs': SOCIAL,

@@ -78,3 +78,7 @@ body.tool{padding:calc(env(safe-area-inset-top) + 40px) 0 60px}
 .legal-upd,.legal-note{font-size:.875rem;color:var(--dim)}
 .foot-legal{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:0}
 .co-legal a,.plans-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* listino FAQ: the product-page accordion, with questions set as plain text instead of display caps */
+.faq{margin-top:clamp(2.5rem,6vw,4rem);max-width:60ch}
+.faq h2{margin-bottom:1rem}
+.faq .acc summary{gap:1rem;padding:.6rem 0;font:600 1.0625rem/1.35 var(--fb);text-transform:none}

@@ -1,4 +1,4 @@
-// SEO and GEO wiring of the generated pages: canonical URLs, the sitemap, structured data, and the demo noindex that must stay until go-live.
+// SEO and GEO wiring of the generated pages: canonical URLs, the sitemap, structured data, and noindex on the order page only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -13,10 +13,11 @@ const pages = ['index.html', 'shop.html', 'servizi.html', 'ordine.html', ...html
 const urlOf = (file) => '/' + file.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
 const ld = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
 
-test('every page keeps the demo noindex and points its canonical at its own URL on the real domain', () => {
+test('every page except the order page is open to search engines and points its canonical at its own URL on the real domain', () => {
   for (const file of pages) {
     const html = read(file);
-    assert.match(html, /<meta name="robots" content="noindex">/, `${file}: the demo noindex is gone`);
+    const order = /(^|\/)(ordine|order)\.html$/.test(file);
+    assert.equal(/<meta name="robots" content="noindex">/.test(html), order, `${file}: noindex belongs on the order page only`);
     assert.match(html, /<meta name="darta-demo" content="1">/, `${file}: the darta-demo marker is gone`);
     assert.ok(!html.includes('darta-demo.netlify.app'), `${file}: still points at the old Netlify domain`);
     const canon = /<link rel="canonical" href="([^"]+)">/.exec(html);
@@ -27,7 +28,8 @@ test('every page keeps the demo noindex and points its canonical at its own URL 
     if (og) assert.ok(og[1].startsWith(SITE + '/') && existsSync(join(root, og[1].slice(SITE.length + 1))), `${file}: og:image ${og[1]}`);
     for (const block of ld(html)) assert.ok(block['@type'], `${file}: JSON-LD without @type`);
   }
-  assert.match(read('netlify.toml'), /X-Robots-Tag = "noindex, nofollow"/);
+  assert.ok(!/X-Robots-Tag/.test(read('netlify.toml')), 'a site-wide X-Robots-Tag header would hide every page');
+  assert.ok(!/Disallow/.test(read('robots.txt')), 'a blocked page cannot show Google its noindex');
 });
 
 test('the sitemap lists every Italian and English page once, and each one exists', () => {
@@ -74,4 +76,17 @@ test('llms.txt describes the salon and both shops with the data prices', () => {
   for (const s of ['Via Piero Gobetti 184', '+39 393 903 1656', `${SITE}/en/shop/hairstyling`, `${SITE}/en/shop/outfit`, 'Tuesday to Saturday']) assert.ok(txt.includes(s), s);
   const en = JSON.parse(read('data/catalog.en.json'));
   for (const p of JSON.parse(read('data/catalog.json')).products) assert.ok(txt.includes(`${en.products[p.id].name} (`), p.id);
+});
+
+test('local search: the listino and each service name Pescara, and the FAQ markup matches the visible FAQ', () => {
+  const svc = read('servizi.html');
+  assert.match(svc, /<title>Barbiere a Pescara/);
+  const faq = ld(svc).find((b) => b['@type'] === 'FAQPage');
+  assert.ok(faq && faq.mainEntity.length >= 5, 'FAQPage on the listino');
+  for (const q of faq.mainEntity) assert.ok(svc.includes(`<summary>${q.name.replace(/'/g, '&#x27;')}</summary>`), `visible FAQ: ${q.name}`);
+  for (const s of JSON.parse(read('data/services.json')).services) {
+    assert.match(read(`servizi/${s.slug}.html`), /<title>[^<]*Pescara[^<]*<\/title>/, s.slug);
+    assert.match(read(`en/services/${s.slug}.html`), /<title>[^<]*Pescara[^<]*<\/title>/, 'en ' + s.slug);
+  }
+  assert.equal(ld(read('index.html')).find((b) => b['@type'] === 'HairSalon').areaServed.name, 'Pescara');
 });

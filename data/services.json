@@ -18,7 +18,8 @@
         "pomata"
       ],
       "price": 2000,
-      "app": "Taglio e Shampoo Uomo"
+      "app": "Taglio e Shampoo Uomo",
+      "seo": "Taglio capelli uomo a Pescara"
     },
     {
       "slug": "barba",
@@ -36,7 +37,8 @@
         "olio"
       ],
       "price": 2000,
-      "app": "Barba Uomo"
+      "app": "Barba Uomo",
+      "seo": "Barba con rifinitura a lama a Pescara"
     },
     {
       "slug": "combo",
@@ -56,7 +58,8 @@
         "olio"
       ],
       "price": 3000,
-      "app": "Shampoo, Taglio e Barba"
+      "app": "Shampoo, Taglio e Barba",
+      "seo": "Taglio e barba a Pescara"
     },
     {
       "slug": "decolorazione",
@@ -74,7 +77,8 @@
         "pomata",
         "wax"
       ],
-      "price": null
+      "price": null,
+      "seo": "Decolorazione uomo a Pescara"
     }
   ]
 }
