@@ -8,9 +8,11 @@ Writes:   shop.html                    -> /shop                the shop entry: t
           shop/outfit.html             -> /shop/outfit         the clothing collection (no prices yet)
           servizi.html                 -> /servizi
           ordine.html                  -> /ordine
+          privacy.html, condizioni.html -> /privacy, /condizioni     legal pages, text in data/legal/<name>.<lang>.html
           prodotti/<slug>.html         -> /prodotti/<slug>     one page per product
           servizi/<slug>.html          -> /servizi/<slug>      one page per service
-          en/index.html, en/shop.html, en/services.html, en/order.html, en/products/<slug>.html, en/services/<slug>.html
+          en/index.html, en/shop.html, en/services.html, en/order.html, en/privacy.html, en/terms.html,
+                                       en/products/<slug>.html, en/services/<slug>.html
                                        -> the same pages in English under /en/
           js/en.js                     -> the Italian->English dictionary the scripts use on the English pages
           sitemap.xml, llms.txt        -> every page with its twin, and a plain-text summary for AI answer engines
@@ -550,6 +552,33 @@ def order_page():
                 ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'order.js', 'main.js'], {'it': '/ordine', 'en': '/en/order'}, preload_catalog=False)
 
 
+# ---------------------------------------------------------------- legal pages (text lives in data/legal/, one file per language)
+LEGAL = {
+    'privacy': {'it': ('/privacy', 'Informativa privacy', 'Come Darta Barber Studio tratta i dati di chi compra sul sito, si abbona o usa la Darta Card.'),
+                'en': ('/en/privacy', 'Privacy policy', 'How Darta Barber Studio handles the data of people who buy, subscribe or use the Darta Card on this site.')},
+    'condizioni': {'it': ('/condizioni', 'Condizioni di vendita', 'Prezzi, ritiro e spedizione, recesso, garanzia e abbonamenti dello shop Darta Barber Studio.'),
+                   'en': ('/en/terms', 'Terms of sale', 'Prices, pickup and delivery, withdrawal, guarantee and memberships of the Darta Barber Studio shop.')},
+}
+
+
+def legal_page(name):
+    """/privacy or /condizioni (and the /en/ twin). The body is written per language, so the English page is not translated phrase by phrase."""
+    url, title, desc = LEGAL[name][LANG]
+    body = read(f'data/legal/{name}.{LANG}.html')
+    main = f'''<main id="top" class="legal-page">
+  <div class="wrap">
+    {crumbs((title, None))}
+    <article class="legal" lang="{LANG}">
+      <h1 class="d pdp-h">{esc(title)}</h1>
+      {body}
+    </article>
+  </div>
+</main>'''
+    urls = {'it': LEGAL[name]['it'][0], 'en': LEGAL[name]['en'][0]}
+    return page(f'{title} | Darta Barber Studio', desc, 'page-legal', main,
+                ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'main.js'], urls, preload_catalog=False)
+
+
 # ---------------------------------------------------------------- services
 def svc_price(s):
     if s.get('price') is None:
@@ -821,6 +850,8 @@ def build_all():
     out['shop/outfit.html'] = outfit_page()
     out['servizi.html'] = services_page()
     out['ordine.html'] = order_page()
+    out['privacy.html'] = legal_page('privacy')
+    out['condizioni.html'] = legal_page('condizioni')
     for p in PRODUCTS:
         out[f'prodotti/{p["slug"]}.html'] = product_page(p)
     for x in SERVICES:
@@ -832,6 +863,8 @@ def build_all():
     out['en/shop/outfit.html'] = outfit_page()
     out['en/services.html'] = services_page()
     out['en/order.html'] = order_page()
+    out['en/privacy.html'] = legal_page('privacy')
+    out['en/terms.html'] = legal_page('condizioni')
     for p in PRODUCTS:
         out[f'en/products/{p["slug"]}.html'] = product_page(p)
     for x in SERVICES:

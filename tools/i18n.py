@@ -25,8 +25,9 @@ lunedì martedì mercoledì giovedì venerdì sabato domenica ciao grazie benven
 WORD = re.compile(r"[a-zàèéìòù]+", re.I)
 
 
-# Product names that stay Italian on purpose (printed on the packaging, so the English shop uses them as they are). None right now.
-KEEP_NAMES = ()
+# Names that stay Italian on purpose on the English pages: the seller's legal name and the Italian data protection authority
+# (the legal pages must name them exactly as registered).
+KEEP_NAMES = ("Darta barber di Thomas D'Attanasio", 'Garante per la protezione dei dati personali')
 
 
 def looks_italian(text):
@@ -56,6 +57,8 @@ def localize_href(h):
         (r'^/servizi/([\w-]+)$', lambda m: '/en/services/' + m.group(1)),
         (r'^/prodotti/([\w-]+)$', lambda m: '/en/products/' + m.group(1)),
         (r'^/ordine$', lambda m: '/en/order'),
+        (r'^/privacy$', lambda m: '/en/privacy'),
+        (r'^/condizioni$', lambda m: '/en/terms'),
         (r'^#carrello$', lambda m: '#cart'),
     ]
     for pat, fn in rules:

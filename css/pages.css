@@ -65,3 +65,16 @@ body.tool{padding:calc(env(safe-area-inset-top) + 40px) 0 60px}
 /* order confirmation page */
 .ord .done-in{max-width:40rem;padding-bottom:clamp(3rem,8vw,6rem)}
 .ord #ordTxt{color:var(--muted);max-width:60ch}
+
+/* legal pages (/privacy, /condizioni): long text, readable line length */
+.legal{max-width:68ch;padding-bottom:4rem}
+.legal h1{margin:.5rem 0 1.5rem}
+.legal h2{font-size:1.25rem;margin:2.25rem 0 .6rem;color:var(--text)}
+.legal h3{font-size:1rem;margin:1.4rem 0 .4rem;color:var(--text)}
+.legal p,.legal li{color:var(--muted);line-height:1.65;margin:0 0 .8rem}
+.legal ul{padding-left:1.2rem;margin:0 0 1rem}
+.legal a{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.legal blockquote{margin:0 0 1rem;padding:1rem 1.2rem;border-left:2px solid var(--line);color:var(--muted);line-height:1.6}
+.legal-upd,.legal-note{font-size:.875rem;color:var(--dim)}
+.foot-legal{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:0}
+.co-legal a,.plans-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}

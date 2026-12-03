@@ -85,6 +85,16 @@
   to = "/ordine.html"
   status = 200
 
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/condizioni"
+  to = "/condizioni.html"
+  status = 200
+
 # English twins under /en/ (same rule: /en/services is also a folder, so it is forced)
 [[redirects]]
   from = "/en/shop"
@@ -118,6 +128,16 @@
 [[redirects]]
   from = "/en/order"
   to = "/en/order.html"
+  status = 200
+
+[[redirects]]
+  from = "/en/privacy"
+  to = "/en/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/en/terms"
+  to = "/en/terms.html"
   status = 200
 
 [[redirects]]

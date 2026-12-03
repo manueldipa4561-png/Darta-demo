@@ -32,7 +32,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         if '?' in path:
             path, q = path.split('?', 1)
             q = '?' + q
-        if path.rstrip('/') in ('/shop', '/servizi', '/ordine', '/en/shop', '/en/services', '/en/order'):
+        if path.rstrip('/') in ('/shop', '/servizi', '/ordine', '/privacy', '/condizioni', '/en/shop', '/en/services', '/en/order', '/en/privacy', '/en/terms'):
             return path.rstrip('/') + '.html' + q
         if re.match(r'^/(prodotti|servizi|shop|en/products|en/services|en/shop)/[\w-]+$', path) and os.path.exists(ROOT + path + '.html'):
             return path + '.html' + q
