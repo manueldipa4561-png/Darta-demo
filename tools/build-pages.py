@@ -284,9 +284,16 @@ def glow(p):
     return ','.join(str(c) for c in (p.get('look') or {}).get('glow') or (108, 192, 184))
 
 
+def shop_order():
+    """Best sellers first (catalog "best": true), then the catalog order."""
+    return sorted(PRODUCTS, key=lambda p: not p.get('best'))
+
+
 def card(p, i):
     quick = not p.get('variants')
     badge = f'<span class="pcard-badge">{esc(tr("Risparmi {amount}", amount=eur(kit_saving(p))))}</span>' if kit_saving(p) > 0 else ''
+    if p.get('best'):
+        badge += f'<span class="pcard-badge pcard-best">{esc(tr("Best seller"))}</span>'
     label = tr('{name}, {price}. Apri la pagina del prodotto', name=p['name'], price=price_text(p))
     add_aria = esc(tr('Aggiungi {name} al carrello', name=p['name']))
     choose_aria = esc(tr("Scegli l'importo: {name}", name=p['name']))
@@ -347,7 +354,7 @@ def shop_page():
 
 def hairstyling_page():
     filters = ''.join(f'<button class="fbtn" type="button" data-cat="{c["id"]}" aria-pressed="{"true" if c["id"] == "tutti" else "false"}">{esc(c["label"])}</button>' for c in CAT['cats'])
-    cards = '\n'.join(card(p, i) for i, p in enumerate(PRODUCTS))
+    cards = '\n'.join(card(p, i) for i, p in enumerate(shop_order()))
     main = f'''<main id="top">
   <section class="sec shop shop-top" aria-labelledby="shopTitle">
     <div class="wrap">
@@ -378,7 +385,7 @@ def hairstyling_page():
   {plans_html()}
 </main>'''
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': tr('Prodotti per capelli e barba'), 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'url': SITE + U(f'/prodotti/{p["slug"]}'), 'name': p['name']} for i, p in enumerate(PRODUCTS)]}
+        {'@type': 'ListItem', 'position': i + 1, 'url': SITE + U(f'/prodotti/{p["slug"]}'), 'name': p['name']} for i, p in enumerate(shop_order())]}
     return page('Prodotti per capelli e barba | Shop Darta Barber Studio',
                 "Lo shop di Darta Barber Studio: pomata per capelli, polvere volumizzante, olio da barba, lacca ecologica, crema ricci e curl control. Ritiro gratis in salone o spedizione in Italia.",
                 'page-shop', main, SHOP_SCRIPTS[:-1] + ['shop.js', 'main.js'], {'it': '/shop/hairstyling', 'en': '/en/shop/hairstyling'},
@@ -404,12 +411,17 @@ CAPI = [
 ]
 
 
+# Best sellers, from Thomas on 3 Dec 2026: the plaid long sleeves "piacciono un botto" and size S is already sold out in both colours
+BEST = {'longsleeve-quadri-nera', 'longsleeve-quadri-bianca'}
+
+
 def capo(slug, alt, price):
     def pic(name, a, extra=''):
         return (f'<img{extra} src="/img/capi/{name}.webp" srcset="/img/capi/{name}-m.webp 360w, /img/capi/{name}.webp 640w" '
                 f'sizes="(min-width:1100px) 22vw, 46vw" width="640" height="853" loading="lazy" decoding="async" alt="{a}">')
     back = pic(slug + '-back', '', ' class="look-back" aria-hidden="true"')
-    return f'<li class="capo look"><span class="look-pic">{pic(slug, esc(alt))}{back}</span><p>{esc(alt)}</p><span class="pcard-price num">{esc(eur(price))}</span></li>'
+    best = f'<span class="pcard-badge pcard-best">{esc(tr("Best seller"))}</span>' if slug in BEST else ''
+    return f'<li class="capo look"><span class="look-pic">{pic(slug, esc(alt))}{back}{best}</span><p>{esc(alt)}</p><span class="pcard-price num">{esc(eur(price))}</span></li>'
 
 
 def outfit_page():
@@ -468,6 +480,8 @@ def product_page(p):
     use_film = f'/img/use/{p["slug"]}.mp4'   # the product doing its own routine (img/use/<slug>.mp4, see img/README.md): js/product.js plays it on request
     use_attr = f' data-use="{use_film}"' if os.path.exists(os.path.join(ROOT, use_film.lstrip('/'))) else ''
     badge = f'<span class="pcard-badge pdp-badge">{esc(tr("Risparmi {amount}", amount=eur(kit_saving(p))))}</span>' if kit_saving(p) > 0 else ''
+    if p.get('best'):
+        badge += f'<span class="pcard-badge pdp-badge pcard-best pdp-best">{esc(tr("Best seller"))}</span>'
     variants = ''
     if p.get('variants'):
         chips = ''.join(f'<label><input type="radio" name="pv" value="{x["id"]}" data-price="{x["price"]}"{" checked" if x is v else ""}><span>{esc(x["label"])}</span></label>' for x in p['variants'])
