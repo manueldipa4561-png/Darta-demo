@@ -380,27 +380,27 @@ def hairstyling_page():
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': tr('Prodotti per capelli e barba'), 'itemListElement': [
         {'@type': 'ListItem', 'position': i + 1, 'url': SITE + U(f'/prodotti/{p["slug"]}'), 'name': p['name']} for i, p in enumerate(PRODUCTS)]}
     return page('Prodotti per capelli e barba | Shop Darta Barber Studio',
-                "Lo shop di Darta Barber Studio: pomata per capelli, polvere volumizzante, olio da barba, spray ecologico, fluido e controllo ricci. Ritiro gratis in salone o spedizione in Italia.",
+                "Lo shop di Darta Barber Studio: pomata per capelli, polvere volumizzante, olio da barba, lacca ecologica, crema ricci e curl control. Ritiro gratis in salone o spedizione in Italia.",
                 'page-shop', main, SHOP_SCRIPTS[:-1] + ['shop.js', 'main.js'], {'it': '/shop/hairstyling', 'en': '/en/shop/hairstyling'},
                 og=thumb(PRODUCTS[0]), jsonld=ld, trail=[('Shop', '/shop'), ('Hairstyling', None)],
                 head_extra=f'\n<link rel="preload" as="image" href="{cut(PRODUCTS[0], True)}" fetchpriority="high">')
 
 
-# The clothing collection: photo front and back and the price in cents (from Thomas, 2 Dec 2026). No sizes yet, so no cart and no Product markup
+# The clothing collection: photo front and back and the price in cents (from Thomas, 2 Dec 2026). Order from Thomas, 3 Dec 2026: plaid long sleeves first, cardigan last. No sizes yet, so no cart and no Product markup
 CAPI = [
+    ('longsleeve-quadri-nera', 'Long sleeve nera, maniche a quadri', 2000),
+    ('longsleeve-quadri-bianca', 'Long sleeve bianca, maniche a quadri', 2000),
     ('coach-jacket', 'Coach jacket nera', 2000),
     ('tee-vive-feliz', 'T-shirt nera VIVE FELIZ', 1000),
     ('tee-mas-amor', 'T-shirt bianca MÀS AMOR', 1000),
     ('tee-grigio', 'T-shirt grigio slavato', 1000),
     ('tee-nera-usata', 'T-shirt nera effetto usato', 1000),
-    ('cardigan', 'Cardigan nero in maglia', 2000),
     ('longsleeve-stampa', 'Long sleeve nera con stampa', 2000),
-    ('longsleeve-quadri-nera', 'Long sleeve nera, maniche a quadri', 2000),
-    ('longsleeve-quadri-bianca', 'Long sleeve bianca, maniche a quadri', 2000),
     ('overshirt', 'Overshirt grigio slavato', 2000),
     ('longsleeve-nera', 'Long sleeve nera', 1800),
-    ('pantalone-bottoni', 'Pantalone grigio, bottoni laterali', 2000),
-    ('pantalone-elastico', 'Pantalone grigio, vita elastica', 2000),
+    ('pantalone-bottoni', 'Pantalone balloon grigio, bottoni laterali', 2000),
+    ('pantalone-elastico', 'Pantalone balloon grigio, vita elastica', 2000),
+    ('cardigan', 'Cardigan nero in maglia', 2000),
 ]
 
 
