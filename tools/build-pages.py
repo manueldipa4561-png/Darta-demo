@@ -646,7 +646,7 @@ def faq():
     return [(tr('Dove si trova Darta Barber Studio?'), tr("In Via Piero Gobetti 184, 65129 Pescara. L'ingresso è accessibile.")),
             (tr('Che orari fa?'), tr('Dal martedì al sabato, dalle 10 alle 19. Domenica e lunedì è chiuso.')),
             (tr('Quanto costa un taglio?'), f'{prices}. {rest}'.strip()),
-            (tr('Come si prenota?'), tr("Dal pulsante Prenota: con l'app Darta per iPhone e Android, online, oppure chiamando il 393 903 1656. La prenotazione è consigliata.")),
+            (tr('Come si prenota?'), tr("Dal pulsante Prenota: con l'app Darta per iPhone e Android, oppure chiamando il 393 903 1656. La prenotazione è consigliata.")),
             (tr('Si può pagare con la carta?'), tr('Sì, con carta e contactless.')),
             (tr('Dove compro i prodotti che usa Thomas?'), tr('Nello shop online: ritiro gratis in salone oppure spedizione in tutta Italia.'))]
 
@@ -696,8 +696,7 @@ AREA = {'@type': 'City', 'name': 'Pescara'}
 PHONE = '+39 393 903 1656'
 DAYS_OPEN = ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']   # 10:00-19:00; closed Sunday and Monday
 SOCIAL = ['https://www.instagram.com/darta_barberstudio/', 'https://www.tiktok.com/@darta.barber']
-BOOKING = {'web': 'https://application.zetabarber.it/barber/dartabs',
-           'ios': 'https://apps.apple.com/it/app/darta-barber-studio-app/id6755042985',
+BOOKING = {'ios': 'https://apps.apple.com/it/app/darta-barber-studio-app/id6755042985',
            'android': 'https://play.google.com/store/apps/details?id=dartabarberstudioapp.digitalevolutionitalia.it'}
 MAPS = 'https://www.google.com/maps/dir/?api=1&destination=Via+Piero+Gobetti+184+65129+Pescara'
 HOME_DESC = "Il barber studio di Thomas D'Attanasio a Pescara. Skin fade, barba e stile in Via Gobetti 184, i prodotti Darta nello shop online. Prenota dall'app."
@@ -714,7 +713,6 @@ def salon_ld():
              'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification', 'dayOfWeek': DAYS_OPEN, 'opens': '10:00', 'closes': '19:00'}],
              'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': tr('Ingresso accessibile'), 'value': True}],
              'founder': {'@type': 'Person', 'name': "Thomas D'Attanasio"}, 'foundingDate': '2025-11-08', 'sameAs': SOCIAL,
-             'potentialAction': {'@type': 'ReserveAction', 'target': BOOKING['web']},
              'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': tr('Servizi'), 'itemListElement': offers}}
     site = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', 'url': SITE + U('/'), 'name': 'Darta Barber Studio',
             'inLanguage': 'en' if LANG == 'en' else 'it', 'publisher': {'@id': SALON_ID}}
@@ -765,7 +763,7 @@ The site is in Italian ({SITE}/) with an English version ({SITE}/en/).
 - Hours: Tuesday to Saturday, 10:00 to 19:00. Closed Sunday and Monday.
 - Step-free entrance. Card and contactless payments. Booking recommended.
 - Team: Thomas D'Attanasio (founder and barber), Mattia and Rrapi (barbers).
-- Book: {BOOKING['web']} or the Darta app (iPhone: {BOOKING['ios']}, Android: {BOOKING['android']}), or by phone.
+- Book: the Darta app (iPhone: {BOOKING['ios']}, Android: {BOOKING['android']}), or by phone.
 - Instagram: {SOCIAL[0]}
 - TikTok: {SOCIAL[1]}
 
