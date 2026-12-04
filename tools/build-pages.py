@@ -406,7 +406,7 @@ CAPI = [
     ('overshirt', 'Overshirt grigio slavato', 2000),
     ('longsleeve-nera', 'Long sleeve nera', 1800),
     ('pantalone-bottoni', 'Pantalone balloon grigio, bottoni laterali', 2000),
-    ('pantalone-elastico', 'Pantalone balloon grigio, vita elastica', 2000),
+    ('pantalone-elastico', 'Pantalone balloon nero, vita elastica', 2000),
     ('cardigan', 'Cardigan nero in maglia', 2000),
 ]
 
