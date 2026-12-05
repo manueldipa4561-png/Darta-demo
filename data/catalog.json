@@ -1,7 +1,7 @@
 {
   "currency": "EUR",
   "shipping": {
-    "flat": 490,
+    "flat": 300,
     "freeFrom": 4000
   },
   "coupons": {

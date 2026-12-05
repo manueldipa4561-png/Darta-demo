@@ -522,7 +522,7 @@ def product_page(p):
         </div>
         <details class="acc" open><summary>Come si usa</summary><ol>{use}</ol></details>
         {ingredients(p)}
-        <details class="acc"><summary>Consegna e ritiro</summary><p>Ritiro gratuito in salone, Via Gobetti 184, dal marted&igrave; al sabato dalle 10 alle 19. Spedizione in tutta Italia a 4,90&euro;, gratis sopra i 40&euro;.</p></details>
+        <details class="acc"><summary>Consegna e ritiro</summary><p>Ritiro gratuito in salone, Via Gobetti 184, dal marted&igrave; al sabato dalle 10 alle 19. Spedizione in tutta Italia a 3&euro;, gratis sopra i 40&euro;.</p></details>
         {contains}
       </div>
     </div>
@@ -535,9 +535,9 @@ def product_page(p):
           'brand': {'@type': 'Brand', 'name': 'Darta Barber Studio'},
           'offers': {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': f'{unit / 100:.2f}', 'availability': 'https://schema.org/InStock',
                      'url': SITE + U(f'/prodotti/{p["slug"]}'), 'seller': {'@id': SALON_ID},
-                     # shipping and returns as written in data/legal/condizioni: 4,90 EUR in Italy, free from 40 EUR, 14-day returns at the buyer's cost
+                     # shipping and returns as written in data/legal/condizioni: 3 EUR in Italy, free from 40 EUR, 14-day returns at the buyer's cost
                      'shippingDetails': {'@type': 'OfferShippingDetails',
-                                         'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00' if unit >= 4000 else '4.90', 'currency': 'EUR'},
+                                         'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00' if unit >= 4000 else '3.00', 'currency': 'EUR'},
                                          'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'IT'}},
                      'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'IT',
                                                  'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow', 'merchantReturnDays': 14,
