@@ -232,7 +232,8 @@ def page(title, desc, body_class, main, scripts, urls, og=None, jsonld=None, pre
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">{og_img}
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/BarlowCondensed-800.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/Barlow-400.woff2" crossorigin>{head_extra}{pre}
 {INLINE}

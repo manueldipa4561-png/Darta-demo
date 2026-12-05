@@ -2,7 +2,7 @@
 # letter case, so 404 rules alone leaked them (/DOCS/SECURITY.md answered 200). Copy the site into _site and publish that.
 # A new top-level folder stays private until it is added to this list; notes (*.md) are never published.
 [build]
-  command = "rm -rf _site && mkdir _site && cp -R ./*.html robots.txt sitemap.xml llms.txt css data en fonts img js prodotti servizi shop _site/ && find _site -name '*.md' -delete"
+  command = "rm -rf _site && mkdir _site && cp -R ./*.html favicon.ico apple-touch-icon.png robots.txt sitemap.xml llms.txt css data en fonts img js prodotti servizi shop _site/ && find _site -name '*.md' -delete"
   publish = "_site"
 
 [[headers]]
