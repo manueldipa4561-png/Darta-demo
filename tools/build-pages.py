@@ -533,7 +533,15 @@ def product_page(p):
           'image': [ABS(cut(p)), ABS(thumb(p))], 'category': CATLABEL.get(p['cat'], p['cat']),
           'brand': {'@type': 'Brand', 'name': 'Darta Barber Studio'},
           'offers': {'@type': 'Offer', 'priceCurrency': 'EUR', 'price': f'{unit / 100:.2f}', 'availability': 'https://schema.org/InStock',
-                     'url': SITE + U(f'/prodotti/{p["slug"]}'), 'seller': {'@id': SALON_ID}}}
+                     'url': SITE + U(f'/prodotti/{p["slug"]}'), 'seller': {'@id': SALON_ID},
+                     # shipping and returns as written in data/legal/condizioni: 4,90 EUR in Italy, free from 40 EUR, 14-day returns at the buyer's cost
+                     'shippingDetails': {'@type': 'OfferShippingDetails',
+                                         'shippingRate': {'@type': 'MonetaryAmount', 'value': '0.00' if unit >= 4000 else '4.90', 'currency': 'EUR'},
+                                         'shippingDestination': {'@type': 'DefinedRegion', 'addressCountry': 'IT'}},
+                     'hasMerchantReturnPolicy': {'@type': 'MerchantReturnPolicy', 'applicableCountry': 'IT',
+                                                 'returnPolicyCategory': 'https://schema.org/MerchantReturnFiniteReturnWindow', 'merchantReturnDays': 14,
+                                                 'returnMethod': ['https://schema.org/ReturnByMail', 'https://schema.org/ReturnInStore'],
+                                                 'returnFees': 'https://schema.org/ReturnFeesCustomerResponsibility', 'merchantReturnLink': SITE + U('/condizioni')}}}
     return page(f'{p["name"]} | Shop Darta Barber Studio', f'{p["name"]}: {p["short"]} {p["desc"]}'[:300], 'page-product', main,
                 ['core.js', 'store.js', 'pay.js', 'cart.js', 'motion.js', 'product.js', 'main.js'],
                 {'it': f'/prodotti/{p["slug"]}', 'en': f'/en/products/{p["slug"]}'}, og=thumb(p), jsonld=ld,
